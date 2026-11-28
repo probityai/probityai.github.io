@@ -258,8 +258,11 @@ try {
     const page = await evaluate('({url:location.href,title:document.title,text:document.body.innerText,commands:[...document.querySelectorAll("pre")].map(p=>p.textContent)})');
     assert(page.title.trim() && page.text.length > 200, `Task destination has no usable content: ${label}`);
     if (index === 0) {
-      assert(page.commands.some(command => /agent-evidence-vectors==\d+\.\d+\.\d+/.test(command)), 'Verifier task lacks a pinned Python install');
-      assert(page.commands.some(command => /aee-verify@v\d+\.\d+\.\d+/.test(command)), 'Verifier task lacks a pinned Go install');
+      // The quick start installs without a typed version: the user's own tool writes the exact
+      // version into their lock file, and a typed version is stale on the next release's page.
+      assert(page.commands.some(command => /\b(?:uvx|uv add|pip install)\s+agent-evidence-vectors(?![=\w-])/.test(command)), 'Verifier task lacks a Python install');
+      assert(page.commands.some(command => /aee-verify@latest\b/.test(command)), 'Verifier task lacks a Go install');
+      assert(!page.commands.some(command => /agent-evidence-vectors==|aee-verify@v\d/.test(command)), 'Verifier task types a version into an install command');
       assert(/Python 3\.\d+\+/.test(page.text) && /Go 1\.\d+\+/.test(page.text), 'Verifier prerequisites are missing');
     } else if (index === 2) {
       const components = ['vectors', 'verify', 'admission', 'observer', 'vocabulary', 'atlas', 'jcs-admit', 'dsse'];
