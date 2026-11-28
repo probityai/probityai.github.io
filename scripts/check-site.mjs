@@ -15,10 +15,10 @@ await mkdir(out, { recursive: true });
 const profile = await mkdtemp(join(tmpdir(), 'probity-site-'));
 const html = await readFile(join(root, 'index.html'));
 const tasks = [
-  ['Test a verifier', 'https://probityai.github.io/agent-evidence-vectors/start.html'],
-  ['Replay an evidence decision', 'https://probityai.github.io/agent-evidence-atlas/replay-an-evidence-decision.html'],
-  ['Choose a component', 'https://probityai.github.io/agent-evidence-atlas/start.html'],
-  ['Inspect or contribute a run', 'https://probityai.github.io/agent-evidence-atlas/lab.html'],
+  ['Test a verifier', 'https://probityai.org/agent-evidence-vectors/start.html'],
+  ['Replay an evidence decision', 'https://probityai.org/agent-evidence-atlas/replay-an-evidence-decision.html'],
+  ['Choose a component', 'https://probityai.org/agent-evidence-atlas/start.html'],
+  ['Inspect or contribute a run', 'https://probityai.org/agent-evidence-atlas/lab.html'],
 ];
 const receipt = { schema: 'probity-root-site-browser-check/v1', valid: false,
   scope: 'Author browser checks; no unfamiliar-human result, corpus execution or outside adoption.',
