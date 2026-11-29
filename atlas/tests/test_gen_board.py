@@ -1,0 +1,69 @@
+"""Check how the conformance board names and links each implementation's source."""
+
+from __future__ import annotations
+
+import json
+import tomllib
+from pathlib import Path
+
+import gen_board
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+PIN = "fc3c3c0789378d6902293ec9a5fac8911dce566a"
+
+
+def row(**extra: object) -> dict:
+    base = {
+        "id": "example",
+        "name": "Example",
+        "repo": "example-org/example",
+        "pin": PIN,
+        "status": "not-runnable",
+        "url_checked": f"https://github.com/example-org/example/tree/{PIN}",
+        "reason": "No entry point.",
+    }
+    base.update(extra)
+    return base
+
+
+class TestSource:
+    class TestPassingCases:
+        def test_public_repository_links_github(self) -> None:
+            name, pin = gen_board.source(row())
+            assert name == "[Example](https://github.com/example-org/example)"
+            assert pin == f"[`fc3c3c07`](https://github.com/example-org/example/commit/{PIN})"
+
+        def test_removed_repository_links_only_the_archive(self) -> None:
+            gone = {"read": "2026-11-29", "revision": f"swh:1:rev:{PIN}"}
+            name, pin = gen_board.source(row(removed=gone))
+            assert "github.com" not in name + pin
+            assert "`example-org/example`" in name
+            assert "not public on GitHub when read 2026-11-29" in name
+            assert pin == (
+                f"[`fc3c3c07`](https://archive.softwareheritage.org/swh:1:rev:{PIN})"
+                " (Software Heritage)"
+            )
+
+    class TestFailingCases:
+        def test_archive_of_another_commit_is_refused(self) -> None:
+            gone = {"read": "2026-11-29", "revision": "swh:1:rev:" + "0" * 40}
+            with pytest.raises(ValueError, match="must archive the pin"):
+                gen_board.source(row(removed=gone))
+
+
+class TestPage:
+    def test_published_page_matches_the_data(self) -> None:
+        board = tomllib.loads((ROOT / "data/board.toml").read_text(encoding="utf-8"))
+        results = json.loads((ROOT / "data/board-results.json").read_text(encoding="utf-8"))
+        assert gen_board.render(board, results) == (ROOT / "src/board.md").read_text(
+            encoding="utf-8"
+        )
+
+    def test_no_removed_repository_is_linked_on_github(self) -> None:
+        board = tomllib.loads((ROOT / "data/board.toml").read_text(encoding="utf-8"))
+        results = json.loads((ROOT / "data/board-results.json").read_text(encoding="utf-8"))
+        page = gen_board.render(board, results)
+        removed = [i for i in board["implementation"] if "removed" in i]
+        for item in removed:
+            assert f"github.com/{item['repo']}" not in page

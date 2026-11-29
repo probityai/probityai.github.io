@@ -38,7 +38,7 @@ These implementations were read at the pinned commit and have no command that ca
 | implementation | pinned commit | tree read | why it is not runnable |
 |---|---|---|---|
 | [Frequency](https://github.com/altrudev/Frequency-Federation-Review) | [`dabb76d5`](https://github.com/altrudev/Frequency-Federation-Review/commit/dabb76d5a66cbfcc4c1dd5b194bf86e26f32815f) | [tree](https://github.com/altrudev/Frequency-Federation-Review/tree/dabb76d5a66cbfcc4c1dd5b194bf86e26f32815f) | The public repository is a review capsule whose only entry point replays the APS and PriorSeal fixtures; its canonical-value function is private to that adapter, and its capsule records the formal run as not run pending scope confirmation. |
-| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | [`fc3c3c07`](https://github.com/microsoft/agent-framework/commit/fc3c3c0789378d6902293ec9a5fac8911dce566a) | [tree](https://github.com/microsoft/agent-framework/tree/fc3c3c0789378d6902293ec9a5fac8911dce566a) | The tree has no canonicalizer, record verifier or conformance entry point that takes a vector file; its verify-samples tool checks sample programs, not evidence records. |
+| Microsoft Agent Framework (`microsoft/agent-framework`, not public on GitHub when read 2026-11-29) | [`fc3c3c07`](https://archive.softwareheritage.org/swh:1:rev:fc3c3c0789378d6902293ec9a5fac8911dce566a) (Software Heritage) | [tree](https://archive.softwareheritage.org/swh:1:dir:392ce5ba31a364396bf961e93e7e9d7e22bc1ec8) | The tree has no canonicalizer, record verifier or conformance entry point that takes a vector file; its verify-samples tool checks sample programs, not evidence records. |
 
 ## Not scored on this board
 
