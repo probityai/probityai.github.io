@@ -148,7 +148,7 @@ ROWS = atlas_star_rows() + artifact_release_rows() + contribution_state_rows() +
 
 
 def ledger_ids() -> set[str]:
-    """Claim ids that have a row in CLAIMS.md, such as A-38, D-02 or A-stars."""
+    """Claim ids that have a row in CLAIMS.md, such as A-38, D-01 or A-stars."""
     text = (ROOT / "CLAIMS.md").read_text(encoding="utf-8")
     return set(re.findall(r"^\| ([A-Z]-[0-9A-Za-z]+) \|", text, flags=re.MULTILINE))
 
