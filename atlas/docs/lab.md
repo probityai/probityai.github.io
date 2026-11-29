@@ -75,8 +75,6 @@ Maintainers can use this protocol to submit a verifier run, a host-project CI in
 
 [Find a retained run](runs.md) by a claim, declared role, limit or per-claim result. Each entry links its original report, provenance and contract. The browser keeps the recorded result tokens and does not assign a grade to the whole run.
 
-The [earlier APS and PriorSeal pilot proposal](pilot.md) retains its proposed run, owner confirmations and open decisions. It is separate from this measured register and from current invitations.
-
 The [task-grouped rates example](task-grouped-rates.md) shows how to retain a matched benign control, repeated episodes, unresolved labels and two weighting targets when reporting uncertainty. Its invented labels make the calculation reproducible; they add no empirical record to the register.
 
 The [published robot controls companion](provael-task-controls.md) reads Provael's original simulator reports and the author's correction. It retains the matched controls, unknown runtime provenance and complete task-resampling weights. This is a publisher-report-derived reading alongside the register.

@@ -85,8 +85,6 @@ Maintainers can use this protocol to submit a verifier run, a host-project CI in
 
 [Find a retained run](runs.html) by a claim, declared role, limit or per-claim result. Each entry links its original report, provenance and contract. The browser keeps the recorded result tokens and does not assign a grade to the whole run.
 
-The [earlier APS and PriorSeal pilot proposal](pilot.html) retains its proposed run, owner confirmations and open decisions. It is separate from this measured register and from current invitations.
-
 The [task-grouped rates example](task-grouped-rates.html) shows how to retain a
 matched benign control, repeated episodes, unresolved labels and two weighting
 targets when reporting uncertainty. Its invented labels make the calculation

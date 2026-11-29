@@ -102,15 +102,6 @@ status = "draft"
 note = "Original publisher simulator labels, matched controls, corrected interpretation and exact paired task weights"
 
 [[artifact]]
-name = "APS and PriorSeal pilot status"
-page = "pilot.html"
-source = "src/pilot.md"
-version = "0.1.1"
-date = "2026-10-01"
-status = "proposed"
-note = "Probity-owned proposal, merged technical replay, owner slots and acceptance gates; no formal pilot agreement"
-
-[[artifact]]
 name = "Authored policy vocabulary finding"
 page = "vocabulary-findings.html"
 source = "src/vocabulary-findings.md"

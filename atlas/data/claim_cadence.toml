@@ -25,7 +25,6 @@
 "A-39" = 7
 "A-40" = 7
 "A-38" = 7
-"P-05" = 7
 "L-01" = 7
 "L-02" = 7
 # 30 days
@@ -54,6 +53,8 @@
 "L-03" = 30
 "D-04" = 30
 # never expire
+# The pilot proposal was withdrawn on a date; the merged PRs it cites do not reopen.
+"P-05" = "none"
 "A-20" = "none"
 "A-22" = "none"
 "A-23" = "none"
