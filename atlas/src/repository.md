@@ -17,7 +17,6 @@ The files in the repository, the rule for releasing an artifact, and the command
 | `src/lab.md`, `data/lab-register.json` | The Open Evidence Lab protocol, intake/correction routes and retained run register. |
 | `data/catalog.json`, `data/catalog-sources.json` | Reviewed project identities, tasks and pinned README sources. |
 | `tools/discovery.py`, `tools/discoverability/` | Task navigation and machine indexes used by the site build. |
-| `src/pilot.md` | The proposed APS and PriorSeal pilot status, acceptance gates and open decisions; separate from measured Lab records. |
 | `tools/check_lab.py` | Checks register artifact hashes and measured-field bindings before the site builds. Whether a claim means what it says, and whether anyone independent ran it, is still reviewed by hand. |
 | `tools/build.py`, `tools/template.html`, `assets/site.css` | The site build: HTML and readable Markdown from the same expanded source, failing on any pandoc warning. |
 | `tools/gen_atlas.py`, `templates/atlas.md.in` | Renders the atlas page from `data/atlas.toml`. |
@@ -27,7 +26,7 @@ The files in the repository, the rule for releasing an artifact, and the command
 
 ## Release rule
 
-Each artifact has its own release contract, and an artifact is added here when it passes that contract, not before. The version ledger lists every artifact of the framework; one that has not passed yet is shown there as held. The experiment draft retains the local PEER pilot, an immutable APS/PriorSeal fixture record, a source-pinned AGT transcript-byte result, and the public observer declaration-to-admission demo with its original CI bundle and replay controls. Separately reproduced below-agent observation and independent history remain registered designs without a qualifying result. The essay, runnable verifier demonstration and twelve-month series plan remain held.
+Each artifact has its own release contract, and an artifact is added here when it passes that contract, not before. The version ledger lists every artifact of the framework; one that has not passed yet is shown there as held. The experiment draft retains the local PEER pilot, an immutable APS/PriorSeal fixture record, a source-pinned AGT transcript-byte result, and the public observer declaration-to-admission demo with its original CI bundle and replay controls. Separately reproduced below-agent observation and independent history remain registered designs without a qualifying result.
 
 ## Re-derive and build
 

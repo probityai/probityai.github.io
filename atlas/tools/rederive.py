@@ -16,11 +16,9 @@ printed as UNREAD with its reason and is never reported as unchanged.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -97,20 +95,6 @@ def vector_total() -> str:
     return f"{total} in {len(corpora)}"
 
 
-def file_sha256(rel: str) -> str:
-    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
-
-
-def line_count(rel: str) -> str:
-    return str(len((ROOT / rel).read_text(encoding="utf-8").splitlines()))
-
-
-def demo_run() -> str:
-    proc = subprocess.run(["./run-demo.sh"], cwd=ROOT / "demo" / "verifier",
-                          capture_output=True, text=True, check=False)
-    return f"exit {proc.returncode}"
-
-
 # (claim id, recorded value, reader)
 def atlas_star_rows() -> list:
     """One row per atlas entry that names a repository, read from data/atlas.toml."""
@@ -160,14 +144,11 @@ def contribution_state_rows() -> list:
 ROWS = atlas_star_rows() + artifact_release_rows() + contribution_state_rows() + [
     ("A-38c", "1197 in 24", vector_total),
     ("I-01", "v6 2026-08-14", lambda: zenodo_version(21935891)),
-    ("D-02", "cc938c6038536dcb0d63269dd96cd64bed2d8d575fe212b72593c7f2ca92399b",
-     lambda: file_sha256("demo/verifier/inputs/vcc938c6038536dcb.json")),
-    ("D-03", "169", lambda: line_count("demo/verifier/src/main.rs")),
 ]
 
 
 def ledger_ids() -> set[str]:
-    """Claim ids that have a row in CLAIMS.md, such as A-38, D-02 or A-stars."""
+    """Claim ids that have a row in CLAIMS.md, such as A-38, D-01 or A-stars."""
     text = (ROOT / "CLAIMS.md").read_text(encoding="utf-8")
     return set(re.findall(r"^\| ([A-Z]-[0-9A-Za-z]+) \|", text, flags=re.MULTILINE))
 
@@ -180,13 +161,11 @@ def in_ledger(cid: str, ids: set[str]) -> bool:
 
 def main() -> int:
     strict = "--strict" in sys.argv[1:]
-    run_demo = "--demo" in sys.argv[1:]
     ids = ledger_ids()
     if not ids:
         print("CLAIMS.md carries no claim rows; nothing was re-derived (not a pass)")
         return 2
     rows = [r for r in ROWS if in_ledger(r[0], ids)]
-    rows += [("D-04", "exit 0", demo_run)] if (run_demo and "D-04" in ids) else []
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     print(f"re-derived at {now}")
     bad = 0

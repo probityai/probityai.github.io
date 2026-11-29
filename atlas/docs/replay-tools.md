@@ -38,6 +38,6 @@ The wrapper's `meetsRunContract` is true only when its actual and retained exits
 
 ## Read the existing evidence
 
-The [pilot status](pilot.md) distinguishes technical replay from a formal pilot. The [retained-run browser](runs.md) presents existing registered claims and their original artifacts. The [claim ledger](claims.md) records this interface and its re-derive commands. Historical records keep their original schemas and bytes; a new caller declaration does not change their results.
+The [retained-run browser](runs.md) presents existing registered claims and their original artifacts. The [claim ledger](claims.md) records this interface and its re-derive commands. Historical records keep their original schemas and bytes; a new caller declaration does not change their results.
 
 [HTML view](replay-tools.html) | [Agent guide](llms.txt)

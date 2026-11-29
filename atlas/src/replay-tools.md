@@ -58,7 +58,6 @@ The procedure leaves the original producer outcomes and their stated limits unch
 
 ## Read the existing evidence
 
-The [pilot status](pilot.html) distinguishes technical replay from a formal pilot.
 The [retained-run browser](runs.html) presents existing registered claims and
 their original artifacts. The [claim ledger](claims.html) records this interface
 and its re-derive commands. Historical records keep their original schemas and

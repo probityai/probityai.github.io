@@ -22,7 +22,6 @@
       <a href="status.html">Claim status</a>
       <a href="runs.html">Find a run</a>
       <a href="board.html">Conformance board</a>
-      <a href="pilot.html">Pilot status</a>
       <a href="atlas.html">Atlas</a>
       <a href="experiments.html">Experiments</a>
       <a href="claims.html">Claims</a>
@@ -79,10 +78,6 @@
 <td>Task navigation and machine indexes used by the site build.</td>
 </tr>
 <tr>
-<td><code>src/pilot.md</code></td>
-<td>The proposed APS and PriorSeal pilot status, acceptance gates and open decisions; separate from measured Lab records.</td>
-</tr>
-<tr>
 <td><code>tools/check_lab.py</code></td>
 <td>Checks register artifact hashes and measured-field bindings before the site builds. Whether a claim means what it says, and whether anyone independent ran it, is still reviewed by hand.</td>
 </tr>
@@ -110,7 +105,7 @@
 </table>
 </div>
 <h2 id="release-rule">Release rule</h2>
-<p>Each artifact has its own release contract, and an artifact is added here when it passes that contract, not before. The version ledger lists every artifact of the framework; one that has not passed yet is shown there as held. The experiment draft retains the local PEER pilot, an immutable APS/PriorSeal fixture record, a source-pinned AGT transcript-byte result, and the public observer declaration-to-admission demo with its original CI bundle and replay controls. Separately reproduced below-agent observation and independent history remain registered designs without a qualifying result. The essay, runnable verifier demonstration and twelve-month series plan remain held.</p>
+<p>Each artifact has its own release contract, and an artifact is added here when it passes that contract, not before. The version ledger lists every artifact of the framework; one that has not passed yet is shown there as held. The experiment draft retains the local PEER pilot, an immutable APS/PriorSeal fixture record, a source-pinned AGT transcript-byte result, and the public observer declaration-to-admission demo with its original CI bundle and replay controls. Separately reproduced below-agent observation and independent history remain registered designs without a qualifying result.</p>
 <h2 id="re-derive-and-build">Re-derive and build</h2>
 <div class="code-scroll" tabindex="0" role="region" aria-label="Code example">
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements/discoverability.txt</span>

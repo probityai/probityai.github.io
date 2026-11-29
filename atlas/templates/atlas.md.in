@@ -8,7 +8,7 @@ toc: true
 
 When an AI agent does something that matters, several different systems will later make a statement about it. An identity system says who the agent was. A policy engine says the action was allowed. A sandbox says what the agent could reach. A trace says what the agent reported doing. A signed receipt says which bytes were issued. An evaluation says how the agent's model behaved on tests. A regulation says what should have been true.
 
-Each of those statements is useful, and each answers a different question for a different party. This atlas lays them side by side. Its data file counts {{n_layers}} families, {{n_entries}} named projects and standards, and {{n_mechanisms}} mechanisms, with the public artifacts that address the one cell no family fills.
+Each of those statements is useful, and each answers a different question for a different party. This atlas lays them side by side. Its data file counts {{n_layers}} families, {{n_entries}} named projects and standards, and {{n_mechanisms}} mechanisms, plus the one open cell no family fills and the public artifacts that address it.
 
 Every project or standard named in the family sections below is a standard, law or program of a recognized public, standards or industry body; an independent evaluation organization; or an organization-owned project measured at 5,000 GitHub stars or more. Every figure carries its read date. Each list is a representative sample of its family. Smaller projects that do the same work are counted by the mechanisms they implement rather than named.
 
