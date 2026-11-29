@@ -12,15 +12,6 @@ status = "draft"
 note = "Links the verifier task to exact-source Action controls and their retained hosted result"
 
 [[artifact]]
-name = "Essay"
-page = "essay.html"
-source = "src/essay.md"
-version = "0.2"
-date = "2026-09-27"
-status = "draft"
-note = "Recut of the first draft: opens on one agent action; five footnote errors and eight partial matches from the source check corrected"
-
-[[artifact]]
 name = "Atlas"
 page = "atlas.html"
 source = "data/atlas.toml"
@@ -30,15 +21,6 @@ status = "draft"
 note = "Records jcs-admit 0.1.2 and dsse 0.1.3 from full registry byte readback; other source and corpus pins stay unchanged"
 
 [[artifact]]
-name = "Verifier demonstration"
-page = "demo.html"
-source = "demo/verifier/run-demo.sh"
-version = "0.1"
-date = "2026-09-27"
-status = "draft"
-note = "A conformance run of the verifier, then eight cases"
-
-[[artifact]]
 name = "Experiments"
 page = "experiments.html"
 source = "src/experiments.md"
@@ -46,15 +28,6 @@ version = "0.5"
 date = "2026-10-16"
 status = "draft"
 note = "Returns from the original admission experiment to its worked article and exact presentation packet"
-
-[[artifact]]
-name = "Series plan"
-page = "series.html"
-source = "src/series.md"
-version = "0.1"
-date = "2026-09-27"
-status = "proposed"
-note = "Twelve planned installments"
 
 [[artifact]]
 name = "Claim ledger"

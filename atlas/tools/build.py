@@ -13,7 +13,7 @@ BASE_URL, the site's published home. A line of the form
     <!-- include: relative/path -->
 
 is replaced by that file's contents before pandoc runs. Files a page links to for
-download (the verifier demonstration's sources) are copied under docs/ so every
+download are copied under docs/ so every
 link resolves on the published site and in a local preview alike.
 
 Requires pandoc 3.x. Source pins and read times come from checked-in data.
@@ -54,10 +54,7 @@ NAV = [
     ("runs", "Find a run"),
     ("board", "Conformance board"),
     ("atlas", "Atlas"),
-    ("essay", "Essay"),
-    ("demo", "Verifier"),
     ("experiments", "Experiments"),
-    ("series", "Series"),
     ("claims", "Claims"),
     ("versions", "Versions"),
 ]
@@ -477,13 +474,6 @@ COPIES = [
     ("experiments/observer-admission/retained/producer/history.jsonl", "experiments/observer-admission/retained/producer/history.jsonl", "experiments"),
     ("experiments/observer-admission/retained/producer/ledger.jsonl", "experiments/observer-admission/retained/producer/ledger.jsonl", "experiments"),
     ("experiments/observer-admission/retained/producer/workspace/result.txt", "experiments/observer-admission/retained/producer/workspace/result.txt", "experiments"),
-    ("demo/verifier/Cargo.toml", "demo/verifier/Cargo.toml", "demo"),
-    ("demo/verifier/Cargo.lock", "demo/verifier/Cargo.lock", "demo"),
-    ("demo/verifier/src/main.rs", "demo/verifier/src/main.rs", "demo"),
-    ("demo/verifier/run-demo.sh", "demo/verifier/run-demo.sh", "demo"),
-    ("demo/verifier/inputs/vcc938c6038536dcb.json", "demo/verifier/inputs/vcc938c6038536dcb.json", "demo"),
-    ("demo/TRANSCRIPT.txt", "demo/TRANSCRIPT.txt", "demo"),
-    ("demo/NEGATIVE-CONTROL.txt", "demo/NEGATIVE-CONTROL.txt", "demo"),
     ("examples/approved-sql/QUALIFICATION.json", "examples/approved-sql/QUALIFICATION.json", "approved-sql"),
     ("examples/approved-sql/README.md", "examples/approved-sql/README.md", "approved-sql"),
     ("examples/approved-sql/SOURCE-MAP.md", "examples/approved-sql/SOURCE-MAP.md", "approved-sql"),

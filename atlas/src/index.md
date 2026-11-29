@@ -35,7 +35,7 @@ The [assurance atlas](atlas.html) maps the mechanisms teams use to control agent
 
 Sources and re-derive commands live in the [claim ledger](claims.html). The [version ledger](versions.html) records each artifact and its release state.
 
-## Research {#peer-reviewed-work}
+## Research {#research}
 
 *Three Jobs, Not One* explains why deciding, containing and witnessing agent execution need separate mechanisms ([Zenodo](https://doi.org/10.5281/zenodo.21935891)).
 

@@ -40,7 +40,7 @@ The [assurance atlas](atlas.md) maps the mechanisms teams use to control agents 
 
 Sources and re-derive commands live in the [claim ledger](claims.md). The [version ledger](versions.md) records each artifact and its release state.
 
-<a id="peer-reviewed-work"></a>
+<a id="research"></a>
 
 ## Research
 

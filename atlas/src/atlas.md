@@ -1,7 +1,7 @@
 ---
 title: "An atlas of agent assurance"
 subtitle: "Seven families of mechanisms that make claims about AI agents, the mechanisms inside each, what each establishes, what none of them establishes alone, and where the public evidence artifacts sit"
-status: "Version 0.6-preview. GitHub star counts were read at 2026-10-14 23:00 UTC; project sizes, statuses and releases at 2026-09-27 00:40 to 01:00 UTC, except where a row gives its own read time; corpus members at 2026-10-13 22:15 UTC. Dated experiments carry separate source pins and claim-ledger rows."
+status: "Version 0.6.1-preview. GitHub star counts were read at 2026-10-14 23:00 UTC; project sizes, statuses and releases at 2026-09-27 00:40 to 01:00 UTC, except where a row gives its own read time; corpus members at 2026-10-13 22:15 UTC. Dated experiments carry separate source pins and claim-ledger rows."
 description: "A map of the AI-agent assurance ecosystem in seven families: identity, policy, containment, observation, records, evaluation and governance."
 toc: true
 ---
@@ -9,7 +9,7 @@ toc: true
 
 When an AI agent does something that matters, several different systems will later make a statement about it. An identity system says who the agent was. A policy engine says the action was allowed. A sandbox says what the agent could reach. A trace says what the agent reported doing. A signed receipt says which bytes were issued. An evaluation says how the agent's model behaved on tests. A regulation says what should have been true.
 
-Each of those statements is useful, and each answers a different question for a different party. This atlas lays them side by side. Its data file counts 7 families, 45 named projects and standards, and 18 mechanisms, with the public artifacts that address the one cell no family fills.
+Each of those statements is useful, and each answers a different question for a different party. This atlas lays them side by side. Its data file counts 7 families, 45 named projects and standards, and 17 mechanisms, plus the one open cell no family fills and the public artifacts that address it.
 
 Every project or standard named in the family sections below is a standard, law or program of a recognized public, standards or industry body; an independent evaluation organization; or an organization-owned project measured at 5,000 GitHub stars or more. Every figure carries its read date. Each list is a representative sample of its family. Smaller projects that do the same work are counted by the mechanisms they implement rather than named.
 

@@ -51,7 +51,6 @@
 "A-44" = 30
 "A-45" = 30
 "L-03" = 30
-"D-04" = 30
 # never expire
 # The pilot proposal was withdrawn on a date; the merged PRs it cites do not reopen.
 "P-05" = "none"
@@ -85,8 +84,6 @@
 "E-12" = "none"
 "E-13" = "none"
 "D-01" = "none"
-"D-02" = "none"
-"D-03" = "none"
 "D-05" = "none"
 "D-06" = "none"
 "D-07" = "none"
