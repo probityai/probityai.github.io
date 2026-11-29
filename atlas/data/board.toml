@@ -130,7 +130,8 @@ name = "Microsoft Agent Framework"
 repo = "microsoft/agent-framework"
 pin = "fc3c3c0789378d6902293ec9a5fac8911dce566a"
 status = "not-runnable"
-url_checked = "https://github.com/microsoft/agent-framework/tree/fc3c3c0789378d6902293ec9a5fac8911dce566a"
+url_checked = "https://archive.softwareheritage.org/swh:1:dir:392ce5ba31a364396bf961e93e7e9d7e22bc1ec8"
+removed = { read = "2026-11-29", revision = "swh:1:rev:fc3c3c0789378d6902293ec9a5fac8911dce566a" }
 reason = "The tree has no canonicalizer, record verifier or conformance entry point that takes a vector file; its verify-samples tool checks sample programs, not evidence records."
 
 [[implementation]]

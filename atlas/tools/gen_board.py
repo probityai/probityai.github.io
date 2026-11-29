@@ -61,6 +61,29 @@ def failing(record: dict | None, family: str) -> str:
     return lead + "; ".join(r["detail"].split(" ", 1)[1] if " " in r["detail"] else r["detail"] for r in rows)[:600]
 
 
+SWH = "https://archive.softwareheritage.org/"
+
+
+def source(item: dict) -> tuple[str, str]:
+    """Return the implementation cell and the pinned-commit cell of one board row.
+
+    A row whose repository is no longer public on GitHub carries a `removed` table: the date the
+    removal was read and the Software Heritage identifiers of the pinned revision
+    and its tree. Its cells then name the repository as text and link the archived
+    commit, so the page never links a host that no longer serves the pin.
+    """
+    gone = item.get("removed")
+    if gone is None:
+        name = f"[{item['name']}](https://github.com/{item['repo']})"
+        pin = f"[`{short(item['pin'])}`](https://github.com/{item['repo']}/commit/{item['pin']})"
+        return name, pin
+    if gone["revision"] != f"swh:1:rev:{item['pin']}":
+        raise ValueError(f"{item['id']}: removed.revision must archive the pin {item['pin']}")
+    name = f"{item['name']} (`{item['repo']}`, not public on GitHub when read {gone['read']})"
+    pin = f"[`{short(item['pin'])}`]({SWH}{gone['revision']}) (Software Heritage)"
+    return name, pin
+
+
 def run_link(records: list[dict]) -> str:
     urls = {r["run_url"] for r in records if r and r.get("run_url")}
     return ", ".join(f"[run]({u})" for u in sorted(urls))
@@ -117,7 +140,8 @@ def render(board: dict, results: dict) -> str:
         "|---|---|---|---|",
     ]
     for item in stuck:
-        lines.append(f"| [{item['name']}](https://github.com/{item['repo']}) | [`{short(item['pin'])}`](https://github.com/{item['repo']}/commit/{item['pin']}) | [tree]({item['url_checked']}) | {item['reason']} |")
+        name, pin = source(item)
+        lines.append(f"| {name} | {pin} | [tree]({item['url_checked']}) | {item['reason']} |")
     lines += [
         "",
         "## Not scored on this board",
@@ -128,7 +152,8 @@ def render(board: dict, results: dict) -> str:
         "|---|---|",
     ]
     for item in held:
-        lines.append(f"| [{item['name']}](https://github.com/{item['repo']}) | [`{short(item['pin'])}`](https://github.com/{item['repo']}/commit/{item['pin']}) |")
+        name, pin = source(item)
+        lines.append(f"| {name} | {pin} |")
     lines += [
         "",
         "## Verified by Probity",

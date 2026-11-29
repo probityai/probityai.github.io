@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import functools
 import importlib.util
 import json
 import logging
@@ -22,10 +23,16 @@ from hypothesis import strategies as st
 ROOT = Path(__file__).resolve().parent.parent
 
 
+@functools.cache
+def _reviewed_public() -> dict[str, Any]:
+    """Read and validate the reviewed catalog once per test session."""
+    return discovery.load_public(ROOT)
+
+
 @pytest.fixture
 def public() -> dict[str, Any]:
-    """Read the actual reviewed catalog used by the site build."""
-    return discovery.load_public(ROOT)
+    """Give each test its own copy of the reviewed catalog used by the site build."""
+    return copy.deepcopy(_reviewed_public())
 
 
 def refuse(operation: Any, message: str, caplog: pytest.LogCaptureFixture) -> None:
@@ -86,7 +93,10 @@ class TestStartMarkdown:
 
         @given(st.integers(min_value=0, max_value=2**32 - 1))
         def test_input_order_does_not_change_navigation(self, seed: int) -> None:
-            public = discovery.load_public(ROOT)
+            # Each example shuffles a copy of the catalog read once per session, so an
+            # example costs one deep copy and two renders instead of a disk read and a
+            # schema validation; the read took 325 ms under load and broke the deadline.
+            public = copy.deepcopy(_reviewed_public())
             expected = discovery.start_markdown(public)
             random.Random(seed).shuffle(public["components"])
             assert discovery.start_markdown(public) == expected

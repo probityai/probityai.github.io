@@ -8,12 +8,12 @@
 # was measured, a value with its read time and source.
 #
 # Size rule for naming: a standard from a recognised body, or an
-# organisation-owned project measured at roughly 500 GitHub stars or more.
+# organisation-owned project measured at 5,000 GitHub stars or more.
 # Every `stars` value carries `read`, and tools/rederive.py re-reads every entry
 # that has a `repo`.
 
 [meta]
-version = "0.6-preview"
+# The page version is its row in data/versions.toml, the one version ledger.
 read_window = "2026-09-27 00:40 to 01:00 UTC"
 # Set by tools/refresh_stars.py when it rewrites every `stars` value below.
 stars_read = "2026-10-14 23:00 UTC"
