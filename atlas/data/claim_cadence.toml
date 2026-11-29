@@ -206,8 +206,9 @@
 "W-03" = 7
 "W-04" = 7
 "W-05" = 7
-# The essay link and its publication date are a dated event.
-"W-07" = "none"
+# The essay is live text its author can revise (it dropped its replay section after
+# publication), so the row that summarizes it is re-read monthly.
+"W-07" = 30
 
 "C-21" = "none"
 
