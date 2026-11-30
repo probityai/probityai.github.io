@@ -7,7 +7,9 @@
 The page prints one verdict table per corpus family: each outside implementation at its pinned
 commit and at the head of its default branch, pass, fail or not runnable, with the vectors that
 failed and the run that produced the verdict. Implementations with no entry point that takes the
-corpus are listed with the tree that was read. Edit the data, not the page.
+corpus are listed with the tree that was read. Only implementations whose repository data/naming.toml
+lists are named; each section counts the rest, and the meta description and prose state only what the
+page shows. Edit the data, not the page.
 """
 from __future__ import annotations
 
@@ -101,6 +103,17 @@ def withheld(count: int, where: str) -> list[str]:
     return [f"{count} {noun} {where} {verb} not named here: the repository does not meet the naming rule in `data/naming.toml`.", ""]
 
 
+def description(shows_scores: bool) -> str:
+    """The page's meta description, true to what the page shows: verdicts only when it names a scored row."""
+    if shows_scores:
+        return ("Pass, fail or not runnable for each outside implementation this page names, against the pinned "
+                "agent-evidence-vectors corpus, at its pinned commit and at the head of its default branch, with the "
+                "failing vectors and the run that produced each verdict; the others are counted.")
+    return ("How outside implementations are scored against the pinned agent-evidence-vectors corpus, the ones this "
+            "page names under its naming rule, and a count of the scored, not runnable and held implementations it "
+            "does not name.")
+
+
 def render(board: dict, results: dict, naming: Naming | None = None) -> str:
     """The page. An implementation is named only when data/naming.toml lists its repository; the
     others are counted per section. With no naming data given, the committed file applies."""
@@ -117,12 +130,12 @@ def render(board: dict, results: dict, naming: Naming | None = None) -> str:
         'title: "Conformance board"',
         'subtitle: "Outside implementations we can run, scored against one pinned corpus"',
         f'status: "Generated from the board data; corpus agent-evidence-vectors {meta["vectors_version"]}, results of {results["generated"]}."',
-        'description: "Pass, fail or not runnable for each outside implementation against the pinned agent-evidence-vectors corpus, at its pinned commit and at the head of its default branch, with the failing vectors and the run that produced each verdict."',
+        f'description: "{description(bool(scored))}"',
         "---",
         "",
         HEADER.rstrip("\n"),
         "",
-        f"A scored row runs an outside implementation's own code on the saved records of [agent-evidence-vectors](https://pypi.org/project/agent-evidence-vectors/) {meta['vectors_version']}. Our CI re-runs every score on a schedule and whenever the implementation's default branch moves, so a verdict at a new upstream commit appears here without anyone asking for it. Pass means the harness executed every vector and none failed. Fail means it executed every vector and some failed. Not runnable means the implementation could not be run to completion on that corpus, and the cell says why.",
+        f"A scored row runs an outside implementation's own code on the saved records of [agent-evidence-vectors](https://pypi.org/project/agent-evidence-vectors/) {meta['vectors_version']}. Our CI re-runs every score on a schedule and whenever the implementation's default branch moves. A row this page names then shows the verdict at the new upstream commit without anyone asking for it; an implementation the page does not name is counted in its section, and its verdict is not shown. Pass means the harness executed every vector and none failed. Fail means it executed every vector and some failed. Not runnable means the implementation could not be run to completion on that corpus, and the cell says why.",
         "",
         *(["A verdict is kept only when the same adapter first passes two controls: the corpus's reference canonicalizer must pass every vector, and a deliberately wrong canonicalizer must fail the ten vectors the corpus expects it to fail. For the anchor stream the control is that the runner reproduces the corpus's own recording of a published verifier tag on every member. A failure in a row below therefore comes from the implementation, not from the adapter or the harness. Each implementation's declared scope is printed beside its verdict. A vector outside the scope an implementation declares is a difference of profile, and the row says so rather than hiding it.", ""] if scored else []),
     ]
@@ -165,7 +178,7 @@ def render(board: dict, results: dict, naming: Naming | None = None) -> str:
         *withheld(hidden["not-runnable"], "read and found not runnable"),
         "## Not scored on this board",
         "",
-        "The board's publication rules hold these implementations out of the tables above. They are listed so the board covers the field it names.",
+        "The board's publication rules hold these implementations out of the scored tables. The table lists each one the naming rule lets this page name, and the count below it gives the rest.",
         "",
         "| implementation | pinned commit |",
         "|---|---|",

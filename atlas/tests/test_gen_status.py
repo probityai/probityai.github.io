@@ -110,10 +110,11 @@ def test_real_outside_packet_can_support_a_local_unknown_intake_candidate():
     candidate["limits"].append("Local contract-test review candidate; no new outside submission, execution or custody claim")
     register = {"protocolVersion": "0.1", "records": [candidate]}
     validate_register(register, ROOT)
-    browser_page = markdown(register)
+    listed = allow(records=(candidate["id"],))
+    browser_page = markdown(register, listed)
     assert '| separate-operational-control-review | unknown |' in browser_page
     assert '<option value="unknown">unknown</option>' in browser_page
-    page = gen.render(register, open_cells())
+    page = gen.render(register, open_cells(), naming=listed)
     assert "| unknown, observation unresolved (`unknown`) | 0 | 1 | 0 | **1** |" in page
     assert "| records | 0 | 1 | 0 | **1** |" in page
     assert register_path.read_bytes() == original
@@ -123,7 +124,7 @@ def test_real_outside_packet_can_support_a_local_unknown_intake_candidate():
 
 def test_start_cells_lead_and_are_not_repeated():
     page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells(), naming=allow())
-    start, rest = page.split("## Every open cell", 1)
+    start, rest = page.split("## Every open cell (2)", 1)
     assert "**B x X**" in start and "a passing case shows x" in start
     assert "b cannot show x" not in rest and "a cannot show x" in rest
 
@@ -196,8 +197,10 @@ def test_unlisted_cell_and_its_start_entry_are_left_out_and_starts_renumbered():
     page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, cells, naming=allow())
     assert "small.example.net" not in page and "b cannot show x" not in page
     assert "Start with this one:" in page and "1. **C x X**" in page
-    assert "## Every open cell (2)" in page and "The 1 cell above" in page
-    assert "1 further open cell concerns a source" in page and "and 2 open cells." in page
+    assert "## Open cells this page names (2 of 3)" in page and "The 1 cell above" in page
+    assert "## Every open cell" not in page
+    assert "1 further open cell concerns a source" in page
+    assert "and 3 open cells; under its naming rule the page lists 1 records and 2 open cells." in page
 
 
 def test_unlisted_filed_runs_leave_only_a_count():
@@ -213,3 +216,16 @@ def test_default_naming_is_the_committed_file():
     page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells())
     assert "p-run" not in page
     assert "2 open cells concern a source" in page
+
+
+def test_headings_and_metadata_say_every_only_when_nothing_is_left_out():
+    register = {"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}
+    full = gen.render(register, open_cells(), naming=allow())
+    assert "## Every record" in full and "## Every open cell (2)" in full
+    assert 'status: "Generated from the Lab register (1 records, 1 claim results) and 2 open cells."' in full
+    assert 'description: "Every retained Lab claim result' in full
+    register["records"].append(record("small-run", ["pass"], {"runner": "Probity CI"}))
+    part = gen.render(register, open_cells(), naming=allow(records=("p-run",)))
+    assert "## Records this page names (1 of 2)" in part and "## Every record" not in part
+    meta = next(line for line in part.splitlines() if line.startswith("description:"))
+    assert "Every" not in meta and "each record the page names" in meta
