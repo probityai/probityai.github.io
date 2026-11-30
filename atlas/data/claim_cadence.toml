@@ -95,12 +95,13 @@
 "P-06" = "none"
 "P-07" = "none"
 "P-35" = "none"
+"P-10" = "none"
+"P-70" = "none"
 "P-36" = "none"
 "P-37" = "none"
 "P-38" = "none"
 "P-08" = "none"
 "P-09" = "none"
-"P-10" = 7
 "P-11" = "none"
 "P-12" = "none"
 "P-13" = "none"
@@ -165,7 +166,6 @@
 "P-68" = "none"
 "P-69" = "none"
 # The maintainer's current recurring integration state can change.
-"P-70" = 7
 # Preserved AG2 and REMORA records and original dated publications.
 "P-71" = "none"
 "P-72" = "none"

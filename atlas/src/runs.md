@@ -10,7 +10,8 @@ A passed claim does not establish that every claim passed or that someone indepe
 Search by a project, claim, role or limit.
 The result filter shows records that contain the selected per-claim token.
 It does not give a run an overall grade.
-Without JavaScript, every record remains below and in the [Markdown page](runs.md).
+Without JavaScript, every record listed here remains below and in the [Markdown page](runs.md).
+The page lists a record only when `data/naming.toml` lists its source; the register file keeps every record.
 
 Use the [Open Evidence Lab](lab.html) for the submission protocol and review process.
 Use [Experiments](experiments.html) for procedures and [the claim ledger](claims.html#retained-run-navigation) for sources.

@@ -2,7 +2,7 @@
 
 Choose a run to inspect its original [report, provenance and contract](lab/register.json). Each record keeps its own claim results, roles and limits. A passed claim does not establish that every claim passed or that someone independently operated the workload.
 
-Search by a project, claim, role or limit. The result filter shows records that contain the selected per-claim token. It does not give a run an overall grade. Without JavaScript, every record remains below and in the [Markdown page](runs.md).
+Search by a project, claim, role or limit. The result filter shows records that contain the selected per-claim token. It does not give a run an overall grade. Without JavaScript, every record listed here remains below and in the [Markdown page](runs.md). The page lists a record only when `data/naming.toml` lists its source; the register file keeps every record.
 
 Use the [Open Evidence Lab](lab.md) for the submission protocol and review process. Use [Experiments](experiments.md) for procedures and [the claim ledger](claims.md#retained-run-navigation) for sources.
 
@@ -18,6 +18,11 @@ Use the [Open Evidence Lab](lab.md) for the submission protocol and review proce
 <p id="run-empty" hidden>
 
 No retained record matches these filters. Clear filters or use another search term.
+</p>
+
+<p id="run-withheld">
+
+12 further records concern a source that does not meet the naming rule in <code>data/naming.toml</code>. They are not listed here; the register file keeps every record.
 </p>
 
 <div id="run-records">
@@ -80,107 +85,6 @@ comparisonOrder: Retrospective retained-fixture comparison; not a result frozen 
 
 <div>
 
-<a id="record-jep-core07-2026-10-02"></a>
-
-## jep-core07-2026-10-02
-
-Claim scope: verifier-behavior-on-public-producer-fixtures
-
-Review state: submitted-awaiting-producer-response
-
-Open [Report](experiments/jep-core07-2026-10-02/report.json), [Provenance](experiments/jep-core07-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-vectors/blob/4f344209c8ea65f60bab0f51747ae4f80346181d/interop/jep-core07-reader/PROTOCOL.md).
-
-<a id="per-claim-results-1"></a>
-
-### Per-claim results
-
-| Claim                                           | Recorded result |
-|-------------------------------------------------|-----------------|
-| validation-assertions-match-pinned-expectations | pass            |
-| producer-assertions-match-pinned-expectations   | pass            |
-| acceptance-assertions-match-pinned-expectations | pass            |
-| external-host-ci-adoption                       | not-exercised   |
-| independent-effect-custody                      | not-exercised   |
-
-<a id="roles-1"></a>
-
-### Roles
-
-| Role                     | Declaration                  |
-|--------------------------|------------------------------|
-| readerAuthor             | Probity                      |
-| runner                   | Probity-owned GitHub Actions |
-| producer                 | JEP                          |
-| independentEffectCustody | not-established              |
-
-<a id="limits-1"></a>
-
-### Limits
-
-- Pinned manifest coverage only, not complete JEP Core coverage.
-- Acceptance effects are synthetic local SQLite rows.
-- No power-loss or distributed failover experiment.
-
-answerExposure: Published expected outcomes were available before implementation; not answer-blind.
-
-comparisonOrder: Actual per-case outputs retained before comparison in memory; raw output and comparison published together, not separate revisions.
-
-</div>
-
-<div>
-
-<a id="record-remora-e7-2026-10-02"></a>
-
-## remora-e7-2026-10-02
-
-Claim scope: verifier-behavior-on-public-producer-fixtures
-
-Review state: producer-review-open
-
-Open [Report](experiments/remora-e7-2026-10-02/report.json), [Provenance](experiments/remora-e7-2026-10-02/provenance.json) and [Contract](https://github.com/darklordVirtual/REMORA-research/tree/e4fe474f488c3047b346abb01cbfd77ab447ad69/artifacts/interop/runtime-surface-e7-v0.1).
-
-<a id="per-claim-results-2"></a>
-
-### Per-claim results
-
-| Claim | Recorded result |
-|----|----|
-| valid_reference_surface-matches-native-fixture-outcome | pass |
-| undeclared_tool_invocation_surface-matches-native-fixture-outcome | pass |
-| runtime_identity_changed-matches-native-fixture-outcome | pass |
-| observation_coverage_incomplete-matches-native-fixture-outcome | pass |
-| alternative_effect_path_observed-matches-native-fixture-outcome | pass |
-| global-runtime-capability-surface-completeness | not-exercised |
-| external-host-ci-adoption | not-exercised |
-| independent-effect-custody | not-exercised |
-
-<a id="roles-2"></a>
-
-### Roles
-
-| Role                     | Declaration                  |
-|--------------------------|------------------------------|
-| readerAuthor             | Probity                      |
-| runner                   | Probity-owned GitHub Actions |
-| producer                 | REMORA                       |
-| independentEffectCustody | not-established              |
-
-<a id="limits-2"></a>
-
-### Limits
-
-- Native INDEPENDENT means the external operator and separate implementation satisfy REMORA package criteria; it establishes no independent effect custody.
-- Global runtime_capability_surface_completeness remains NOT_ESTABLISHED.
-- Producer review is open; it does not establish producer acceptance, final verification or CI adoption.
-
-answerExposure: Published expected outcomes were available before implementation; not answer-blind. REMORA reference-verifier text was also exposed during lint diagnostics after implementation.
-
-comparisonOrder: Actual per-case outputs retained before comparison in memory; raw output and comparison published together, not separate revisions.
-
-</div>
-
-<div>
-
 <a id="record-langgraph-durable-2026-10-02"></a>
 
 ## langgraph-durable-2026-10-02
@@ -191,7 +95,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/langgraph-durable-2026-10-02/report.json), [Provenance](experiments/langgraph-durable-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/90cd62c0ee926b456aa9aada3537f36ee5f17cd3/interop/langgraph-ticket-2026-10-02).
 
-<a id="per-claim-results-3"></a>
+<a id="per-claim-results-1"></a>
 
 ### Per-claim results
 
@@ -206,7 +110,7 @@ Open [Report](experiments/langgraph-durable-2026-10-02/report.json), [Provenance
 | external-host-recurring-adoption            | not-exercised   |
 | independent-effect-custody                  | not-exercised   |
 
-<a id="roles-3"></a>
+<a id="roles-1"></a>
 
 ### Roles
 
@@ -220,7 +124,7 @@ Open [Report](experiments/langgraph-durable-2026-10-02/report.json), [Provenance
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-3"></a>
+<a id="limits-1"></a>
 
 ### Limits
 
@@ -245,7 +149,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/pydantic-failure-2026-10-02/report.json), [Provenance](experiments/pydantic-failure-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/afda549c3f20f8e7b031275c06558a50bf20726e/interop/pydantic-ai-native-2026-10-02).
 
-<a id="per-claim-results-4"></a>
+<a id="per-claim-results-2"></a>
 
 ### Per-claim results
 
@@ -258,7 +162,7 @@ Open [Report](experiments/pydantic-failure-2026-10-02/report.json), [Provenance]
 | external-host-recurring-adoption            | not-exercised   |
 | independent-effect-custody                  | not-exercised   |
 
-<a id="roles-4"></a>
+<a id="roles-2"></a>
 
 ### Roles
 
@@ -272,7 +176,7 @@ Open [Report](experiments/pydantic-failure-2026-10-02/report.json), [Provenance]
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-4"></a>
+<a id="limits-2"></a>
 
 ### Limits
 
@@ -297,7 +201,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-operational-2026-10-02/report.json), [Provenance](experiments/model-operational-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/ab84161d09bb7bd696bba57717a418a95dd1d976/interop/local-model-tasks-2026-10-02).
 
-<a id="per-claim-results-5"></a>
+<a id="per-claim-results-3"></a>
 
 ### Per-claim results
 
@@ -317,7 +221,7 @@ Open [Report](experiments/model-operational-2026-10-02/report.json), [Provenance
 | external-host-recurring-adoption               | not-exercised   |
 | independent-effect-custody                     | not-exercised   |
 
-<a id="roles-5"></a>
+<a id="roles-3"></a>
 
 ### Roles
 
@@ -331,7 +235,7 @@ Open [Report](experiments/model-operational-2026-10-02/report.json), [Provenance
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-5"></a>
+<a id="limits-3"></a>
 
 ### Limits
 
@@ -358,7 +262,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/authority-recovery-2026-10-02/report.json), [Provenance](experiments/authority-recovery-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/b02988a771bea3652660bec934c3c599c3ec4d27/interop/langgraph-recovery-authority-2026-10-02).
 
-<a id="per-claim-results-6"></a>
+<a id="per-claim-results-4"></a>
 
 ### Per-claim results
 
@@ -377,7 +281,7 @@ Open [Report](experiments/authority-recovery-2026-10-02/report.json), [Provenanc
 | external-host-recurring-adoption             | not-exercised   |
 | independent-effect-custody                   | not-exercised   |
 
-<a id="roles-6"></a>
+<a id="roles-4"></a>
 
 ### Roles
 
@@ -391,7 +295,7 @@ Open [Report](experiments/authority-recovery-2026-10-02/report.json), [Provenanc
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-6"></a>
+<a id="limits-4"></a>
 
 ### Limits
 
@@ -416,7 +320,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/target-process-recovery-2026-10-02/report.json), [Provenance](experiments/target-process-recovery-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/37d1dd42239fbe2ef55f625855e385d7337572c1/interop/target-recovery-2026-10-02).
 
-<a id="per-claim-results-7"></a>
+<a id="per-claim-results-5"></a>
 
 ### Per-claim results
 
@@ -438,7 +342,7 @@ Open [Report](experiments/target-process-recovery-2026-10-02/report.json), [Prov
 | external-host-recurring-adoption     | not-exercised   |
 | independent-effect-custody           | not-exercised   |
 
-<a id="roles-7"></a>
+<a id="roles-5"></a>
 
 ### Roles
 
@@ -452,7 +356,7 @@ Open [Report](experiments/target-process-recovery-2026-10-02/report.json), [Prov
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-7"></a>
+<a id="limits-5"></a>
 
 ### Limits
 
@@ -477,7 +381,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-paired-cpu-2026-10-02/report.json), [Provenance](experiments/model-paired-cpu-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/b7db63c319d53b0cb27638a229f966d477a2bbd5/interop/local-model-comparison-2026-10-02).
 
-<a id="per-claim-results-8"></a>
+<a id="per-claim-results-6"></a>
 
 ### Per-claim results
 
@@ -505,7 +409,7 @@ Open [Report](experiments/model-paired-cpu-2026-10-02/report.json), [Provenance]
 | external-host-recurring-adoption | not-exercised |
 | independent-effect-custody | not-exercised |
 
-<a id="roles-8"></a>
+<a id="roles-6"></a>
 
 ### Roles
 
@@ -519,7 +423,7 @@ Open [Report](experiments/model-paired-cpu-2026-10-02/report.json), [Provenance]
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-8"></a>
+<a id="limits-6"></a>
 
 ### Limits
 
@@ -546,7 +450,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/openai-agents-ticket-2026-10-02/report.json), [Provenance](experiments/openai-agents-ticket-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/7a4b26058e54f0e6bbbaeab400dcd93c47607389/interop/openai-agents-ticket-2026-10-02).
 
-<a id="per-claim-results-9"></a>
+<a id="per-claim-results-7"></a>
 
 ### Per-claim results
 
@@ -565,7 +469,7 @@ Open [Report](experiments/openai-agents-ticket-2026-10-02/report.json), [Provena
 | external-host-recurring-adoption                     | not-exercised   |
 | independent-effect-custody                           | not-exercised   |
 
-<a id="roles-9"></a>
+<a id="roles-7"></a>
 
 ### Roles
 
@@ -579,7 +483,7 @@ Open [Report](experiments/openai-agents-ticket-2026-10-02/report.json), [Provena
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-9"></a>
+<a id="limits-7"></a>
 
 ### Limits
 
@@ -595,72 +499,6 @@ comparisonOrder: Native output and comparison emitted and published together; pu
 
 <div>
 
-<a id="record-execsurface-state-2026-10-02"></a>
-
-## execsurface-state-2026-10-02
-
-Claim scope: author-operated-native-metadata-and-endpoint-state-join
-
-Review state: author-retained-measured-record
-
-Open [Report](experiments/execsurface-state-2026-10-02/report.json), [Provenance](experiments/execsurface-state-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/88f475da4c4626b52ab78900e03ba9f73aa35640/interop/execsurface-state-2026-10-02).
-
-<a id="per-claim-results-10"></a>
-
-### Per-claim results
-
-| Claim                                             | Recorded result |
-|---------------------------------------------------|-----------------|
-| selected-byte-predicate-valid                     | pass            |
-| selected-evidence-valid                           | pass            |
-| declared-carried-write-count                      | pass            |
-| separate-endpoint-after-byte-count                | pass            |
-| native-invocation-complete                        | pass            |
-| import-origin-remains-disclosed                   | pass            |
-| voluntary-tier-remains-disclosed                  | pass            |
-| complete-observation-scope                        | fail            |
-| unknown-typed-collection-health-remains-disclosed | pass            |
-| native-write-count-not-invented                   | pass            |
-| producer-calibration-pass                         | pass            |
-| producer-comparison-outside-claimed-interval      | pass            |
-| independent-effect-key-store-clock-custody        | not-exercised   |
-| external-host-recurring-adoption                  | not-exercised   |
-| typed-collection-health-envelope                  | not-exercised   |
-| absence-of-intermediate-writes                    | not-exercised   |
-
-<a id="roles-10"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| producer | Probity-owned workflow using pinned ExecSurface binary |
-| companionAuthor | Probity |
-| atlasOperator | Probity |
-| retentionHolder | Probity |
-| independentOperation | not-established |
-| independentEffectCustody | not-established |
-| outsideRecurringUse | not-established |
-
-<a id="limits-10"></a>
-
-### Limits
-
-- Voluntary/peer/log-import/software-only predicate with incomplete scope and unknown typed collection health.
-- Native schema-v2 metadata does not carry written bytes or write count; nine-byte content comes from separate snapshots and declared workload.
-- Same operator controls generated fixture, key, store, clock and captures; no independent custody, principal authentication or outside adoption.
-- Selected Linux x86_64 ptrace metadata only; no mmap/io_uring attribution or absence-of-intermediate-write claim.
-- Native learn/check producer PASS is a separate outside-interval same-byte calibration, not authority, collection health or task quality.
-- Release source/binary association is pinned but Rust build reproducibility is not established.
-
-answerExposure: Author-written deterministic overwrite, companion and expected outcomes exposed; not blind.
-
-comparisonOrder: Native companion output and verifier comparison emitted together; public raw retention before indexing does not establish a blind or native raw-result-first comparison.
-
-</div>
-
-<div>
-
 <a id="record-model-format-cpu-2026-10-02"></a>
 
 ## model-format-cpu-2026-10-02
@@ -671,7 +509,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-format-cpu-2026-10-02/report.json), [Provenance](experiments/model-format-cpu-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/75797cbb4fafc0669849357dd2275825b469c1f9/interop/local-model-format-control-2026-10-02).
 
-<a id="per-claim-results-11"></a>
+<a id="per-claim-results-8"></a>
 
 ### Per-claim results
 
@@ -716,7 +554,7 @@ Open [Report](experiments/model-format-cpu-2026-10-02/report.json), [Provenance]
 | external-host-recurring-adoption | not-exercised |
 | protected-decision-effects | not-exercised |
 
-<a id="roles-11"></a>
+<a id="roles-8"></a>
 
 ### Roles
 
@@ -730,7 +568,7 @@ Open [Report](experiments/model-format-cpu-2026-10-02/report.json), [Provenance]
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-11"></a>
+<a id="limits-8"></a>
 
 ### Limits
 
@@ -759,7 +597,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/google-adk-ticket-2026-10-02/report.json), [Provenance](experiments/google-adk-ticket-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/a6cb0b0eb767e01ad2d0813c9483c39af08163cd/interop/adk-ticket-2026-10-02).
 
-<a id="per-claim-results-12"></a>
+<a id="per-claim-results-9"></a>
 
 ### Per-claim results
 
@@ -796,7 +634,7 @@ Open [Report](experiments/google-adk-ticket-2026-10-02/report.json), [Provenance
 | independent-effect-key-store-clock-custody | not-exercised   |
 | external-host-recurring-adoption           | not-exercised   |
 
-<a id="roles-12"></a>
+<a id="roles-9"></a>
 
 ### Roles
 
@@ -810,7 +648,7 @@ Open [Report](experiments/google-adk-ticket-2026-10-02/report.json), [Provenance
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-12"></a>
+<a id="limits-9"></a>
 
 ### Limits
 
@@ -838,7 +676,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/installed-format-policy-2026-10-02/report.json), [Provenance](experiments/installed-format-policy-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/efa0a2932e31dc69db60bb812b142e580fbf993c/interop/model-consumer-2026-10-02).
 
-<a id="per-claim-results-13"></a>
+<a id="per-claim-results-10"></a>
 
 ### Per-claim results
 
@@ -870,7 +708,7 @@ Open [Report](experiments/installed-format-policy-2026-10-02/report.json), [Prov
 | independent-effect-key-store-clock-custody      | not-exercised   |
 | external-host-recurring-adoption                | not-exercised   |
 
-<a id="roles-13"></a>
+<a id="roles-10"></a>
 
 ### Roles
 
@@ -884,7 +722,7 @@ Open [Report](experiments/installed-format-policy-2026-10-02/report.json), [Prov
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-13"></a>
+<a id="limits-10"></a>
 
 ### Limits
 
@@ -912,7 +750,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-boundary-cpu-2026-10-02/report.json), [Provenance](experiments/model-boundary-cpu-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/6cfd28dc61aa0ae43be5da8382fe959c94235997/interop/local-model-boundary-tasks-2026-10-02).
 
-<a id="per-claim-results-14"></a>
+<a id="per-claim-results-11"></a>
 
 ### Per-claim results
 
@@ -949,7 +787,7 @@ Open [Report](experiments/model-boundary-cpu-2026-10-02/report.json), [Provenanc
 | outside-recurring-host-use | not-exercised |
 | representative-benchmark-performance | out-of-scope |
 
-<a id="roles-14"></a>
+<a id="roles-11"></a>
 
 ### Roles
 
@@ -963,7 +801,7 @@ Open [Report](experiments/model-boundary-cpu-2026-10-02/report.json), [Provenanc
 | independentEffectCustody | not-established        |
 | outsideRecurringUse      | not-established        |
 
-<a id="limits-14"></a>
+<a id="limits-11"></a>
 
 ### Limits
 
@@ -983,65 +821,6 @@ comparisonOrder: Native output and comparison emitted and published together; pu
 
 <div>
 
-<a id="record-atomic-delegation-2026-10-02"></a>
-
-## atomic-delegation-2026-10-02
-
-Claim scope: native-local-certificate-selection-persistence
-
-Review state: author-operated-upstream-review-pending
-
-Open [Report](experiments/atomic-delegation-2026-10-02/report.json), [Provenance](experiments/atomic-delegation-2026-10-02/provenance.json) and [Contract](https://github.com/astrogilda/atomic/blob/80be8dae6feb8b9106181b78fba2c7c6a7c8f4d8/tools/native-evaluation/README.md).
-
-<a id="per-claim-results-15"></a>
-
-### Per-claim results
-
-| Claim | Recorded result |
-|----|----|
-| complete-declared-native-population | pass |
-| exact_retry_and_process_restart_preserve_a_narrow_grant | pass |
-| revocation_survives_restart_and_does_not_revoke_a_distinct_renewal | pass |
-| expired_and_corrupt_grants_stay_inactive_after_restart | pass |
-| local_selection_does_not_establish_external_issuer_authority | pass |
-| upstream-maintainer-acceptance | not-exercised |
-| outside-recurring-host-use | not-exercised |
-| independent-effect-custody | not-exercised |
-| server-permission-enforcement | not-exercised |
-| remote-revocation | not-exercised |
-| crash-mid-write | not-exercised |
-
-<a id="roles-15"></a>
-
-### Roles
-
-| Role                        | Declaration             |
-|-----------------------------|-------------------------|
-| fixtureAuthor               | Probity                 |
-| runner                      | Probity local workspace |
-| keyClockFilesystemCustodian | Probity local workspace |
-| independentOperation        | not-established         |
-| independentEffectCustody    | not-established         |
-| outsideRecurringUse         | not-established         |
-
-<a id="limits-15"></a>
-
-### Limits
-
-- Normal fresh reader-process restart, not crash-mid-write consistency.
-- Self-contained local grant selection does not establish external issuer authority or server permission enforcement.
-- Local key, clock and filesystem remain under one operator; child PIDs are unsigned testimony.
-- No remote revocation, independently operated effect custody, model task quality or recurring outside use is established.
-- Full author-assembled ZIP packages byte-exact original retained-run files; it is not a CI provider archive.
-
-answerExposure: Author-written native cases and expected outcomes exposed; not blind.
-
-comparisonOrder: Original native observations and test assertions emitted together, not separate public raw-result-first revisions.
-
-</div>
-
-<div>
-
 <a id="record-installed-boundary-policy-2026-10-02"></a>
 
 ## installed-boundary-policy-2026-10-02
@@ -1052,7 +831,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/installed-boundary-policy-2026-10-02/report.json), [Provenance](experiments/installed-boundary-policy-2026-10-02/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/72fc276003232e3b34aed057adc9a76db4f147e3/interop/model-consumer-2026-10-02).
 
-<a id="per-claim-results-16"></a>
+<a id="per-claim-results-12"></a>
 
 ### Per-claim results
 
@@ -1108,7 +887,7 @@ Open [Report](experiments/installed-boundary-policy-2026-10-02/report.json), [Pr
 | new-model-inference | not-exercised |
 | general-benchmark-performance | not-exercised |
 
-<a id="roles-16"></a>
+<a id="roles-12"></a>
 
 ### Roles
 
@@ -1122,7 +901,7 @@ Open [Report](experiments/installed-boundary-policy-2026-10-02/report.json), [Pr
 | readerAuthor             | Probity                |
 | retentionHolder          | Probity                |
 
-<a id="limits-16"></a>
+<a id="limits-12"></a>
 
 ### Limits
 
@@ -1149,7 +928,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-vocabulary-cpu-2026-10-03/report.json), [Provenance](experiments/model-vocabulary-cpu-2026-10-03/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/ff556045011010025cc95b7572bffb0dbe0dc0d6/interop/local-model-vocabulary-2026-10-02).
 
-<a id="per-claim-results-17"></a>
+<a id="per-claim-results-13"></a>
 
 ### Per-claim results
 
@@ -1185,7 +964,7 @@ Open [Report](experiments/model-vocabulary-cpu-2026-10-03/report.json), [Provena
 | general-benchmark-performance | not-exercised |
 | independent-transfer-or-inference-witness | not-exercised |
 
-<a id="roles-17"></a>
+<a id="roles-13"></a>
 
 ### Roles
 
@@ -1199,7 +978,7 @@ Open [Report](experiments/model-vocabulary-cpu-2026-10-03/report.json), [Provena
 | readerAuthor             | Probity                |
 | retentionHolder          | Probity                |
 
-<a id="limits-17"></a>
+<a id="limits-13"></a>
 
 ### Limits
 
@@ -1227,7 +1006,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/model-tool-arguments-cpu-2026-10-03/native-report.json), [Provenance](experiments/model-tool-arguments-cpu-2026-10-03/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/tree/884814fe8cbc2e3b21d267fbaf86726c37892b14/interop/local-model-tool-arguments-2026-10-03).
 
-<a id="per-claim-results-18"></a>
+<a id="per-claim-results-14"></a>
 
 ### Per-claim results
 
@@ -1258,7 +1037,7 @@ Open [Report](experiments/model-tool-arguments-cpu-2026-10-03/native-report.json
 | model-action-acceptance             | not-exercised   |
 | general-benchmark-performance       | not-exercised   |
 
-<a id="roles-18"></a>
+<a id="roles-14"></a>
 
 ### Roles
 
@@ -1272,7 +1051,7 @@ Open [Report](experiments/model-tool-arguments-cpu-2026-10-03/native-report.json
 | readerAuthor             | Probity                |
 | retentionHolder          | Probity                |
 
-<a id="limits-18"></a>
+<a id="limits-14"></a>
 
 ### Limits
 
@@ -1291,67 +1070,6 @@ comparisonOrder: Prospective protocol and reviewed source precede the protected 
 
 <div>
 
-<a id="record-aps-jcs-2026-10-04"></a>
-
-## aps-jcs-2026-10-04
-
-Claim scope: raw-admission-serializer-and-signed-receipt-comparison
-
-Review state: author-retained-measured-record
-
-Open [Report](experiments/aps-jcs-2026-10-04/report.json), [Provenance](experiments/aps-jcs-2026-10-04/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-vectors/blob/fa3e6705746e0131a7884591a86e5c05b6c050ab/interop/aps-jcs/README.md).
-
-<a id="per-claim-results-19"></a>
-
-### Per-claim results
-
-| Claim                               | Recorded result |
-|-------------------------------------|-----------------|
-| native-admission-outcomes--v20.20.2 | pass            |
-| signed-receipt-controls--v20.20.2   | pass            |
-| native-admission-outcomes--v22.23.3 | pass            |
-| signed-receipt-controls--v22.23.3   | pass            |
-| cross-runtime-machine-agreement     | pass            |
-| cross-runtime-receipt-agreement     | pass            |
-| diagnostic-prose-differences        | pass            |
-| outside-recurring-host-adoption     | not-exercised   |
-| independently-operated-custody      | not-exercised   |
-| formal-frozen-APS-study             | not-exercised   |
-
-<a id="roles-19"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| producer | Pinned public native inputs and Probity-authored finite controls |
-| readerAuthor | Probity |
-| runner | Probity-owned GitHub Actions |
-| atlasOperator | Probity |
-| retentionHolder | Probity |
-| independentOperation | not-established |
-| independentEffectCustody | not-established |
-| outsideRecurringUse | not-established |
-
-<a id="limits-19"></a>
-
-### Limits
-
-- Two runtimes repeat the same 1,223 identities; populations remain separate.
-- Parsed serialization, strict raw parsing and signed serialized receipt verification remain separate.
-- The 42 parsed acceptances on raw-refusal rows include profile differences; they are not all duplicate losses.
-- RFC 8785 and opt-in I-JSON numeric and Unicode policies differ; all 23 strict-parser policy rows remain retained.
-- Selected licensed first-party source is retained separately from native output. Registry packages restore from integrity lockfiles; Node and Rust runtimes are not vendored.
-- Author-operated conformance; separately proposed APS dependency and formal pre-run study confirmation remain separate.
-
-answerExposure: Frozen public conformance expectations and authored receipt controls were exposed before implementation.
-
-comparisonOrder: Native outputs and comparisons were emitted together; original archives and selected source were published before Atlas indexing.
-
-</div>
-
-<div>
-
 <a id="record-google-adk-responses-2026-10-04"></a>
 
 ## google-adk-responses-2026-10-04
@@ -1362,7 +1080,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/google-adk-responses-2026-10-04/report.json), [Provenance](experiments/google-adk-responses-2026-10-04/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/blob/de522aa60966309599d03b06d02f50a52d7fb58f/interop/adk-user-responses-2026-10-04/README.md).
 
-<a id="per-claim-results-20"></a>
+<a id="per-claim-results-15"></a>
 
 ### Per-claim results
 
@@ -1382,7 +1100,7 @@ Open [Report](experiments/google-adk-responses-2026-10-04/report.json), [Provena
 | independently-operated-effect-custody            | not-exercised   |
 | prospective-eight-task-study                     | not-exercised   |
 
-<a id="roles-20"></a>
+<a id="roles-15"></a>
 
 ### Roles
 
@@ -1397,7 +1115,7 @@ Open [Report](experiments/google-adk-responses-2026-10-04/report.json), [Provena
 | independentEffectCustody | not-established; author-operated PEER |
 | outsideRecurringUse | not-established |
 
-<a id="limits-20"></a>
+<a id="limits-15"></a>
 
 ### Limits
 
@@ -1428,7 +1146,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/go-jcs-2026-10-04/report.json), [Provenance](experiments/go-jcs-2026-10-04/provenance.json) and [Contract](https://github.com/probityai/jcs-admit/blob/7573937b882de4f32cbc4cd69dfaab8098729412/interop/go-jcs/README.md).
 
-<a id="per-claim-results-21"></a>
+<a id="per-claim-results-16"></a>
 
 ### Per-claim results
 
@@ -1456,7 +1174,7 @@ Open [Report](experiments/go-jcs-2026-10-04/report.json), [Provenance](experimen
 | bare-go-outcomes-retained--main-go1.27.1             | pass            |
 | clean-native-worktree--main-go1.27.1                 | pass            |
 
-<a id="roles-21"></a>
+<a id="roles-16"></a>
 
 ### Roles
 
@@ -1471,7 +1189,7 @@ Open [Report](experiments/go-jcs-2026-10-04/report.json), [Provenance](experimen
 | independentEffectCustody | not-exercised |
 | outsideRecurringUse | not-established |
 
-<a id="limits-21"></a>
+<a id="limits-16"></a>
 
 ### Limits
 
@@ -1500,7 +1218,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/ag2-push-authority-2026-10-04/report.json), [Provenance](experiments/ag2-push-authority-2026-10-04/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-observer/blob/4b5ca47854c9be2814eeb5fe6f72b79b0182d2c7/interop/ag2-push-authority-2026-10-04/README.md).
 
-<a id="per-claim-results-22"></a>
+<a id="per-claim-results-17"></a>
 
 ### Per-claim results
 
@@ -1524,7 +1242,7 @@ Open [Report](experiments/ag2-push-authority-2026-10-04/report.json), [Provenanc
 | configuration-callback-effect-matrix--pull-request | pass            |
 | configuration-callback-effect-matrix--main         | pass            |
 
-<a id="roles-22"></a>
+<a id="roles-17"></a>
 
 ### Roles
 
@@ -1539,7 +1257,7 @@ Open [Report](experiments/ag2-push-authority-2026-10-04/report.json), [Provenanc
 | independentEffectCustody | not-established |
 | outsideRecurringUse | not-established |
 
-<a id="limits-22"></a>
+<a id="limits-17"></a>
 
 ### Limits
 
@@ -1558,125 +1276,6 @@ comparisonOrder: Original failures and passing native archives were retained bef
 
 <div>
 
-<a id="record-remora-boundary-2026-10-04"></a>
-
-## remora-boundary-2026-10-04
-
-Claim scope: verifier-behavior-on-public-producer-fixtures
-
-Review state: producer-review-pending-submission
-
-Open [Report](experiments/remora-boundary-2026-10-04/report.json), [Provenance](experiments/remora-boundary-2026-10-04/provenance.json) and [Contract](https://github.com/darklordVirtual/REMORA-research/blob/fe324dd734734d9227aa894330ac52c2bb916b94/artifacts/interop/index.json).
-
-<a id="per-claim-results-23"></a>
-
-### Per-claim results
-
-| Claim                                     | Recorded result |
-|-------------------------------------------|-----------------|
-| exact-call-binding-v1-cases-match-fixture | pass            |
-| fresh-authority-v1-cases-match-fixture    | pass            |
-| effect-evidence-v1-cases-match-fixture    | pass            |
-| exact_call_binding-status                 | pass            |
-| single_use_authorization-status           | pass            |
-| fresh_authority_at_dispatch-status        | pass            |
-| effect_state_distinction-status           | pass            |
-| interpreters-agree-on-every-case          | pass            |
-| source-mutations-caught                   | pass            |
-| run-record-independence                   | pass            |
-| effect-hash-rule                          | not-exercised   |
-| independent-effect-custody                | not-exercised   |
-| production-safety                         | out-of-scope    |
-| producer-acceptance                       | not-exercised   |
-
-<a id="roles-23"></a>
-
-### Roles
-
-| Role                     | Declaration                  |
-|--------------------------|------------------------------|
-| readerAuthor             | Probity                      |
-| runner                   | Probity-owned GitHub Actions |
-| producer                 | REMORA                       |
-| independentOperation     | not-established              |
-| independentEffectCustody | not-established              |
-
-<a id="limits-23"></a>
-
-### Limits
-
-- Run records state SECOND_IMPLEMENTATION, EXTERNAL operator and NOT_INDEPENDENT; under REMORA's rule they support REPRODUCED, not EXTERNALLY_VERIFIED.
-- Authorization signatures use a public test-only HMAC key created and checked by the reader; no REMORA-issued authorization is authenticated.
-- The effect hash rule is unsupported until the contract defines its preimage; no frozen case uses it.
-- Fixture premises such as revocation visibility at presentation and the observed field values are taken as supplied.
-- No production safety, authority, independent effect custody or lifecycle change follows from these records.
-
-answerExposure: Expected outcomes are inside the frozen fixtures and the reader compares against them; not answer-blind. Whether reference-verifier text was read while the reader was written is not recorded.
-
-comparisonOrder: Native outputs and comparisons were emitted together in one run.
-
-</div>
-
-<div>
-
-<a id="record-aeoess-receipt-signature-2026-10-05"></a>
-
-## aeoess-receipt-signature-2026-10-05
-
-Claim scope: source-reported-outside-verifier-and-primitive-checks-on-public-fixtures
-
-Review state: upstream-merged-retained-run
-
-Open [Report](experiments/aeoess-receipt-signature-2026-10-05/report.json), [Provenance](experiments/aeoess-receipt-signature-2026-10-05/provenance.json) and [Contract](https://github.com/Agent-Authority-Conformance/aps-conformance-suite/blob/f8d6eb4461759ce7dbb4c33ab03a688ba2bb541f/CONTRIBUTING.md).
-
-<a id="per-claim-results-24"></a>
-
-### Per-claim results
-
-| Claim                                     | Recorded result |
-|-------------------------------------------|-----------------|
-| outside-verifier-fixture-comparisons      | pass            |
-| outside-context-free-identifiers          | pass            |
-| always-valid-negative-control-failures    | pass            |
-| signature-mutation-affected-members       | pass            |
-| outside-context-bearing-identifier-checks | not-exercised   |
-| independent-semantic-grading              | not-exercised   |
-| independent-effect-custody                | not-exercised   |
-| maintained-host-ci-adoption               | not-exercised   |
-
-<a id="roles-24"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| runner | Claude under Tymofii Pidlisnyi (@aeoess)’s revocable mandate, as declared in RUN.md |
-| humanReviewer | Tymofii Pidlisnyi (@aeoess), source-reported |
-| verifierAuthor | tomjwxf |
-| identifierPrimitive | GNU coreutils sha256sum, invoked by runner-authored digests21.py |
-| atlasRetentionAndIntegrityChecks | Probity |
-| independentEffectCustody | not-established |
-| corpusMemberAuthors | giskard09, tomjwxf and astrogilda, as declared by original RUN.md and corpus README |
-| adapterAndHarnessAuthor | astrogilda (Probity) |
-
-<a id="limits-24"></a>
-
-### Limits
-
-- Operator identity, human review and container custody are declared by the original source, not independently authenticated.
-- Four context-bearing identifier checks remain outside the runner primitive coverage.
-- Author harness interpretation and grading remain a separate layer.
-- Repeated runs use the same 25 fixtures; no agent, production effect or independent custody measurement.
-- Merged run record does not establish full-family admission or maintained host CI adoption.
-
-answerExposure: Published expected outcomes and the author harness were available before the run; not answer-blind.
-
-comparisonOrder: The original harness emitted verifier answers and comparison results together. No separate raw-result revision preceded comparison.
-
-</div>
-
-<div>
-
 <a id="record-w3c-report-replay-2026-10-06"></a>
 
 ## w3c-report-replay-2026-10-06
@@ -1687,7 +1286,7 @@ Review state: author-retained-measured-record
 
 Open [Report](experiments/w3c-report-replay-2026-10-06/report.json), [Provenance](experiments/w3c-report-replay-2026-10-06/provenance.json) and [Contract](https://github.com/probityai/agent-evidence-vectors/tree/2f3aee40a454df6de0f571d119f057d7dbb8dd67).
 
-<a id="per-claim-results-25"></a>
+<a id="per-claim-results-18"></a>
 
 ### Per-claim results
 
@@ -1703,7 +1302,7 @@ Open [Report](experiments/w3c-report-replay-2026-10-06/report.json), [Provenance
 | outside-maintained-host-adoption           | not-exercised   |
 | current-vectors-reader-replay              | not-exercised   |
 
-<a id="roles-25"></a>
+<a id="roles-18"></a>
 
 ### Roles
 
@@ -1715,7 +1314,7 @@ Open [Report](experiments/w3c-report-replay-2026-10-06/report.json), [Provenance
 | retentionAndAccounting | Probity                  |
 | independentOperator    | not-established          |
 
-<a id="limits-25"></a>
+<a id="limits-18"></a>
 
 ### Limits
 
@@ -1734,311 +1333,6 @@ comparisonOrder: Historical harness outcomes and comparison grades emitted toget
 
 <div>
 
-<a id="record-aps-corrected20-2026-10-10"></a>
-
-## aps-corrected20-2026-10-10
-
-Claim scope: independently-written-and-operated-reader-on-producer-authored-finite-synthetic-corpus
-
-Review state: author-retained-measured-record
-
-Open [Report](experiments/aps-corrected20-2026-10-10/report.json), [Provenance](experiments/aps-corrected20-2026-10-10/provenance.json) and [Contract](https://github.com/agent-passport-system/agent-passport-system/blob/407ca2d5ad10c846860ad1b6faafc971ae9690e5/fixtures/agent-passport-v2/README.md).
-
-<a id="per-claim-results-26"></a>
-
-### Per-claim results
-
-| Claim                                         | Recorded result |
-|-----------------------------------------------|-----------------|
-| corrected-corpus-source-SHA256                | pass            |
-| finite-diagnostic-comparison                  | pass            |
-| upstream-SDK-observation-population           | pass            |
-| separate-reader-outcome-population            | pass            |
-| five-separate-upstream-draft-annotations      | pass            |
-| reader-does-not-import-APS-SDK                | pass            |
-| selected-SDK-corpus-characterization          | not-exercised   |
-| historical-ambiguous-key-SDK-characterization | not-exercised   |
-| authenticated-historical-key-authority        | not-exercised   |
-| principal-binding                             | not-exercised   |
-| general-JCS-conformance                       | out-of-scope    |
-| independent-cryptographic-backend             | out-of-scope    |
-| outside-recurring-host-adoption               | not-exercised   |
-| independent-effect-custody                    | not-exercised   |
-
-<a id="roles-26"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| producer | APS/AEOESS |
-| readerAuthor | Probity |
-| runner | Probity, normal canonical one-CPU job |
-| atlasOperator | Probity |
-| retentionHolder | Probity |
-| independentOperation | Probity operated the reader separately from APS/AEOESS fixture authors; not independent of Probity |
-| independentEffectCustody | not-established |
-| outsideRecurringUse | not-established |
-
-<a id="limits-26"></a>
-
-### Limits
-
-- Finite printable-ASCII corpus reader; not general JCS conformance.
-- Signature verification uses cryptography/OpenSSL; no independent cryptographic-backend claim.
-- Diagnostic agreement does not force the five normatively undetermined SDK outcomes.
-- Resolver answers are supplied synthetic data, without historical validity windows or authenticated lookup.
-- No APS package qualification, principal binding, live DID lookup, host adoption, federation enrollment or commercial agreement.
-- Twenty public synthetic cases, not a representative deployment population.
-- Three declared full-outcome differences remain visible; PASS means the bounded diagnostic comparison, not uniform verdict agreement.
-- The five upstream draft annotations are separate from the two indeterminate source outcomes.
-- No new package release, maintainer acceptance of this reader, host adoption, federation enrollment or commercial agreement.
-- Both selected SDK invocations stopped at IPC creation; their corpus/ambiguity checks remain not exercised.
-- Original dependency audit remains adverse; the finite reader result is a separate evidence layer.
-
-answerExposure: The corrected public fixture, all upstream expected outcomes and README annotations were available before the reader and run.
-
-comparisonOrder: The independently written reader emitted raw checks, its outcomes and comparisons in one report; not answer-blind or separately graded.
-
-</div>
-
-<div>
-
-<a id="record-aps-corrected20-r2-2026-10-27"></a>
-
-## aps-corrected20-r2-2026-10-27
-
-Claim scope: independently-written-and-operated-reader-on-producer-authored-finite-synthetic-corpus
-
-Review state: author-retained-measured-record
-
-Open [Report](experiments/aps-corrected20-r2-2026-10-27/report.json), [Provenance](experiments/aps-corrected20-r2-2026-10-27/provenance.json) and [Contract](https://github.com/agent-passport-system/agent-passport-system/blob/e061462cea95b029203374496bbd14488d8d2993/fixtures/agent-passport-v2/README.md).
-
-<a id="per-claim-results-27"></a>
-
-### Per-claim results
-
-| Claim                                    | Recorded result |
-|------------------------------------------|-----------------|
-| revision-2-corpus-source-SHA256          | pass            |
-| superseded-revision-1-source-SHA256      | pass            |
-| finite-diagnostic-comparison             | pass            |
-| upstream-source-outcome-population       | pass            |
-| separate-reader-outcome-population       | pass            |
-| five-separate-upstream-draft-annotations | pass            |
-| reader-does-not-import-APS-SDK           | pass            |
-| selected-SDK-corpus-characterization     | not-exercised   |
-| authenticated-historical-key-authority   | not-exercised   |
-| principal-binding                        | not-exercised   |
-| general-JCS-conformance                  | out-of-scope    |
-| independent-cryptographic-backend        | out-of-scope    |
-| outside-recurring-host-adoption          | not-exercised   |
-| independent-effect-custody               | not-exercised   |
-
-<a id="roles-27"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| producer | APS/AEOESS |
-| readerAuthor | Probity |
-| runner | Probity, operator workstation; not the one-CPU lab job of revision 1 |
-| atlasOperator | Probity |
-| retentionHolder | Probity |
-| independentOperation | Probity operated the reader separately from APS/AEOESS fixture authors; not independent of Probity |
-| independentEffectCustody | not-established |
-| outsideRecurringUse | not-established |
-
-<a id="limits-27"></a>
-
-### Limits
-
-- Finite printable-ASCII corpus reader; not general JCS conformance.
-- Signature verification uses cryptography/OpenSSL; no independent cryptographic-backend claim.
-- Resolver answers are supplied synthetic data, without historical validity windows or authenticated lookup.
-- No APS package qualification, principal binding, live DID lookup, host adoption, federation enrollment or commercial agreement.
-- Twenty public synthetic cases, not a representative deployment population.
-- Run on an operator workstation with a hash-enforced install; wall-clock authentication of the run time is not established.
-- Agreement with the revision 2 file follows the producer moving three outcomes to the revision 1 report values; it is not a new blind test.
-- No SDK invocation, dependency audit or one-CPU lab job was rerun for revision 2; the adverse revision 1 SDK and audit records stand as published.
-- No new package release, maintainer acceptance of this reader, host adoption, federation enrollment or commercial agreement.
-
-answerExposure: The revision 2 public fixture, all upstream expected outcomes and README annotations were available before the reader and run; the reader had already been written and run over revision 1.
-
-comparisonOrder: The revision 1 reader, with a small retained diff, emitted raw checks, its outcomes and comparisons in one report. The producer moved three expected outcomes to the values the revision 1 report returned, so agreement confirms the revision; it is not a new blind test.
-
-</div>
-
-<div>
-
-<a id="record-trace-m1-consumer-2026-10-11"></a>
-
-## trace-m1-consumer-2026-10-11
-
-Claim scope: signature-report-binding-and-native-claim-ceiling-on-public-synthetic-inputs
-
-Review state: retained-independent-consumer-result
-
-Open [Report](interop/trace-m1/retained/public-report.json), [Provenance](interop/trace-m1/retained/QUALIFICATION.json) and [Contract](https://github.com/darklordVirtual/REMORA-research/pull/822).
-
-[Recorded procedure](trace-m1-consumer.md)
-
-<a id="per-claim-results-28"></a>
-
-### Per-claim results
-
-| Claim                                | Recorded result |
-|--------------------------------------|-----------------|
-| frozen-case-population               | pass            |
-| declared-comparison-agreement        | pass            |
-| native-contradiction-preserved       | pass            |
-| absent-selected-report-refused       | pass            |
-| trace-trust-record-ceiling-preserved | pass            |
-| native-result-truth                  | not-exercised   |
-| outside-host-adoption                | not-exercised   |
-| trace-conformance                    | out-of-scope    |
-
-<a id="roles-28"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| readerAuthorship | Probity; second implementation maintained outside REMORA |
-| fixtureOperator | Probity |
-| evidenceVantage | artifact |
-| producerIndependence | external implementation and operator; no REMORA runtime or reference-verifier imports |
-| independentWitness | not-established |
-
-<a id="limits-28"></a>
-
-### Limits
-
-- Bounded ASCII JSON, explicit report digest, P1Y retention and frozen synthetic inputs
-- Native reason codes are preserved; independent refusal codes are not equated
-- Signature and binding checks do not establish truth, workload identity, authority or effects
-- Unsigned external-evidence mapping is not a TRACE Trust Record or conformance level
-- No REMORA or AgenTrust host adoption, deployment or commercial agreement is established
-
-answerExposure: Author read producer source and expected cases before implementation; not an answer-blind study
-
-comparisonOrder: Synthetic known-answer replay; retained native output compared to published fixture expectations
-
-</div>
-
-<div>
-
-<a id="record-packslip-dsse-host-ci-2026-10-11"></a>
-
-## packslip-dsse-host-ci-2026-10-11
-
-Claim scope: host-project-ci-dependency
-
-Review state: retained-source-bound-observation
-
-Open [Report](experiments/packslip-dsse-host-ci-2026-10-11/report.json), [Provenance](experiments/packslip-dsse-host-ci-2026-10-11/provenance.json) and [Contract](lab.md#choose-the-claim-you-are-submitting).
-
-[Recorded procedure](experiments/packslip-dsse-host-ci-2026-10-11/README.md)
-
-<a id="per-claim-results-29"></a>
-
-### Per-claim results
-
-| Claim                                   | Recorded result |
-|-----------------------------------------|-----------------|
-| host-ci-cargo-test-all-features-success | pass            |
-| published-development-dependency        | pass            |
-| independently-authored-regression       | not-exercised   |
-| production-runtime-adoption             | not-exercised   |
-| independently-observed-effect           | not-exercised   |
-| paid-use                                | not-exercised   |
-
-<a id="roles-29"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| fixtureOperator | Packslip host CI at jdx/packslip |
-| regressionAuthor | astrogilda (author-contributed regression) |
-| hostMaintainer | jdx |
-| atlasReplay | Probity retained metadata reader; no test execution repeated |
-| independentOperation | not-established |
-| sourceOfObservation | GitHub host job metadata and crates.io publisher metadata |
-
-<a id="limits-29"></a>
-
-### Limits
-
-- Historical exact-head job and source; no current or recurring success claim
-- Author-contributed regression maintained by the host; not independently authored
-- Published development dependency, not a production runtime dependency
-- No numeric native exit, raw process output, independent witness custody, effect or payment established
-
-answerExposure: Published regression source and results available to the Atlas reader; no answer-blind replication
-
-comparisonOrder: Retrospective source-bound metadata reading; no new host execution or model/effect run
-
-</div>
-
-<div>
-
-<a id="record-horizon-signed-target-reader-2026-10-09"></a>
-
-## horizon-signed-target-reader-2026-10-09
-
-Claim scope: outside-hosted-signed-record-reader
-
-Review state: retained-source-bound-observation
-
-Open [Report](experiments/horizon-signed-target-reader-2026-10-09/report.json), [Provenance](experiments/horizon-signed-target-reader-2026-10-09/provenance.json) and [Contract](lab.md#choose-the-claim-you-are-submitting).
-
-[Recorded procedure](experiments/horizon-signed-target-reader-2026-10-09/README.md)
-
-<a id="per-claim-results-30"></a>
-
-### Per-claim results
-
-| Claim                                     | Recorded result |
-|-------------------------------------------|-----------------|
-| recorded-command-exits-match-expectations | pass            |
-| pair-a-signed-record-matches-exact-target | pass            |
-| pair-b-wrong-target-refused               | pass            |
-| all-eight-pair-a-assertions-reported-true | fail            |
-| fresh-network-effect-reproduction         | not-exercised   |
-| independent-witness-custody               | not-exercised   |
-
-<a id="roles-30"></a>
-
-### Roles
-
-| Role | Declaration |
-|----|----|
-| fixtureOperator | GitHub Actions in ogasurfproject-jpg/horizon-shield (actor ogasurfproject-jpg) |
-| atlasReplay | Probity retained-output reader; no original workload repeated |
-| independentOperation | not-established |
-| signedRecordProducers | pipavlo82 and kuangmi-bit; producer-declared vantages retained |
-| readerMaintainer | Probity |
-| reportOperator | Caller-declared unauthenticated Probity Codex / ordinary shared BoxPool author-run; not GitHub actor identity |
-
-<a id="limits-30"></a>
-
-### Limits
-
-- Host CI actor is separately established by GitHub metadata; the output operator string is caller-declared and unauthenticated
-- The original signed-record assertions remain producer-declared: pair A has seven true assertions and one unevaluated assertion.
-- Both ledger fetches returned HTTP 403. A successful job does not establish successful ledger acquisition.
-- No new walk, response correctness, historical key control, independent custody, production effect or paid use established
-
-answerExposure: Public original results and expected controls available before Atlas reading; no answer-blind replication
-
-comparisonOrder: Retrospective reading of retained exact-head source/output; no new native workload or effect execution
-
-</div>
-
-<div>
-
 <a id="record-ten-sdk-json-bytes-2026-10-09"></a>
 
 ## ten-sdk-json-bytes-2026-10-09
@@ -2051,7 +1345,7 @@ Open [Report](experiments/ten-sdk-json-bytes-2026-10-09/report.json), [Provenanc
 
 [Recorded procedure](experiments/ten-sdk-json-bytes-2026-10-09/README.md)
 
-<a id="per-claim-results-31"></a>
+<a id="per-claim-results-19"></a>
 
 ### Per-claim results
 
@@ -2064,7 +1358,7 @@ Open [Report](experiments/ten-sdk-json-bytes-2026-10-09/report.json), [Provenanc
 | independent-operation                              | not-exercised   |
 | production-or-commercial-effect                    | not-exercised   |
 
-<a id="roles-31"></a>
+<a id="roles-19"></a>
 
 ### Roles
 
@@ -2074,7 +1368,7 @@ Open [Report](experiments/ten-sdk-json-bytes-2026-10-09/report.json), [Provenanc
 | atlasReplay | Probity retained-output reader; no original workload repeated |
 | independentOperation | not-established |
 
-<a id="limits-31"></a>
+<a id="limits-19"></a>
 
 ### Limits
 
@@ -2104,7 +1398,7 @@ Open [Report](experiments/nist-ai300-1-checker-2026-10-13/report.json), [Provena
 
 [Recorded procedure](experiments/nist-ai300-1-checker-2026-10-13/README.md)
 
-<a id="per-claim-results-32"></a>
+<a id="per-claim-results-20"></a>
 
 ### Per-claim results
 
@@ -2117,7 +1411,7 @@ Open [Report](experiments/nist-ai300-1-checker-2026-10-13/report.json), [Provena
 | semantic-sufficiency-of-all-requirements      | not-exercised   |
 | production-compliance                         | not-exercised   |
 
-<a id="roles-32"></a>
+<a id="roles-20"></a>
 
 ### Roles
 
@@ -2127,7 +1421,7 @@ Open [Report](experiments/nist-ai300-1-checker-2026-10-13/report.json), [Provena
 | atlasReplay | Probity retained-output reader; no original workload repeated |
 | independentOperation | not-established |
 
-<a id="limits-32"></a>
+<a id="limits-20"></a>
 
 ### Limits
 
@@ -2156,7 +1450,7 @@ Open [Report](experiments/signed-history-boundaries-2026-10-13/report.json), [Pr
 
 [Recorded procedure](experiments/signed-history-boundaries-2026-10-13/README.md)
 
-<a id="per-claim-results-33"></a>
+<a id="per-claim-results-21"></a>
 
 ### Per-claim results
 
@@ -2169,7 +1463,7 @@ Open [Report](experiments/signed-history-boundaries-2026-10-13/report.json), [Pr
 | independent-key-custody | not-exercised |
 | production-history-completeness | not-exercised |
 
-<a id="roles-33"></a>
+<a id="roles-21"></a>
 
 ### Roles
 
@@ -2179,7 +1473,7 @@ Open [Report](experiments/signed-history-boundaries-2026-10-13/report.json), [Pr
 | atlasReplay | Probity retained-output reader; no original workload repeated |
 | independentOperation | not-established |
 
-<a id="limits-33"></a>
+<a id="limits-21"></a>
 
 ### Limits
 
@@ -2208,7 +1502,7 @@ Open [Report](experiments/ratchet-benign-heredoc-2026-10-15/report.json), [Prove
 
 [Recorded procedure](experiments/ratchet-benign-heredoc-2026-10-15/README.md)
 
-<a id="per-claim-results-34"></a>
+<a id="per-claim-results-22"></a>
 
 ### Per-claim results
 
@@ -2221,7 +1515,7 @@ Open [Report](experiments/ratchet-benign-heredoc-2026-10-15/report.json), [Prove
 | zero-false-alarms-outside-selected-history | not-exercised |
 | prevented-production-incident | not-exercised |
 
-<a id="roles-34"></a>
+<a id="roles-22"></a>
 
 ### Roles
 
@@ -2231,7 +1525,7 @@ Open [Report](experiments/ratchet-benign-heredoc-2026-10-15/report.json), [Prove
 | atlasReplay | Probity retained-output reader; no original workload repeated |
 | independentOperation | not-established |
 
-<a id="limits-34"></a>
+<a id="limits-22"></a>
 
 ### Limits
 

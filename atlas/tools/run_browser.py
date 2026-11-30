@@ -6,8 +6,12 @@ import hashlib
 import html
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from naming import Naming, load as load_naming  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTER = ROOT / "data/lab-register.json"
@@ -77,9 +81,25 @@ def records(data: dict) -> list[dict]:
     return data["records"]
 
 
-def markdown(data: dict) -> str:
-    """Render every selected fact literally; a result token is not a run grade."""
-    selected = records(data)
+def withheld(count: int, shown: int) -> list[str]:
+    """One paragraph saying how many records the naming rule kept off the page, or nothing."""
+    if not count:
+        return []
+    noun, verb = ("record", "concerns") if count == 1 else ("records", "concern")
+    pronoun = "It is" if count == 1 else "They are"
+    further = "further " if shown else ""
+    return [f'<p id="run-withheld">{count} {further}{noun} {verb} a source that does not meet the naming rule in '
+            f'<code>data/naming.toml</code>. {pronoun} not listed here; the register file keeps every record.</p>', '']
+
+
+def markdown(data: dict, naming: Naming | None = None) -> str:
+    """Render every fact of a listed record literally; a result token is not a run grade.
+
+    Every record is validated, but only a record that data/naming.toml lists is shown; the others
+    are counted in one sentence. With no naming data given, the committed file applies."""
+    naming = naming if naming is not None else load_naming()
+    every = records(data)
+    selected = [record for record in every if naming.record(record["id"])]
     tokens = sorted({claim["result"] for record in selected for claim in record["claimResults"]})
     options = "".join(f'<option value="{token}">{token}</option>' for token in tokens)
     lines = [
@@ -94,6 +114,7 @@ def markdown(data: dict) -> str:
         '',
         '<p id="run-empty" hidden>No retained record matches these filters. Clear filters or use another search term.</p>',
         '',
+        *withheld(len(every) - len(selected), len(selected)),
         '::: {#run-records}',
         '',
     ]

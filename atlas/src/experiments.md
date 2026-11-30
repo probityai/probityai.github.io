@@ -1,8 +1,8 @@
 ---
 title: "Experiments: evidence, effects and bytes"
-subtitle: "A PEER pilot, pinned decision-call, byte and consumer-admission experiments, and two registered observer designs"
-status: "Draft 0.4, 15 October 2026. A bounded checkout composition reference joins the retained pilot and fixture experiments. Their independent operation and custody remain unestablished."
-description: "A bounded checkout composition, snapshot-gap pilot, APS/PriorSeal limits, AGT transcript bytes and observer declaration-to-admission replay."
+subtitle: "A PEER pilot, pinned byte and consumer-admission experiments, and two registered observer designs"
+status: "Draft 0.6, 30 November 2026. A bounded checkout composition reference joins the retained pilot and fixture experiments; E4 is withdrawn under the naming rule. Their independent operation and custody remain unestablished."
+description: "A bounded checkout composition, snapshot-gap pilot, AGT transcript bytes and observer declaration-to-admission replay."
 toc: true
 ---
 
@@ -91,38 +91,11 @@ This registered design has no separately reproduced isolated-agent result or mea
 
 There are **zero separately operated witness runs**. The local PEER pilot's second key is a protocol test only. The witness experiment will remain unclaimed until a separately operated history and a second reproducer exist.
 
-## E4. APS/PriorSeal E2: decision evidence and exact-call fixtures {#aps-priorseal-e2}
+## E4. Withdrawn from this page {#e4-withdrawn}
 
-The [immutable run record](https://github.com/probityai/agent-evidence-vectors/tree/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30) checks APS decision evidence against PriorSeal's exact-call examples. Its checker imports no APS or PriorSeal implementation. It uses draft-pidlisnyi-aps-03, the fixture documentation, pinned public test keys, and a fixed reference time of `2026-09-19T10:05:00.000Z`. Implementation independence does not establish independent custody of an action observation.
+E4 checked one outside producer's decision evidence against another's exact-call fixtures. Neither source meets the naming rule in `data/naming.toml`, so its text was withdrawn from this page on 30 November 2026. Its immutable run record stays in agent-evidence-vectors, and the ledger rows E-05 to E-07 keep their identifiers.
 
-The fetch script pins 31 files from APS `948f99b85343bef2c6fa677c8543965caacfc087` and PriorSeal `d749d2691c3e6be139de4020e7b27cdafca2c428`. [RESULTS.json](https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/RESULTS.json) contains 96 rows, one per claim per input: 86 `pass`, four `fail`, and six `not-exercised`. These are fixture outcomes, not a deployment success rate. The four failures are the denied APS dispatch, the expired APS reference-time check, and the over-limit pair's call-value and per-action-cap checks.
-
-| claim | within-limit pair | over-limit pair |
-|---|---|---|
-| APS decision-ref correlation | pass | pass |
-| Exact call against the supplied observation | pass | fail: intent value 1e15, observation value 6e15 |
-| APS per-action cap, using the checker's declared asset mapping | pass | fail: 6e15 exceeds 5e15 |
-| PriorSeal principal, acceptance and receipt signatures | not-exercised: out_of_scope | not-exercised: out_of_scope |
-
-The report's 22 recomputable values agree, and three quoted fixture values agree. Report assertions about PriorSeal receipt validity remain unexercised. [SPEC-GAPS.md](https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/SPEC-GAPS.md) records the missing written PriorSeal signing profile, hash constructions recovered by trial, and the checker's mapping from APS spend units to the PriorSeal asset. No result evaluated by this checker differs from the producer's stated outcome.
-
-[NEGATIVES.json](https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/NEGATIVES.json) records five variants and two controls:
-
-| variant or control | measured outcome |
-|---|---|
-| Invalid APS signature | Decision signature fails; dependent composition claims become void |
-| Re-signed APS receipt with an unpinned key offered by adjacent keys.json | Decision signature fails under the checker's pinned configuration |
-| Altered authorization with unchanged hashes | Intent-hash consistency fails |
-| Altered authorization with every carried intentHash recomputed | Survives at the targeted PriorSeal signature claim, which is unexercised; exact-call comparison changes to pass, while the cross-check against APS requested_call changes to fail |
-| Unbound decision_ref, paired with the narrow APS case | Correlation fails on both payments |
-| Changed issued_at without re-signing | Receipt identifier and signature checks fail |
-| Re-serialization with unchanged JSON value | No state changes |
-
-The surviving rehashed variant is not a whole-case acceptance: the APS cross-check still refuses it. It demonstrates the precise limit of this checker at an unexercised principal-signature claim. The fixtures do not establish chain execution, live authorization currency, live revocation, decision-level single use, cumulative spend, independently operated custody, or production usage.
-
-To reproduce, check out the immutable vectors revision above and run the commands in its [README](https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/README.md). The checker pins agent-evidence-vectors 0.15.0 and pycryptodome 3.23.0; mutation generation additionally pins cryptography 44.0.2. The corpus package supplies byte and Ed25519 primitives, not APS or PriorSeal policy decisions. The ledger records the outputs and ceilings as E-05 through E-07.
-
-## E5. AGT TRACE transcript bytes: a source-pinned reproduction {#trace-transcript-bytes}
+## E5. AGT trace transcript bytes: a source-pinned reproduction {#trace-transcript-bytes}
 
 The [runner](experiments/trace-transcript/run.py) calls the real AuditEntry, MerkleAuditChain, and both AGT session mappers at [AGT 60931ce](https://github.com/microsoft/agent-governance-toolkit/tree/60931ce0c65db144032cdc8e8f342c66cbb1201c). Before import, it verifies each retrieved source against its exact Git tree blob. Its byte oracle is [rfc8785.py 655cbe0](https://github.com/trailofbits/rfc8785.py/tree/655cbe02b8761208e3f4cc49e879ab1e328a7dca). IDs, times and contexts are fixed. The [recorded result](experiments/trace-transcript/recorded.json) includes all six inputs, digests, source SHA-256 values, Python 3.12.14, and Pydantic 2.13.5.
 
@@ -135,7 +108,7 @@ The [runner](experiments/trace-transcript/run.py) calls the real AuditEntry, Mer
 | Negative zero -0.0 | yes | no | no |
 | Float 0.000001 | yes | no | no |
 
-The sink escapes non-ASCII characters while the model emits UTF-8 characters. Both sort keys by Unicode code point and use Python's number spelling; RFC 8785 requires UTF-16 code-unit ordering and ECMAScript number serialization. A JSON-value match therefore does not establish a transcript-byte match. These results concern the pinned AGT implementation's transcript hash, not the current TRACE library's separate reverse adapter or an entire protocol-conformance claim.
+The sink escapes non-ASCII characters while the model emits UTF-8 characters. Both sort keys by Unicode code point and use Python's number spelling; RFC 8785 requires UTF-16 code-unit ordering and ECMAScript number serialization. A JSON-value match therefore does not establish a transcript-byte match. These results concern the pinned AGT implementation's transcript hash, not any other library's separate reverse adapter or an entire protocol-conformance claim.
 
 ```sh
 uv run --no-project --python 3.12.14 --with pydantic==2.13.5 \

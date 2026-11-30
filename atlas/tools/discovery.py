@@ -30,7 +30,6 @@ SITE_LINKS = (
     ("atlas", "Assurance atlas", "Projects, mechanisms and evidence boundaries."),
     ("experiments", "Experiments", "Pinned procedures and recorded results."),
     ("replay-an-evidence-decision", "Replay an evidence decision", "A retained admission and its state-preserving refusals."),
-    ("replay-tools", "Run the APS and PriorSeal replay", "Declare the caller and retain pinned sources, process logs and results."),
     ("evidence-test-meaning", "Interpret a green test suite", "Separate test outcomes, record validity and action results using retained artifacts."),
     ("claims", "Claim ledger", "Sources and re-derive commands."),
     ("versions", "Versions and source pins", "Published releases, reviewed guides and historical result pins."),
