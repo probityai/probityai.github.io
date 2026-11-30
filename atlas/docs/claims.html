@@ -2732,8 +2732,8 @@
 </tr>
 <tr data-read="2026-10-13">
 <td>P-102</td>
-<td>29 open cells, two of them listed to start first; each keeps the export’s words and source URL, and an excerpt found on that source page</td>
-<td><code>data/open-cells.toml</code>, written by <code>tools/export_open_cells.py --verify</code>, which fetched 21 source pages and found all 29 excerpts; 12 further cells of the 41-cell export were left out because their source pages did not show the limit</td>
+<td>29 open cells in the data, two of them listed to start first; each keeps the export’s words and source URL, and an excerpt found on that source page. The claim status page shows the 24 whose source <code>data/naming.toml</code> lists, one of them to start first</td>
+<td><code>data/open-cells.toml</code> and <code>data/naming.toml</code>, written by <code>tools/export_open_cells.py --verify</code>, which fetched 21 source pages and found all 29 excerpts; 12 further cells of the 41-cell export were left out because their source pages did not show the limit</td>
 <td>2026-10-13 22:17 UTC <span class="cadence">(does not expire)</span></td>
 <td>Run <code>python3 tools/export_open_cells.py CELLS.json PROPERTIES.json MECHANISMS.json --verify</code> on the atlas cell export; compare with <code>data/open-cells.toml</code></td>
 <td>The limits are the Atlas’s wording; “states the scope” cells rest on the source’s statement of function, not on its own disclaimer. An open cell says nothing about who will close it</td>

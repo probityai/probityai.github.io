@@ -16,6 +16,9 @@ import sys
 import tomllib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from naming import Naming, load as load_naming  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 BOARD = ROOT / "data" / "board.toml"
 RESULTS = ROOT / "data" / "board-results.json"
@@ -89,15 +92,30 @@ def run_link(records: list[dict]) -> str:
     return ", ".join(f"[run]({u})" for u in sorted(urls))
 
 
-def render(board: dict, results: dict) -> str:
+def withheld(count: int, where: str) -> list[str]:
+    """One sentence counting the implementations a section leaves out under the naming rule."""
+    if not count:
+        return []
+    noun = "implementation" if count == 1 else "implementations"
+    verb = "is" if count == 1 else "are"
+    return [f"{count} {noun} {where} {verb} not named here: the repository does not meet the naming rule in `data/naming.toml`.", ""]
+
+
+def render(board: dict, results: dict, naming: Naming | None = None) -> str:
+    """The page. An implementation is named only when data/naming.toml lists its repository; the
+    others are counted per section. With no naming data given, the committed file applies."""
+    naming = naming if naming is not None else load_naming()
     meta = board["meta"]
     by_key = {(r["id"], r["slot"]): r for r in results["results"]}
-    implementations = board["implementation"]
+    every = board["implementation"]
+    implementations = [i for i in every if naming.repo(i["repo"])]
     scored = [i for i in implementations if i["status"] == "scored"]
+    hidden = {status: sum(1 for i in every if i["status"] == status and not naming.repo(i["repo"]))
+              for status in ("scored", "not-runnable", "held")}
     lines = [
         "---",
         'title: "Conformance board"',
-        'subtitle: "Every outside implementation we can run, scored against one pinned corpus"',
+        'subtitle: "Outside implementations we can run, scored against one pinned corpus"',
         f'status: "Generated from the board data; corpus agent-evidence-vectors {meta["vectors_version"]}, results of {results["generated"]}."',
         'description: "Pass, fail or not runnable for each outside implementation against the pinned agent-evidence-vectors corpus, at its pinned commit and at the head of its default branch, with the failing vectors and the run that produced each verdict."',
         "---",
@@ -129,6 +147,7 @@ def render(board: dict, results: dict) -> str:
                 f"{failing(pinned, key)} | {run_link([pinned, head])} |"
             )
         lines.append("")
+    lines += withheld(hidden["scored"], "scored against the corpus")
     stuck = [i for i in implementations if i["status"] == "not-runnable"]
     held = [i for i in implementations if i["status"] == "held"]
     lines += [
@@ -144,6 +163,7 @@ def render(board: dict, results: dict) -> str:
         lines.append(f"| {name} | {pin} | [tree]({item['url_checked']}) | {item['reason']} |")
     lines += [
         "",
+        *withheld(hidden["not-runnable"], "read and found not runnable"),
         "## Not scored on this board",
         "",
         "The board's publication rules hold these implementations out of the tables above. They are listed so the board covers the field it names.",
@@ -156,6 +176,7 @@ def render(board: dict, results: dict) -> str:
         lines.append(f"| {name} | {pin} |")
     lines += [
         "",
+        *withheld(hidden["held"], "held out of the tables"),
         "## Verified by Probity",
         "",
         "Verified by Probity (github.com/probityai/probity). A score on this board is our CI running an outside implementation against the pinned corpus. It is not the badge. The badge is granted to a project, never self-declared, recorded in the grant ledger of agent-evidence-vectors, and re-checked at every release; the rules are on the [Verified by Probity page](https://github.com/probityai/agent-evidence-vectors/blob/main/docs/VERIFIED-BADGE.md). No row on this board carries it.",
@@ -169,7 +190,7 @@ def render(board: dict, results: dict) -> str:
         "",
         "## Add an implementation",
         "",
-        "Add one entry to [`data/board.toml`](https://github.com/probityai/probityai.github.io/blob/main/atlas/data/board.toml): the repository, a pinned commit, the file and function that take the corpus, and its declared scope. The [workflow](https://github.com/probityai/probityai.github.io/blob/main/.github/workflows/ci.yml) scores it on the next run. To run one row by hand, see [`tools/run_board.py`](https://github.com/probityai/probityai.github.io/blob/main/atlas/tools/run_board.py). The packaged corpus runs in your own CI with the [agent-evidence-vectors Action](https://github.com/probityai/agent-evidence-vectors).",
+        "Add one entry to [`data/board.toml`](https://github.com/probityai/probityai.github.io/blob/main/atlas/data/board.toml): the repository, a pinned commit, the file and function that take the corpus, and its declared scope. The [workflow](https://github.com/probityai/probityai.github.io/blob/main/.github/workflows/ci.yml) scores it on the next run. The page names it only when `data/naming.toml` lists its repository: a recognised body's standard, an established lab, company or government body, or an organisation-owned project with at least 5,000 GitHub stars. To run one row by hand, see [`tools/run_board.py`](https://github.com/probityai/probityai.github.io/blob/main/atlas/tools/run_board.py). The packaged corpus runs in your own CI with the [agent-evidence-vectors Action](https://github.com/probityai/agent-evidence-vectors).",
         "",
         "Each verdict has a row in the [claim ledger](claims.html).",
         "",

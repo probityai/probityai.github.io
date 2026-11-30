@@ -1,0 +1,122 @@
+# Which outside sources the generated pages may name or link.
+#
+# The rule (the same one data/atlas.toml states): a standard or specification from a recognised
+# body, a project of an established lab, company or government body, or an organisation-owned
+# project measured at 5,000 GitHub stars or more. Every entry says which axis it passes on and
+# what was measured, with the read time. A source not listed here is not named: the renderers
+# leave it out and say how many items they left out. Records, filed runs and data files keep
+# every source; only the rendered pages apply this list.
+#
+# tools/naming.py reads this file; tools/gen_status.py and tools/gen_board.py apply it.
+
+[meta]
+read = "2026-11-30 03:03 UTC"
+
+# GitHub repositories, as owner/name in the URLs the data uses.
+[[repo]]
+name = "open-policy-agent/opa"
+axis = "organisation project, 12,547 stars"
+
+[[repo]]
+name = "microsoft/agent-governance-toolkit"
+axis = "organisation project, 6,625 stars"
+
+[[repo]]
+name = "microsoft/agent-framework"
+axis = "Microsoft project; not public on GitHub when read on 2026-11-29, so no star count"
+
+[[repo]]
+name = "cilium/tetragon"
+axis = "organisation project, 5,245 stars"
+
+[[repo]]
+name = "google/gvisor"
+axis = "organisation project, 20,158 stars (the API answers as gvisor/gvisor)"
+
+[[repo]]
+name = "nolabs-ai/nono"
+axis = "organisation project, 5,156 stars"
+
+[[repo]]
+name = "spiffe/spiffe"
+axis = "recognised body: the SPIFFE specification, a CNCF project"
+
+[[repo]]
+name = "sigstore/rekor"
+axis = "recognised body: Sigstore, an OpenSSF project"
+
+[[repo]]
+name = "secure-systems-lab/dsse"
+axis = "recognised body: the DSSE specification (the API answers as dsse-lf/dsse)"
+
+[[repo]]
+name = "GenAI-Security-Project/agent-control-standard"
+axis = "recognised body: a standard of the OWASP GenAI Security Project"
+
+[[repo]]
+name = "aaif/wg-observability-and-traceability"
+axis = "recognised body: a working group of the Agentic AI Foundation"
+
+[[repo]]
+name = "gemaraproj/gemara"
+axis = "recognised body: an OpenSSF sandbox project of the ORBIT working group (OpenSSF TAC project list)"
+
+# Pages outside GitHub, matched as a URL prefix.
+[[url]]
+prefix = "https://www.rfc-editor.org/"
+axis = "recognised body: IETF RFCs"
+
+[[url]]
+prefix = "http://publications.europa.eu/"
+axis = "government body: the Official Journal of the European Union"
+
+[[url]]
+prefix = "https://metr.org/"
+axis = "established lab: METR"
+
+[[url]]
+prefix = "https://watcher.apolloresearch.ai/"
+axis = "established lab: Apollo Research"
+
+[[url]]
+prefix = "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/"
+axis = "government body: the UK AI Security Institute's published incident report"
+
+[[url]]
+prefix = "https://arxiv.org/pdf/2609.28335"
+axis = "six-author paper whose senior author leads an established research group"
+
+# Lab register records the claim status page lists by name. Each one tests Probity's own code,
+# a recognised specification, or a project listed above or measured at 5,000 stars or more
+# (AG2: 5,094 stars; Google ADK, LangGraph, Pydantic AI and the OpenAI Agents SDK: above 20,000).
+[records]
+named = [
+    "E6-observer-admission",
+    "langgraph-durable-2026-10-02",
+    "pydantic-failure-2026-10-02",
+    "model-operational-2026-10-02",
+    "authority-recovery-2026-10-02",
+    "target-process-recovery-2026-10-02",
+    "model-paired-cpu-2026-10-02",
+    "openai-agents-ticket-2026-10-02",
+    "model-format-cpu-2026-10-02",
+    "google-adk-ticket-2026-10-02",
+    "installed-format-policy-2026-10-02",
+    "model-boundary-cpu-2026-10-02",
+    "installed-boundary-policy-2026-10-02",
+    "model-vocabulary-cpu-2026-10-03",
+    "model-tool-arguments-cpu-2026-10-03",
+    "google-adk-responses-2026-10-04",
+    "go-jcs-2026-10-04",
+    "ag2-push-authority-2026-10-04",
+    "w3c-report-replay-2026-10-06",
+    "ten-sdk-json-bytes-2026-10-09",
+    "nist-ai300-1-checker-2026-10-13",
+    "signed-history-boundaries-2026-10-13",
+    "ratchet-benign-heredoc-2026-10-15",
+]
+
+# Filed runs the claim status page lists by name. A filed run names its filer and the
+# repository it pins, so it is listed only when both pass the rule.
+[filed_runs]
+named = []

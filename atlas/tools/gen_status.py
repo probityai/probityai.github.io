@@ -20,6 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from naming import Naming, load as load_naming  # noqa: E402
 from run_browser import destination, records, text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,9 +139,9 @@ def source(c: dict) -> str:
 
 def start_list(cells: dict[tuple[str, str], dict], starts: list[dict]) -> str:
     out = []
-    for s in sorted(starts, key=lambda s: s["rank"]):
+    for n, s in enumerate(sorted(starts, key=lambda s: s["rank"]), start=1):
         c = cells[(s["mechanism"], s["property"])]
-        out.append(f"{s['rank']}. **{cell_name(c)}** ({cell(c['property_question'])}?). "
+        out.append(f"{n}. **{cell_name(c)}** ({cell(c['property_question'])}?). "
                    f"Limit: \"{cell(c['words'])}\" {source(c)}. Take it: {cell(s['passing_case'])}.")
     return "\n".join(out)
 
@@ -173,18 +174,35 @@ def runs_table(runs: list[dict]) -> str:
     return table(["run", "cell or case", "pins", "operated by", "Lab rerun", "what it shows", "still open"], rows)
 
 
-def render(register: dict, open_cells: dict, filed: dict | None = None) -> str:
+def withheld_note(count: int, shown: int, what: str, kept: str) -> list[str]:
+    """One sentence saying how many items the naming rule kept off the page, or nothing."""
+    if not count:
+        return []
+    noun, verb = (what, "concerns") if count == 1 else (what + "s", "concern")
+    pronoun = "it is" if count == 1 else "they are"
+    return [f"{count} {'further ' if shown else ''}{noun} {verb} a source that does not meet the naming rule in `data/naming.toml`; {pronoun} {kept}", ""]
+
+
+def render(register: dict, open_cells: dict, filed: dict | None = None, naming: Naming | None = None) -> str:
+    """The page. Records, filed runs and open cells whose source the naming rule does not list are
+    counted but not named; with no naming data given, the committed data/naming.toml applies."""
+    naming = naming if naming is not None else load_naming()
     runs = filed_runs(filed or {})
     recs = records(register)
     by_class, nrec = tally(recs)
-    cells = {(c["mechanism"], c["property"]): c for c in open_cells["cell"]}
-    if len(cells) != len(open_cells["cell"]):
+    all_cells = {(c["mechanism"], c["property"]): c for c in open_cells["cell"]}
+    if len(all_cells) != len(open_cells["cell"]):
         raise ValueError("duplicate open cell")
-    starts = open_cells.get("start", [])
-    for s in starts:
-        if (s["mechanism"], s["property"]) not in cells:
+    all_starts = open_cells.get("start", [])
+    for s in all_starts:
+        if (s["mechanism"], s["property"]) not in all_cells:
             raise ValueError("a start entry names no open cell")
+    cells = {k: c for k, c in all_cells.items() if naming.url(c["url"])}
+    starts = [s for s in all_starts if (s["mechanism"], s["property"]) in cells]
+    shown_runs = [r for r in runs if naming.filed_run(r["id"])]
+    shown_recs = [r for r in recs if naming.record(r["id"])]
     n_claims = sum(len(r["claimResults"]) for r in recs)
+    hidden_cells = len(all_cells) - len(cells)
     return "\n".join([
         "---",
         'title: "Claim status"',
@@ -204,13 +222,13 @@ def render(register: dict, open_cells: dict, filed: dict | None = None) -> str:
         "## Verification, host use and paid use",
         "",
         "A verification or reproduction checks selected inputs with a named reader. Host use needs separate evidence that the host keeps and runs the integration.",
-        "The [Packslip observation](runs.html#record-packslip-dsse-host-ci-2026-10-11) retains one historical successful host test step and a published development dependency. Its regression was author-contributed; the Atlas metadata reading is Probity-operated.",
-        "Neither a retained test nor a development dependency establishes a production deployment, an independently observed effect or paid use. Those claims need their own evidence.",
+        "A retained test or a development dependency does not establish a production deployment, an independently observed effect or paid use. Those claims need their own evidence.",
         "Registry download counts measure requests. They do not count users, maintained integrations or revenue.",
         "",
         "## Open cells: take one",
         "",
-        "An open cell is a mechanism and a property where the mechanism's own documentation, or the text that defines it, says it cannot establish the property. Start with these:",
+        "An open cell is a mechanism and a property where the mechanism's own documentation, or the text that defines it, says it cannot establish the property. "
+        + ("Start with this one:" if len(starts) == 1 else "Start with these:"),
         "",
         start_list(cells, starts),
         "",
@@ -221,21 +239,24 @@ def render(register: dict, open_cells: dict, filed: dict | None = None) -> str:
             "",
             "Runs filed as Evidence runs or in a case thread. They are not register records and carry no claim results, so the totals above do not count them. Each row says who operated the run and what the Lab reran itself.",
             "",
-            runs_table(runs),
+            runs_table(shown_runs),
             "",
-        ] if runs else []),
+        ] if shown_runs else []),
+        *withheld_note(len(runs) - len(shown_runs), len(shown_runs), "filed run", "outside the register and the totals above."),
         "## Every record",
         "",
         "E, C and N count a record's ESTABLISHED, CONTRADICTED and NOT_ESTABLISHED claim results. U counts `unknown`: an observation remains unresolved. The evidence class and review state are the record's own fields.",
         "",
-        record_table(recs),
+        record_table(shown_recs),
         "",
+        *withheld_note(len(recs) - len(shown_recs), len(shown_recs), "record", "counted in the totals above and not listed here."),
         f"## Every open cell ({len(cells)})",
         "",
-        f"The {len(starts)} cells above, then the rest. Each limit is the Atlas's wording; \"states the limit\" means the source page says it, and \"states the scope\" means the page states the function the limit bounds.",
+        f"The {len(starts)} {'cell' if len(starts) == 1 else 'cells'} above, then the rest. Each limit is the Atlas's wording; \"states the limit\" means the source page says it, and \"states the scope\" means the page states the function the limit bounds.",
         "",
         cell_table(cells, starts),
         "",
+        *withheld_note(hidden_cells, len(cells), "open cell", "not listed here."),
         "## How this page is derived",
         "",
         "Verdicts: `pass` is ESTABLISHED, `fail` is CONTRADICTED, and `not-exercised` and `out-of-scope` are NOT_ESTABLISHED, with out-of-scope results labelled. A verdict holds only at the record's evidence class.",
@@ -243,7 +264,7 @@ def render(register: dict, open_cells: dict, filed: dict | None = None) -> str:
         "",
         f"Operation class, first match wins, from the record's own roles: **{INDEPENDENT}** only when `independentOperation` or `independentOperator` is exactly `established`; **{PROBITY}** when an operator role (`runner`, `atlasOperator`, `fixtureOperator`, `historicalRunner`, `diagnosticRunner` or `atlasReplay`) names Probity; otherwise **{AUTHOR}**, where an operator role names the author of the fixture or software under test.",
         "",
-        "The page is regenerated by `python3 tools/gen_status.py`, and `python3 tools/build.py --check` fails when it is stale. Open cells come from `data/open-cells.toml`, written by `tools/export_open_cells.py`, which keeps a cell only when an excerpt of its source page was found there.",
+        "The page is regenerated by `python3 tools/gen_status.py`, and `python3 tools/build.py --check` fails when it is stale. Open cells come from `data/open-cells.toml`, written by `tools/export_open_cells.py`, which keeps a cell only when an excerpt of its source page was found there. The page names a source, a record or a filed run only when `data/naming.toml` lists it: a recognised body's standard, an established lab, company or government body, or an organisation-owned project with at least 5,000 GitHub stars.",
         "",
     ])
 

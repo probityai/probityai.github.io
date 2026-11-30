@@ -42,19 +42,19 @@ note = "Binds the actual native Rust registry releases and preserves separate hi
 name = "Probity Open Evidence Lab"
 page = "lab.html"
 source = "src/lab.md"
-version = "0.1.16"
-date = "2026-10-16"
+version = "0.1.17"
+date = "2026-11-30"
 status = "draft"
-note = "Repairs three retained workflow download paths without changing original bytes or results"
+note = "Names only sources that meet the naming rule in data/naming.toml; sections that stood on other sources are removed, and their records stay in the register"
 
 [[artifact]]
 name = "Claim status"
 page = "status.html"
 source = "src/status.md"
-version = "0.4"
-date = "2026-10-15"
+version = "0.5"
+date = "2026-11-30"
 status = "draft"
-note = "Counts the five retained case records at their stated evidence classes; outside hosting does not imply independent custody"
+note = "Lists records, filed runs and open cells only when data/naming.toml names their source; the totals still count every record"
 
 [[artifact]]
 name = "Task-grouped rates worked example"
