@@ -3,7 +3,8 @@
 # tools/build.py stamps every row of CLAIMS.md that has a read time with its cadence, and
 # the claim-ledger page marks a row stale when the reader's clock is past read date plus
 # cadence. A row with a read time and no entry here fails the build, so a new row cannot
-# go unclassified.
+# go unclassified, and an entry that names no row fails it too, so a removed row cannot
+# leave its classification behind.
 #
 # The rule, as the ledger states it: star counts, pull-request and issue states, a
 # project's current release and link checks change weekly (7 days); standards and project
@@ -16,10 +17,8 @@
 
 [cadence]
 # 7 days
-"A-02" = 7
 "A-06" = 7
 "A-07" = 7
-"A-08" = 7
 "A-09" = 7
 "A-stars" = 7
 "A-39" = 7
@@ -28,7 +27,6 @@
 "L-01" = 7
 "L-02" = 7
 # 30 days
-"A-01" = 30
 "A-03" = 30
 "A-04" = 30
 "A-05" = 30
@@ -50,7 +48,6 @@
 "A-41" = 30
 "A-44" = 30
 "A-45" = 30
-"L-03" = 30
 # never expire
 # The pilot proposal was withdrawn on a date; the merged PRs it cites do not reopen.
 "P-05" = "none"
@@ -84,9 +81,6 @@
 "E-12" = "none"
 "E-13" = "none"
 "D-01" = "none"
-"D-05" = "none"
-"D-06" = "none"
-"D-07" = "none"
 
 "P-01" = "none"
 "P-02" = "none"
