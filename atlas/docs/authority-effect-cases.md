@@ -6,7 +6,7 @@ An approved request names one destination. A runtime names another. A report say
 
 [Try the supplied controls](examples/authority-effect/README.md). They keep intent commitment, signer verification under a selected key, exact request comparison, reported completion and a supplied observation as separate results. A matching reported target does not establish that execution reached it.
 
-The [source map](examples/authority-effect/docs/SOURCE-MAP.md) credits the PriorSeal, AEOESS, Frequency and scanner submissions that motivated these controls. Probity wrote this reader and its fixtures. Original contributions, new reader authorship, who operated a run and what a host adopted retain separate credit.
+The [source map](examples/authority-effect/docs/SOURCE-MAP.md) credits the four pinned outside submissions that motivated these controls. Probity wrote this reader and its fixtures. Original contributions, new reader authorship, who operated a run and what a host adopted retain separate credit.
 
 Bring a retained request/report/observation pair, write another reader, or keep a negative case in your project's CI. [Join the Lab case](https://github.com/probityai/agent-evidence-vectors/issues/352). An outside installed-package run would add evidence beyond our own operation.
 

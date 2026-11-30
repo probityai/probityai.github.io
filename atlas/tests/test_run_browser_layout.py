@@ -7,7 +7,12 @@ import pytest
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / 'data/lab-register.json').read_bytes())['records']
+import sys
+sys.path.insert(0, str(ROOT / 'tools'))
+from naming import load as load_naming  # noqa: E402
+
+# The page lists only the records whose source data/naming.toml lists.
+DATA = [r for r in json.loads((ROOT / 'data/lab-register.json').read_bytes())['records'] if load_naming().record(r['id'])]
 PAGE = ROOT / 'docs/runs.html'
 
 
@@ -54,7 +59,7 @@ def test_mobile_search_keyboard_disclosure_and_original_links(browser, theme):
     try:
         page.goto(PAGE.as_uri())
         search = page.get_by_label('Search records, claims, roles or limits')
-        search.focus(); page.keyboard.type('aeoess-receipt-signature-2026-10-05')
+        search.focus(); page.keyboard.type('go-jcs-2026-10-04')
         assert page.locator('.run-disclosure:visible').count() == 1
         page.keyboard.press('Tab')
         assert page.locator('#run-result').evaluate('element => element === document.activeElement')
@@ -63,7 +68,7 @@ def test_mobile_search_keyboard_disclosure_and_original_links(browser, theme):
         expect(page.locator('.run-disclosure:visible')).to_have_attribute('open', '')
         page.keyboard.press('Tab')
         assert page.get_by_role('link', name='Report', exact=True).evaluate('element => element === document.activeElement')
-        assert page.get_by_role('link', name='Report', exact=True).get_attribute('href') == 'experiments/aeoess-receipt-signature-2026-10-05/report.json'
+        assert page.get_by_role('link', name='Report', exact=True).get_attribute('href') == 'experiments/go-jcs-2026-10-04/report.json'
         assert page.locator('.run-disclosure:visible').get_by_text('not-established', exact=True).count() > 0
         assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
         for control in page.locator('#run-filters input, #run-filters select, #run-filters button').all():
@@ -76,8 +81,8 @@ def test_hash_link_opens_its_exact_record_and_handles_malformed_hash(browser):
     page = browser.new_page(viewport={'width': 1280, 'height': 900})
     errors = []; page.on('pageerror', lambda error: errors.append(str(error)))
     try:
-        page.goto(PAGE.as_uri() + '#record-aeoess-receipt-signature-2026-10-05')
-        disclosure = page.locator('.run-disclosure:has(#record-aeoess-receipt-signature-2026-10-05)')
+        page.goto(PAGE.as_uri() + '#record-go-jcs-2026-10-04')
+        disclosure = page.locator('.run-disclosure:has(#record-go-jcs-2026-10-04)')
         expect(disclosure).to_have_attribute('open', '')
         page.get_by_label('Search records, claims, roles or limits').fill('no-such-retained-record')
         expect(disclosure).to_be_hidden()
