@@ -33,28 +33,28 @@ note = "Withdraws the text of E4, whose two outside sources do not meet the nami
 name = "Claim ledger"
 page = "claims.html"
 source = "CLAIMS.md"
-version = "0.8.38"
+version = "0.8.39"
 date = "2026-11-30"
 status = "draft"
-note = "Withdraws the text of rows whose source does not meet the naming rule in data/naming.toml and keeps their identifiers; the retained records and files are unchanged"
+note = "The board row B-01 and the filed-run row P-115 state what the pages show under the naming rule; rows whose source does not meet that rule keep their identifiers and stay withdrawn"
 
 [[artifact]]
 name = "Probity Open Evidence Lab"
 page = "lab.html"
 source = "src/lab.md"
-version = "0.1.17"
+version = "0.1.18"
 date = "2026-11-30"
 status = "draft"
-note = "Names only sources that meet the naming rule in data/naming.toml; sections that stood on other sources are removed, and their records stay in the register"
+note = "Names only sources that meet the naming rule in data/naming.toml and counts what it leaves out: five examples, six retained-run sections, one paragraph and one comparison row; their records stay in the register"
 
 [[artifact]]
 name = "Claim status"
 page = "status.html"
 source = "src/status.md"
-version = "0.5"
+version = "0.5.1"
 date = "2026-11-30"
 status = "draft"
-note = "Lists records, filed runs and open cells only when data/naming.toml names their source; the totals still count every record"
+note = "Headings and page metadata say every only of what the page lists in full; records, filed runs and open cells are listed only when data/naming.toml names them, and the totals still count every record"
 
 [[artifact]]
 name = "Task-grouped rates worked example"
