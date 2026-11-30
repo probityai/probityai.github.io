@@ -98,3 +98,23 @@ class TestNaming:
         assert "big-org" not in page
         assert "A verdict is kept only when" not in page
         assert "2 implementations scored against the corpus are not named here" in page
+
+    def test_page_text_claims_only_what_it_shows(self) -> None:
+        """With no scored row named, no sentence promises a verdict, a run link or full coverage."""
+        page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []})
+        meta = next(line for line in page.splitlines() if line.startswith("description:"))
+        for word in ("Pass, fail", "failing vectors", "the run that produced"):
+            assert word not in meta
+        assert "covers the field" not in page
+        assert "tables above" not in page
+        assert "appears here without anyone asking" not in page
+        assert "an implementation the page does not name is counted in its section" in page
+
+    def test_description_names_verdicts_only_when_a_scored_row_is_named(self) -> None:
+        from naming import Naming
+
+        rule = Naming(frozenset({"big-org/big"}), (), frozenset(), frozenset())
+        page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []}, rule)
+        meta = next(line for line in page.splitlines() if line.startswith("description:"))
+        assert "Pass, fail or not runnable for each outside implementation this page names" in meta
+        assert "the others are counted" in meta

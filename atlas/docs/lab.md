@@ -29,6 +29,8 @@ The Open Evidence Lab helps teams test a specific question like this. A useful r
 | Does an approved target, completion report or later observation establish the same thing? | [Try the authority and effect controls](authority-effect-cases.md) and compare the separate conclusions. |
 | How do I replay an existing result? | [Open the retained replay procedure](#start-with-a-run-that-exists) in the technical notes below. |
 
+This table leaves out five examples whose sources do not meet the naming rule in `data/naming.toml`. Their run records stay in the [machine-readable register](lab/register.json) and are counted on the [claim status page](status.md).
+
 <a id="bring-one-question"></a>
 
 ## Bring one question
@@ -67,6 +69,8 @@ Protocol draft 0.1.9. Register updated 11 October 2026. The register retains nat
 Maintainers can use this protocol to submit a verifier run, a host-project CI integration, or an observer/witness experiment. Each record names its contract, retained inputs, implementation and operators, and reports what passed, failed or remained untested. Probity maintains this register. A listed result makes no membership, endorsement or adoption commitment on behalf of another project.
 
 [Submit a run](https://github.com/probityai/agent-evidence-vectors/issues/new?template=evidence-run.yml) or [report a correction](https://github.com/probityai/agent-evidence-vectors/issues/new?template=evidence-correction.yml). The forms request the evidence needed for review. The [machine-readable register](lab/register.json), [experiments](experiments.md) and [claim ledger](claims.md) retain the supporting records.
+
+These notes leave out six retained-run sections, one companion-report paragraph and one comparison row whose sources do not meet the naming rule in `data/naming.toml`. The records they described stay in the register and are counted on the claim status page.
 
 [Find a retained run](runs.md) by a claim, declared role, limit or per-claim result. Each entry links its original report, provenance and contract. The browser keeps the recorded result tokens and does not assign a grade to the whole run.
 
