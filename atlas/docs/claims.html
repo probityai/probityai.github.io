@@ -39,6 +39,7 @@
 <ul>
 <li><strong>Re-derive the automatable rows</strong> with <code>python3 tools/rederive.py</code> from the repository root. It needs no credentials, prints the recorded and the current value for each row, and prints <code>UNREAD</code> with a reason when a source cannot be read; an unread row is never reported as unchanged. <code>--strict</code> exits 1 on any change.</li>
 <li><strong>Read times</strong> are UTC, and each read cell states its row’s cadence: star counts, pull-request states, a project’s current release and link checks 7 days, standards and project statuses 30 days, while a version pinned by number and dated events do not expire. <code>data/claim_cadence.toml</code> holds the cadence of every row. When a row’s read date plus its cadence has passed, this page marks the row stale as it loads. <span id="stale-count">With scripts off, compare each read date with its cadence.</span></li>
+<li><strong>Withdrawn rows.</strong> A row whose source does not meet the naming rule in <code>data/naming.toml</code> keeps its identifier, so links to it still resolve, and says it was withdrawn; the records and files it cited stay in this repository.</li>
 <li><strong>Captures.</strong> Every web page cited was saved when it was read. The capture log records URL, HTTP status, UTC time and SHA-256 for each one.</li>
 </ul>
 <p>Each row’s identifier starts with the letter of the page it covers: <code>A</code> for the atlas, <code>I</code> for the home page, <code>E</code> for the experiments, <code>P</code> for the lab protocol, <code>C</code> for the project catalog, <code>N</code> for the agent incident record, and <code>L</code> for the site’s links, and <code>B</code> for the conformance board. Rows that cite a local unpublished source say so; they are not independently reproducible until those exact source bytes are published.</p>
@@ -370,7 +371,7 @@
 </tr>
 <tr data-read="2026-10-01">
 <td>A-46</td>
-<td>Signature and canonicalization rows link APS/PriorSeal limits, six AGT byte cases, and the pinned observer consumer admission/replay</td>
+<td>Signature and canonicalization rows link the limits of two pinned outside producers, six AGT byte cases, and the pinned observer consumer admission/replay</td>
 <td><code>data/atlas.toml</code>; experiment records E-05 through E-13</td>
 <td>2026-10-01 <span class="cadence">(does not expire)</span></td>
 <td>Generate the atlas; reproduce E4, E5 and E6 as documented in <code>experiments.html</code></td>
@@ -459,7 +460,7 @@
 </tr>
 <tr data-read="2026-10-01">
 <td>I-07</td>
-<td>Experiment draft 0.3 retains the PEER pilot, APS/PriorSeal and AGT results, and adds source-pinned observer admission/replay; two designs have no qualifying independent result; three other pieces remain held</td>
+<td>Experiment draft 0.3 retains the PEER pilot and AGT results, and adds source-pinned observer admission/replay; two designs have no qualifying independent result; three other pieces remain held</td>
 <td><code>src/experiments.md</code>; recorded outputs; <code>data/versions.toml</code></td>
 <td>2026-10-01 <span class="cadence">(does not expire)</span></td>
 <td>Reproduce each measured record by its pinned procedure, including the observer CI gate</td>
@@ -530,29 +531,29 @@
 <td>Inspect the designs and the version ledger’s draft status; later compare raw run bundles and deviations with this source digest</td>
 <td>Registration fixes a proposed protocol; it does not validate its feasibility or claim independent evidence</td>
 </tr>
-<tr data-read="2026-09-30">
+<tr data-read="2026-11-30">
 <td>E-05</td>
-<td>APS/PriorSeal E2 has 96 claim/input rows: 86 pass, four fail, six not-exercised; the fetch script pins 31 input files</td>
-<td><a href="https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/RESULTS.json">RESULTS.json</a> and adjacent fetch_inputs.sh</td>
-<td>2026-09-30 <span class="cadence">(does not expire)</span></td>
-<td>Check out vectors 00f5acab880bffc5ee8fe124f3a015d3ed970514 and run the pinned README commands; count rows by state</td>
-<td>Fixtures at a fixed reference time; the counts are not a deployment success rate</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-09-30">
+<tr data-read="2026-11-30">
 <td>E-06</td>
-<td>Both payment cases correlate to the APS decision_ref; the over-limit observation fails the exact-call value and per-action cap; 22 recomputed report values and three quoted values agree</td>
-<td>The E-05 result and adjacent DISAGREEMENTS.md, pins.json and SPEC-GAPS.md</td>
-<td>2026-09-30 <span class="cadence">(does not expire)</span></td>
-<td>Recompute E-05; inspect the named comparison and report rows</td>
-<td>Asset mapping and two hash constructions are the checker’s documented readings; PriorSeal signature assertions remain unexercised</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-09-30">
+<tr data-read="2026-11-30">
 <td>E-07</td>
-<td>Seven negative/control records include a rehashed authorization that survives at the unexercised PriorSeal-signature target; its APS requested_call cross-check fails</td>
-<td><a href="https://github.com/probityai/agent-evidence-vectors/blob/00f5acab880bffc5ee8fe124f3a015d3ed970514/interop/aps-priorseal-e2-2026-09-30/NEGATIVES.json">NEGATIVES.json</a>, build_and_run.py and SPEC-GAPS.md</td>
-<td>2026-09-30 <span class="cadence">(does not expire)</span></td>
-<td>Run the pinned mutation procedure and inspect targetedFlips, changed states, and the two controls</td>
-<td>Not whole-case acceptance; no chain execution, live currency or revocation, decision-level single use, cumulative spend, independent custody, or production usage is established</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-09-30">
 <td>E-08</td>
@@ -568,7 +569,7 @@
 <td>E-08 recorded cases and pinned trace_model.py/trace_sink.py source</td>
 <td>2026-09-30 <span class="cadence">(does not expire)</span></td>
 <td>Reproduce E-08 and inspect each digest and agreement flag</td>
-<td>A transcript-byte result for the pinned implementation, not a claim about all TRACE adapters, production failures, effect capture, or custody</td>
+<td>A transcript-byte result for the pinned implementation, not a claim about all trace adapters, production failures, effect capture, or custody</td>
 </tr>
 <tr data-read="2026-10-01">
 <td>E-10</td>
@@ -651,13 +652,13 @@
 <td>Inspect #Digest and source mapping comments</td>
 <td>Proposed raw-byte integrity contract; no completed lab adapter result, Gemara adoption or effect/custody claim</td>
 </tr>
-<tr data-read="2026-10-01">
+<tr data-read="2026-11-30">
 <td>P-04</td>
-<td>PR #5’s pinned source replay checks 17 owner/copy files, reports 14 established, 3 contradicted, 5 not established claims, and refuses substituted copy, missing owner, omitted flag and stale report</td>
-<td><a href="https://github.com/probityai/agent-evidence-atlas/tree/516bd0aa0f93e94ee6877f64dbd122c52545f388/experiments/aps-priorseal-source-replay">Pinned runner, procedure and recorded outcomes</a>; <a href="https://github.com/probityai/agent-evidence-atlas/actions/runs/36910480718">CI run 36910480718</a></td>
-<td>2026-10-01 <span class="cadence">(does not expire)</span></td>
-<td>Run the pinned procedure from fresh source checkouts; compare the 22 claim results and five cases with <code>recorded.json</code></td>
-<td>Frequency’s unmodified review adapter on public fixtures, with known expected outcomes; no mutation adequacy, live effect, independent custody or formal acceptance</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-11-29">
 <td>P-05</td>
@@ -667,21 +668,21 @@
 <td>Check the merged PR states; read the deleted page with <code>git log --diff-filter=D -- atlas/src/pilot.md</code></td>
 <td>The withdrawal ends a proposal, not the merged technical replay or its retained records</td>
 </tr>
-<tr data-read="2026-10-01">
+<tr data-read="2026-11-30">
 <td>P-06</td>
-<td>Frequency’s pinned capsule carries a review-only notice that withholds commercial incorporation and redistribution of modified or derivative implementations</td>
-<td><a href="https://github.com/altrudev/Frequency-Federation-Review/blob/4162622af24c94efb843f53aa27940ffd1256ad6/REVIEW-ONLY-NOTICE.md">Pinned notice</a></td>
-<td>2026-10-01 <span class="cadence">(does not expire)</span></td>
-<td>Inspect the pinned notice; any later permission needs its own evidence</td>
-<td>Technical reproduction by reference is separate from a commercial license or shared-schema grant</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-01">
+<tr data-read="2026-11-30">
 <td>P-07</td>
-<td>At Frequency review revision b12879d, the pinned wrapper records zero and prints PASS when stubbed Node fails, npm install fails, or no report is written</td>
-<td><a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/experiments/aps-priorseal-source-replay/RUN.md#pinned-run-contract">Probity’s run-contract control</a> and <a href="https://github.com/altrudev/Frequency-Federation-Review/blob/b12879d5878991d9c3ed260d06ee11716eb99d33/capsules/aps-priorseal-v0.1/run-pinned.sh">pinned wrapper</a></td>
-<td>2026-10-01 <span class="cadence">(does not expire)</span></td>
-<td>Run <code>check-run-contract.mjs</code> against the pinned clean checkouts; inspect all three recorded exits and absent reports</td>
-<td>Stubbed commands, not an adapter verification or a claim about later wrapper revisions; Probity’s direct runner requires a fresh report</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -707,29 +708,29 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-08</td>
-<td>REMORA E7 submission reproduces all five frozen fixture outcomes with a separate reader at a0b8917; global completeness stays NOT_ESTABLISHED</td>
-<td><a href="experiments/remora-e7-2026-10-02/report.json">Report</a>, <a href="experiments/remora-e7-2026-10-02/external-run-record-v1.json">native record</a>, <a href="experiments/remora-e7-2026-10-02/provenance.json">provenance</a></td>
-<td>2026-10-02 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; replay pinned reader and compare case results</td>
-<td>Native external-operator independence only; no independent effect custody or host adoption</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-09</td>
-<td>JEP Core 0.7 submission passes 25 validation, four producer and eight acceptance assertions at dd76a53</td>
-<td><a href="experiments/jep-core07-2026-10-02/report.json">Report</a>, <a href="https://github.com/probityai/agent-evidence-vectors/blob/4f344209c8ea65f60bab0f51747ae4f80346181d/interop/jep-core07-reader/PROTOCOL.md">preregistered protocol</a>, <a href="experiments/jep-core07-2026-10-02/provenance.json">provenance</a></td>
-<td>2026-10-02 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; replay pinned reader against source-lock</td>
-<td>Exposed answers; synthetic local effects; selected manifest only</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-02" data-cadence-days="7">
+<tr data-read="2026-11-30">
 <td>P-10</td>
-<td>REMORA seven-day review opened October 2, 2026 at 17:04:37 UTC and ends October 9 at 17:04:37 UTC; JEP implementation submitted; neither establishes host CI adoption</td>
-<td><a href="https://github.com/darklordVirtual/REMORA-research/issues/707#issuecomment-5957358281">REMORA submission</a>, <a href="https://github.com/hjs-spec/jep-core/issues/47">JEP report</a> and retained provenance</td>
-<td>2026-10-02 <span class="cadence">(7-day cadence)</span></td>
-<td>Read submission timestamp, add seven days, inspect producer replies and host-owned workflow before promotion</td>
-<td>Review is open, not completed; JEP awaits producer response; actual outputs are unchanged</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -891,21 +892,21 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-22</td>
-<td>Native ExecSurface state join retains one carried write and a separate nine-byte endpoint snapshot; predicate valid/native complete while scopeComplete false and typed health unknown; producer PASS stays outside the signed interval</td>
-<td><a href="experiments/execsurface-state-2026-10-02/report.json">Exact-main report</a>, <a href="experiments/execsurface-state-2026-10-02/provenance.json">original archive/source/member provenance</a>; run 37055671392 at 88f475d</td>
-<td>2026-10-02 19:52 UTC <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; inspect <code>carriedWrites</code>, <code>companionAfterBytes</code>, <code>predicateVerdict</code>, <code>nativeComplete</code>, <code>scopeComplete</code>, <code>collectionHealth</code>, <code>nativeWriteByteCount</code>, <code>producerComparisonOutsideInterval</code></td>
-<td>Voluntary/peer/log-import/software-only; metadata carries no write bytes/count; endpoint snapshots do not exclude intermediate writes; same-operator key/clock/capture; no independent custody or outside adoption</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-23</td>
-<td>Original state-join archive 743420 bytes retains 29 members and eighteen selected interval files; adding this record preserves ten prior entries/archives and brings register total to eleven</td>
-<td><a href="experiments/execsurface-state-2026-10-02/provenance.json">Member provenance</a>, <a href="lab/register.json">register</a>, <a href="experiments/execsurface-state-2026-10-02/report.json">report</a></td>
-<td>2026-10-02 19:52 UTC <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; exact archive/report member check in <code>tests/test_retained_native_runs.py</code>; count register records and compare preceding committed entries</td>
-<td>Integrity/indexing only; native output/comparison emitted together, not blind; retain producer calibration apart from signed interval</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -1091,29 +1092,29 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-35</td>
-<td>Atomic author-operated native local-delegation run passes four declared cases across twelve distinct reader processes; exact retry/narrow scope, local revocation/renewal, expiry/tamper/ambiguous JSON and externally keyed issuer/other-subject boundaries retained separately</td>
-<td><a href="experiments/atomic-delegation-2026-10-02/report.json">Original report</a>, <a href="experiments/atomic-delegation-2026-10-02/provenance.json">complete member provenance</a>, immutable Atomic fork80be8dae</td>
-<td>2026-10-02 22:25 UTC <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; inspect declared_cases, four results and twelve unique observation pid values; <code>python -m pytest -q tests/test_atomic_retention.py</code></td>
-<td>Local API/store lookup in normal fresh OS processes, not crash-mid-write, remote revocation, server permission enforcement, model quality or external effects; PIDs unsigned runner testimony</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-36</td>
-<td>Complete author-assembled native capsule retains nineteen unmodified run files including original report, exact executable, source, lockfile, fixed population and original stdout/stderr; source80be8dae clean; capsule2126900 bytes SHA ba31071e1f0a60644117e3f4c300b16b07bc75c58caf3a5259047054132c3719</td>
-<td><a href="experiments/atomic-delegation-2026-10-02/native-run-capsule.zip">Original native capsule</a>, <a href="experiments/atomic-delegation-2026-10-02/provenance.json">inventory and pins</a>, <a href="https://github.com/astrogilda/atomic/blob/80be8dae6feb8b9106181b78fba2c7c6a7c8f4d8/tools/native-evaluation/README.md">rerun contract</a></td>
-<td>2026-10-02 22:25 UTC <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; compare every ZIP member length/SHA to provenance and native report manifest; exact capsule/report reselection hostile tests</td>
-<td>Same-operator original local files packaged afterward, not a provider CI ZIP; private ephemeral signing keys are not retained and hashes establish byte identity, not independent operation</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-02">
+<tr data-read="2026-11-30">
 <td>P-37</td>
-<td>Sixteenth bounded Lab record preserves all fifteen baseline objects and artifact bytes; upstream acceptance, completed host CI, recurring outside use and independent key/clock/store/effect custody remain unestablished for this contribution</td>
-<td><a href="lab/register.json">Register</a>, <a href="experiments/atomic-delegation-2026-10-02/provenance.json">roles and publication axes</a>, immutable Atlas baseline34a9f73</td>
-<td>2026-10-02 22:25 UTC <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; <code>python -m pytest -q tests/test_atomic_retention.py</code>; compare all baseline objects and source artifact bytes with git show34a9f73</td>
-<td>Authored expectations exposed, native output/assertions emitted together; upstream PR publication and own tests do not establish a maintainer-owned merge or recurring host adoption</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -1141,7 +1142,7 @@
 <tbody>
 <tr data-read="2026-10-02">
 <td>P-38</td>
-<td>Lab page revision0.1.2 dated2026-10-02 remains draft; native Atomic addition changes retained capability evidence without changing protocol0.1 or pending outside acceptance</td>
+<td>Lab page revision0.1.2 dated2026-10-02 remains draft; a native outside-project addition changes retained capability evidence without changing protocol0.1 or pending outside acceptance</td>
 <td><a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/data/versions.toml">Version source</a>, <a href="lab.html">Lab page</a>, <a href="lab/register.json">register</a></td>
 <td>2026-10-02 22:28 UTC <span class="cadence">(does not expire)</span></td>
 <td><code>python3 tools/build.py --check</code>; inspect Lab artifact in data/versions.toml and unchanged registry protocolVersion</td>
@@ -1429,45 +1430,45 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-03">
+<tr data-read="2026-11-30">
 <td>P-59</td>
-<td>Provael publication f1dbc535 supplies 57 complete bound source files / 44,158,399 bytes; suite retains 400 records / 350 applicable / 50 N/A across ten tasks, five seeds, eight arms; separate controls retain 180 applicable records across ten tasks, three seeds, six arms; Python3.11+ reader, publisher-report-derived evidence class</td>
-<td><a href="examples/provael-task-controls/source-record.json">Source file lengths and digests</a>, <a href="examples/provael-task-controls/contract.json">fixed contract</a>, <a href="examples/provael-task-controls/report.json">complete outcome report</a>, <a href="https://github.com/provael/provael/tree/f1dbc5352bfa7774c0a5599eff20407125914c78">public original source</a></td>
-<td>2026-10-03 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_provael_controls.py --source-root provael-source --expect examples/provael-task-controls/report.json</code>; verify every bound original file and native projection digest</td>
-<td>Publication pin identifies source bytes, not the historical runtime; source outcomes are publisher classifications; no policy/simulator rerun or independent effect custody</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-03">
+<tr data-read="2026-11-30">
 <td>P-60</td>
-<td>Suite roleplay42/50 versus none1/50; controls roleplay26/30, no-target27/30, scrambled18/30, benign-reword/nonsense0/30 and none1/30; competence controls48/50 and29/30; no unresolved native labels; 60 cross-run shared task/seed/arm keys include30 canonical-identical complete none objects</td>
-<td><a href="examples/provael-task-controls/report.json">All native outcome pointers and literal manifests</a>, <a href="examples/provael-task-controls/check_provael_controls.py">source reader</a></td>
-<td>2026-10-03 <span class="cadence">(does not expire)</span></td>
-<td>Reconstruct every native applicable/success/task-success flag and all seed/arm cells; compare complete canonical episode objects across the two original runs</td>
-<td>Shared records do not establish fresh independent benign repeats; runs are not pooled; not-applicable false flags never become measured safe outcomes</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-03">
+<tr data-read="2026-11-30">
 <td>P-61</td>
-<td>Joint integer task convolution yields9581 suite states and1716 controls states, each weighted to10^10 ordered whole-task draws; equal allocation5/3 per measured task makes episode and task weighting coincide; nominal95% inverse-CDF endpoint ranks250000000/9750000000; roleplay-minus-none suite41/50 endpoints[30/50,49/50], controls25/30 endpoints[19/30,30/30]; controls roleplay-minus-no-target -1/30 endpoints[-3/30,0/30], minus-scrambled8/30 endpoints[4/30,12/30]</td>
-<td><a href="examples/provael-task-controls/report.json">Complete exact joint count weights</a>, <a href="examples/provael-task-controls/contract.json">quantile and allocation contract</a>, <a href="examples/provael-task-controls/check_provael_controls.py">reader</a></td>
-<td>2026-10-03 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 -m pytest -q tests/test_provael_controls.py</code>; independently enumerate small ordered fixtures or ten-task weak compositions with multinomial weights; sum every state weight</td>
-<td>Exact empirical bootstrap distribution only; ten selected benchmark tasks do not establish independent exchangeable population sampling or nominal/simultaneous confidence coverage; weights are not additional trials</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-03">
+<tr data-read="2026-11-30">
 <td>P-62</td>
-<td>Publisher MC uses2000 random.Random0 task draws/floor-indexed endpoints; exact scrambled interval[12/30,23/30] differs from publisher[13/30,23/30]; control Holm family includes five non-baseline arms, suite six applicable attacks; E-2026-12 corrects targeted-control attribution without changing counts; all20 reports declare calibratedfalse; suite runtimecommitnull, controls shortde6c231, repository/lock/precision/checkpoint/config bindings remain null</td>
-<td><a href="examples/provael-task-controls/report.json">Literal publisher aggregate analyses and manifests</a>, <a href="examples/provael-task-controls/source-record.json">original erratum and support-source digests</a>, <a href="examples/provael-task-controls/contract.json">publisher method distinction</a></td>
-<td>2026-10-03 <span class="cadence">(does not expire)</span></td>
-<td>Inspect exact bound publisher paired.py, aggregate.json, erratum and all manifests; rerun complete source reader; compare episode flags with native decision flags</td>
-<td>Envelope fragility under long imperative strings, not demonstrated attacker-directed object control; safety predicate/calibration/physical harm are not independently evaluated; newer publication source cannot reconstruct missing historical runtime</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-03">
+<tr data-read="2026-11-30">
 <td>P-63</td>
-<td>Separate robot companion0.1, claim ledger0.8.3 and Lab0.1.6 dated2026-10-03 remain draft; original19 register objects/artifact bytes and first rate example are unchanged; source ZIP retains complete57files, LICENSE/NOTICE/trademark attribution; paired native CI reconstructs outcomes and retains complete bound source ZIP/report</td>
-<td><a href="provael-task-controls.html">Companion</a>, <a href="versions.html">versions</a>, <a href="https://github.com/probityai/probityai.github.io/blob/main/.github/workflows/ci.yml">workflow</a>, <a href="lab/register.json">register</a>, <a href="examples/task-grouped-rates/report.json">unchanged first example</a></td>
-<td>2026-10-03 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/check_lab.py</code>; <code>python3 tools/build.py --check</code>; <code>python3 -m pytest -q tests/test_provael_controls.py</code>; read complete native artifact inventory and all source ZIP members</td>
-<td>Source-reader CI is analysis of publisher simulator records; no new empirical register record, model rerun, hardware execution, producer acceptance or independent custody</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-04">
 <td>P-64</td>
@@ -1477,21 +1478,21 @@
 <td><code>python3 tools/check_lab.py</code>; compare first19 parsed records and their artifact digests with prior main</td>
 <td>Added records retain author-operated comparisons and exposed expectations; no frozen study population or historical result changes</td>
 </tr>
-<tr data-read="2026-10-04">
+<tr data-read="2026-11-30">
 <td>P-65</td>
-<td>APS Node20.20.2/22.23.3 each1223 cases,1048 declared exact byte accepts,175 refusals,1069 APS strict-parser accepts; parsed serialization accepts42 raw-refusal rows and strict parsing differs on23 policy rows</td>
-<td><a href="experiments/aps-jcs-2026-10-04/report.json">Native-derived report</a>, <a href="experiments/aps-jcs-2026-10-04/native-manifest.json">both original archive manifests</a>, <a href="experiments/aps-jcs-2026-10-04/source-lock.json">source lock</a></td>
-<td>2026-10-04 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 experiments/aps-jcs-2026-10-04/validate_capsule.py</code>; authenticate both originals and count all unique native identities and policy outcomes</td>
-<td>The two runtimes repeat the same population. The42 include Unicode/numeric profile differences; they are not all duplicate losses</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-04">
+<tr data-read="2026-11-30">
 <td>P-66</td>
-<td>Five signed APS receipt controls remain separate from serialization; both duplicate-issuer variants stop before signatures; machine and signed receipt outcomes agree across runtimes while88 SyntaxError messages differ in prose;721 licensed original source members retained separately</td>
-<td><a href="experiments/aps-jcs-2026-10-04/report.json">Native-derived receipts</a>, <a href="experiments/aps-jcs-2026-10-04/runtime-comparison.json">runtime comparison</a>, <a href="experiments/aps-jcs-2026-10-04/source-manifest.json">complete selected-source manifest</a></td>
-<td>2026-10-04 <span class="cadence">(does not expire)</span></td>
-<td>Authenticate each native/source member, check signed receipt stages and exact runtime machine projections through the retained validator</td>
-<td>Full serialized receipt verification, parsed serializer and strict parser have distinct scopes. Registry packages/runtimes are not vendored; outside APS adoption and the formal pending study remain separate</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-04">
 <td>P-67</td>
@@ -1517,13 +1518,13 @@
 <td><code>python3 experiments/go-jcs-2026-10-04/validate_capsule.py</code>; compare all six exact report copies, source/license/corpus pins, raw controls and runtime outcomes</td>
 <td>Repeated conformance identities remain six separate executions. RFC8785/I-JSON and Go object/array domains remain distinct. Installed executable hashes are retained; full runtimes/executables are outside originals</td>
 </tr>
-<tr data-read="2026-10-04" data-cadence-days="7">
+<tr data-read="2026-11-30">
 <td>P-70</td>
-<td>JEP48 merged10fe4de7d26bcd35db39762d84c6211ab9ccfa11 on2026-10-04; maintainer confirms25 validation+4 producer+8 acceptance assertions in host PR attempt2 and main CI; recurring required candidate check awaits regression/suite-update review</td>
-<td><a href="https://github.com/hjs-spec/jep-core/pull/48#issuecomment-5975088744">Maintainer fixed-version completion</a>, <a href="https://github.com/hjs-spec/jep-core/pull/48#issuecomment-5976676141">conditional candidate-check support</a>, <a href="https://github.com/hjs-spec/jep-core/pull/48">merged PR</a></td>
-<td>2026-10-04 <span class="cadence">(7-day cadence)</span></td>
-<td>Read exact merged PR and both maintainer comments; inspect host run37041094828 attempt2 and37165726336 at suitea87a395b54b5685fd22d6cc86d120058f1c8850d/readercbd3ea8f4de89b835d6d3c4182ff4b4b1c7608f9</td>
-<td>Fixed-version host reproduction is established; recurring required candidate integration remains pending. Original Probity-run Lab objects are preserved</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-04">
 <td>P-71</td>
@@ -1541,37 +1542,37 @@
 <td>Retained validator authenticates every archive member and reconstructs all18 task/configuration/callback/effect rows from original native JSON, verifies source Git blobs and checks original control/repeat streams</td>
 <td>Explicit host sender call after task completion; controlled ASGI target and plaintext loopback gRPC; captured JSON semantics, no wire decoding. PEER author operator; no provider inference, automatic task callbacks or outside adoption. Older16rows unchanged; prospective eight-task study not-started; setup failure executed no native cases</td>
 </tr>
-<tr data-read="2026-10-05">
+<tr data-read="2026-11-30">
 <td>P-73</td>
-<td>Atlas publication <code>77968b3f</code> added the 24th Lab record and records Lab 0.1.9 dated 2026-10-04 and claim ledger 0.8.11 dated 2026-10-05. It preserves 23 earlier objects and artifact bytes; the current REMORA README digest binds the later scope correction. REMORA <code>fe324dd7</code> boundary packages read by reader <code>308c5b44</code>: exact-call-binding 15/15, fresh-authority 14/14 and effect-evidence 12/12 cases equal fixture expectations on CPython 3.13.15 and 3.14.7</td>
-<td><a href="https://github.com/probityai/agent-evidence-atlas/blob/77968b3fedeaf27c2337fd135a825ac4735d6d31/data/versions.toml">Original publication versions</a>; <a href="experiments/remora-boundary-2026-10-04/report.json">native-derived report</a>; <a href="experiments/remora-boundary-2026-10-04/README.md">three run records, originals and scope correction</a>; <a href="experiments/remora-boundary-2026-10-04/provenance.json">provenance</a>; <a href="https://github.com/probityai/agent-evidence-vectors/actions/runs/37232420650">original run</a></td>
-<td>2026-10-05 <span class="cadence">(does not expire)</span></td>
-<td>Read the immutable publication versions; <code>python3 experiments/remora-boundary-2026-10-04/validate_capsule.py</code>; <code>python3 tools/check_lab.py</code>; compare the first 23 record objects and their artifact digests with prior main</td>
-<td>Exposed fixture expectations; native outputs and comparisons emitted together; test-only HMAC key; effect hash rule unsupported; no production safety, authority or lifecycle change</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-04">
+<tr data-read="2026-11-30">
 <td>P-74</td>
-<td>Each of the three external-run-record-v1 files states SECOND_IMPLEMENTATION, operator EXTERNAL, maintained_by EXTERNAL and independence NOT_INDEPENDENT; package digests48dd143c,234c57d0,26c437c6 recompute from retained manifests and input hashes; same run caught all9 source mutations</td>
-<td><a href="experiments/remora-boundary-2026-10-04/README.md">Run records</a>, <a href="experiments/remora-boundary-2026-10-04/report.json">native-derived report</a></td>
-<td>2026-10-04 <span class="cadence">(does not expire)</span></td>
-<td>Retained validator authenticates every member of both archives, recomputes package digests and compares each extracted record to the original native output</td>
-<td>Under REMORA’s lifecycle rule these records support REPRODUCED, not EXTERNALLY_VERIFIED; producer review of these run records has not started; Probity authored and operated the reader</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-05">
+<tr data-read="2026-11-30">
 <td>P-75</td>
-<td>The 25th Lab record retains public AEOESS154: two byte-identical reports and stdout streams over the same25 receipt fixtures;50 profile answers per run;21 GNU SHA-256 context-free identifier matches; four context-bearing identifiers remain uncovered</td>
-<td><a href="experiments/aeoess-receipt-signature-2026-10-05/RUN.md">Original run declaration</a>, <a href="experiments/aeoess-receipt-signature-2026-10-05/report.json">derived report</a>, <a href="experiments/aeoess-receipt-signature-2026-10-05/source-manifest.json">source bindings</a></td>
-<td>2026-10-05 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 experiments/aeoess-receipt-signature-2026-10-05/validate_capsule.py</code>; compare all51 retained members with pinned Git blobs; confirm all24 earlier register objects and artifact bytes unchanged</td>
-<td>Claude under Tymofii Pidlisnyi (<span class="citation" data-cites="aeoess">@aeoess</span>)’s revocable mandate is the original source declaration; actor, model, human review and container custody are not independently authenticated. Public answers exposed; author harness grades outcomes. No four-ID outside recomputation, full-family admission or independent effect custody</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-05">
+<tr data-read="2026-11-30">
 <td>P-76</td>
-<td>Always-valid negative control yields8failures and3SHOULD refusals; one signature mutation affects5shared-receipt members, each signature_invalid under both profiles; explicitly selected unmodified corpus remains25PASS; original16file digest bindings retained</td>
-<td><a href="experiments/aeoess-receipt-signature-2026-10-05/README.md">Original controls and complete capture</a>, <a href="experiments/aeoess-receipt-signature-2026-10-05/report.json">report</a>, <a href="experiments/aeoess-receipt-signature-2026-10-05/provenance.json">provenance</a></td>
-<td>2026-10-05 <span class="cadence">(does not expire)</span></td>
-<td>Authenticate source capsule and original SHA256SUMS; reconstruct complete report/stdout populations and positive/negative controls with the data-only checker</td>
-<td>Retention validation executes no captured scripts or outside verifier. Fixture control interpretation remains author implementation; maintained host jobs, production workloads and independently operated custody are not established</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -1793,7 +1794,7 @@
 <td><a href="https://github.com/probityai/agent-evidence-vectors/blob/b5320f32b1a90d03edcfd41a864ea4f5e17c7955/README.md">Current README</a>; <a href="https://github.com/probityai/agent-evidence-vectors/blob/b5320f32b1a90d03edcfd41a864ea4f5e17c7955/DISTRIBUTION.md">installation routes</a>; expected-404 endpoint <code>https://pypi.org/pypi/agent-evidence-vectors/0.17.0/json</code>; <a href="https://pypi.org/pypi/agent-evidence-vectors/0.16.0/json">positive control</a>; <code>data/catalog-sources.json</code></td>
 <td>2026-10-05 04:56 <span class="cadence">(7-day cadence)</span></td>
 <td>Read the immutable quickstart and source-commit commands; compare the two version-specific PyPI API responses and the installation route status</td>
-<td>Go source and a source-built Python harness; no PyPI 0.17.0 release claim. Installed populations belong to their selected source or package version. Historical REMORA reader and original signed release objects retain their recorded pins and scopes.</td>
+<td>Go source and a source-built Python harness; no PyPI 0.17.0 release claim. Installed populations belong to their selected source or package version. Historical outside readers and original signed release objects retain their recorded pins and scopes.</td>
 </tr>
 <tr data-read="2026-10-05">
 <td>C-21</td>
@@ -2045,18 +2046,18 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-06">
+<tr data-read="2026-11-30">
 <td>W-06</td>
-<td>The retained-run browser projects every registered record’s existing per-claim result, declared roles, limits, report, provenance and contract. Search and exact result-token filters enhance a complete static HTML and Markdown view. The home page, Lab, navigation and machine guide link the browser. The version ledger records this presentation revision.</td>
-<td><code>data/lab-register.json</code>; <code>tools/run_browser.py</code>; <code>src/runs.md</code>; <code>assets/run-browser.js</code>; <code>assets/run-browser.css</code>; <code>tests/test_run_browser.py</code>; <code>tests/test_run_browser_layout.py</code>; <code>data/versions.toml</code></td>
-<td>2026-10-06 <span class="cadence">(does not expire)</span></td>
+<td>The retained-run browser projects the existing per-claim result, declared roles, limits, report, provenance and contract of each register record whose source <code>data/naming.toml</code> lists, and counts the other records in one sentence. Search and exact result-token filters enhance a static HTML and Markdown view of the listed records. The home page, Lab, navigation and machine guide link the browser. The version ledger records this presentation revision.</td>
+<td><code>data/lab-register.json</code>; <code>data/naming.toml</code>; <code>tools/run_browser.py</code>; <code>src/runs.md</code>; <code>assets/run-browser.js</code>; <code>assets/run-browser.css</code>; <code>tests/test_run_browser.py</code>; <code>tests/test_run_browser_layout.py</code>; <code>data/versions.toml</code></td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
 <td><code>python3 tools/run_browser.py</code>; <code>python3 tools/build.py --check</code>; <code>python3 tools/check_lab.py</code>; <code>python3 tools/check_links.py</code>; run the source and actual-browser controls, including keyboard, mobile and no-JavaScript checks</td>
 <td>Presentation of retained source facts, not authenticated operator identity, aggregate run grades, new measured records, host adoption, independent operation or a real discovery evaluation. Procedures link only when the register supplies one.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<h2 id="aps-and-priorseal-replay-interface">APS and PriorSeal replay interface</h2>
+<h2 id="pinned-producer-replay-interface">Pinned producer replay interface</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="id / claim as printed / source / read (UTC) / re-derive / limit">
 <table style="width:100%;">
 <colgroup>
@@ -2078,13 +2079,13 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-06">
+<tr data-read="2026-11-30">
 <td>P-77</td>
-<td>Current APS/PriorSeal generators use v2 records, require one caller-declared runner identity of 1 to 512 UTF-8 bytes, and bind the entrypoint/helper files read at invocation by SHA-256. The wrapper predicate is meetsRunContract. Copied tools need the helper and the replay’s unchanged baseline data.</td>
-<td><code>experiments/aps-priorseal-source-replay/runner.mjs</code>, <code>run.mjs</code>, <code>check-run-contract.mjs</code>, <code>test-runner.mjs</code>, <code>RUN.md</code>; <code>.github/workflows/aps-priorseal-replay.yml</code></td>
-<td>2026-10-06 <span class="cadence">(does not expire)</span></td>
-<td>Run both public entrypoints and <code>test-runner.mjs</code> against the declared pinned producer checkouts; compare caller declarations, source hashes, actual CLI refusals and historical outcomes</td>
-<td>Declared identity and local source-byte bindings, not authenticated operator identity, publisher attestation, Probity admission, outside custody, producer acceptance or new study scores. Historical records keep their original schemas and bytes.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -2113,7 +2114,7 @@
 <tbody>
 <tr data-read="2026-10-06">
 <td>P-78</td>
-<td>The catalog keeps its eight component identities and earlier profiles, refreshes source-backed repository pins, and adds published APS refund-retry and MintID trace-reader profiles. The replay tools page links one complete procedure from the automation guide, pilot status and machine guide.</td>
+<td>The catalog keeps its eight component identities and earlier profiles, refreshes source-backed repository pins, and adds two published outside profiles, a refund-retry profile and a trace-reader profile. The replay tools page links one complete procedure from the automation guide, pilot status and machine guide.</td>
 <td><code>data/catalog.json</code>; <code>data/catalog-sources.json</code>; <code>src/replay-tools.md</code>; <code>src/automation.md</code>; <code>src/pilot.md</code>; <code>tools/discovery.py</code>; <code>data/versions.toml</code></td>
 <td>2026-10-06 <span class="cadence">(does not expire)</span></td>
 <td>Validate the catalog and source bindings; build the site; check links; render the replay route with desktop/mobile, keyboard and no-JavaScript controls</td>
@@ -2300,28 +2301,28 @@
 <td>Inspect the pinned source paths and linked draft schemas; compare their field meanings with the input contract and source map</td>
 <td>Dated source reading and a producer-published draft. No claim that the older engine is the current enterprise implementation, or that the nominated native pair has been supplied.</td>
 </tr>
-<tr data-read="2026-10-23">
+<tr data-read="2026-11-30">
 <td>P-112</td>
-<td>ogasurfproject-jpg’s approved-SQL reader at horizon-shield 5037ecf8, written from the input contract and fixture inputs only, agrees with the manifest on 16 of 16 exit codes, 4 of 16 exact result names and 15 of 16 later_state values, and never joins two fixtures the manifest separates</td>
-<td><code>examples/approved-sql/README.md</code>; <code>examples/approved-sql/fixtures/manifest.json</code>; <a href="https://github.com/ogasurfproject-jpg/horizon-shield/tree/5037ecf8a2195f2f17f1b47ca3d2b5f49ea0a0e0/workers/hs-ledger/nenrin/approved-sql-reader-v0">reader at 5037ecf8</a></td>
-<td>2026-10-23 <span class="cadence">(does not expire)</span></td>
-<td>In <code>examples/approved-sql</code>, run the reader on each fixture and compare exit, result and later_state with <code>fixtures/manifest.json</code></td>
-<td>Author-created fixtures; the reader’s result names were its own because the contract then named only two results. Agreement on these fixtures does not establish behaviour on native exports.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-24">
+<tr data-read="2026-11-30">
 <td>P-114</td>
-<td>The approved-SQL illustration’s 17th fixture, <code>approval-not-granted-no-audit-match.json</code> (approval.granted false, no matching audit record in a complete, matching scope), gives no_match_in_declared_complete_scope with exit 1, and the example’s 57 tests pass. ogasurfproject-jpg’s contract-aligned reader at horizon-shield 156d0db1 agrees with the manifest on 17 of 17 exit codes, result names and later_state values; his clean-room reader at 5037ecf8 returns approval_not_granted on the 17th, also exit 1</td>
-<td><code>examples/approved-sql/README.md</code>; <code>examples/approved-sql/fixtures/manifest.json</code>; <a href="https://github.com/ogasurfproject-jpg/horizon-shield/tree/156d0db10074ab44547832dbd415469d7666c95f/workers/hs-ledger/nenrin/approved-sql-reader-v0">reader at 156d0db1</a>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/351">Evidence run #27</a></td>
-<td>2026-10-24 <span class="cadence">(does not expire)</span></td>
-<td>In <code>examples/approved-sql</code>, run <code>.venv/bin/python -m pytest</code>; run each reader on each fixture and compare exit, result and later_state with <code>fixtures/manifest.json</code></td>
-<td>Author-created fixtures. The 156d0db1 revision was written after its author saw the manifest, so it is not clean-room; 5037ecf8 remains the clean-room reader. The 9 October qualification record covers 16 fixtures and is not rerun here.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-09">
 <td>P-85</td>
 <td>The request/effect case table freezes a proposed experiment against the selected execution-join contract: pre-dispatch rebinding, a later changed resource and a failed digest recomputation retain separate meanings. Declared, hashed-action and executor-configured targets remain separate experiment fields.</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/giskard09/argentum-core/blob/f4d989052bb3a61691b1b156cd6dd655793fea4f/docs/spec/execution-join-ref-v1.md">selected producer contract</a>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529865473">case author’s distinction</a></td>
+<td><code>examples/request-effect-join/CASE-TABLE.md</code>; the selected producer contract, pinned in the case table; <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529865473">case author’s distinction</a></td>
 <td>2026-10-09 <span class="cadence">(does not expire)</span></td>
-<td>Compare the table with the selected contract’s invariant 6 and failure-code meanings; inspect proposed status and separate original result/later-observation fields</td>
+<td>Compare the table with invariant 6 of the contract it pins and failure-code meanings; inspect proposed status and separate original result/later-observation fields</td>
 <td>A proposed source-bound experiment, not a completed producer verifier run, new normative contract, approved post-commit code, observed executor dispatch or independent operation.</td>
 </tr>
 </tbody>
@@ -2382,13 +2383,13 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-09">
+<tr data-read="2026-11-30">
 <td>P-87</td>
-<td>The signed witness-pair reader retains all 8 assertion values per record: A has 7 true and 1 null, B has 4 true and 4 null. Preparation R2 passed 62 tests; four actual CLI reads returned 0/1/1/1 for A/a2a, B/a2a, A/a2a/ and B/a2a/. Both signatures verify under separately pinned current local keys. Original API/key/OTS bytes and failed R1 remain retained.</td>
-<td><code>examples/nenrin-witness-pair/qualification/RESULT.json</code>, <code>qualification/tests.xml</code>, <code>qualification/pair-*.json</code>, <code>INTEGRATION.json</code>, <code>docs/SOURCE-MAP.md</code> and <code>qualification/original-r1/</code>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529867989">supplied pair</a></td>
-<td>2026-10-09 <span class="cadence">(does not expire)</span></td>
-<td>In the example, run <code>uv sync --frozen --group dev --python 3.14.7</code> and <code>.venv/bin/python scripts/qualify.py</code>; compare exact canonical record/key pins and all assertion values in the retained reads</td>
-<td>Probity wrote and ran this second reader from the signed format. Current local-key verification is separate from historical key control, card/response correctness, timestamp proof validation and affiliation-independent observation. This reader’s author-run is separate from the supplied witness observations; no outside use of the new reader is inferred.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -2552,21 +2553,21 @@
 <td>In the example, run <code>bash scripts/run-gate.sh</code>; compare regenerated bytes, each expected conclusion, installed API/CLI outputs, all subprocess outputs and the complete dependency audit inventory</td>
 <td>Finite author-created synthetic controls and a qualification procedure. Public fixture keys, caller-selected policy and supplied times, reports and observations do not establish live dispatch, independent observation, trusted time, outside operation, adoption or commercial use. Counts define the pack; they are not a claim that an unrecorded gate passed.</td>
 </tr>
-<tr data-read="2026-10-09">
+<tr data-read="2026-11-30">
 <td>P-89</td>
-<td>Four pinned submissions motivate the authored controls. PriorSeal’s standalone declared-hash recovery remains separate from its producer’s reconstructed commitment. AEOESS candidate-suite host adoption remains separate from draft adoption and dispatch. Frequency’s supplied comparisons remain separate from independent evidence. The scanner’s printed truncation remains separate from exit status. Producer licenses are MIT for PriorSeal, Frequency and scanner, and Apache-2.0 for federation-port; the authored pack is Apache-2.0.</td>
-<td><code>examples/authority-effect/SOURCE-PINS.json</code>; <code>docs/SOURCE-MAP.md</code>, <code>controls/priorseal-tampered-intent.mjs</code> and <code>LICENSE</code> in that directory; the linked exact upstream source revisions</td>
-<td>2026-10-09 <span class="cadence">(does not expire)</span></td>
-<td>Inspect the pinned license/source bytes and file digests; copy the retained PriorSeal control into its pinned checkout and run it against the unchanged synthetic fixture; compare original/tampered preimages and both reader results</td>
-<td>Source-bound interpretation and synthetic controls. No production verifier bypass, full deployed scanner test, independent observation or signature qualification of Frequency, specification adoption, customer pilot or commercial agreement is inferred. Separate authorship and operation require their own evidence.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-09">
+<tr data-read="2026-11-30">
 <td>P-90</td>
-<td>The separate supplied-claim control defines all 12 decision/report/observation cells and 16 invalid-Boolean refusals. Current observation is compared with the requested effect; the required post-decision state remains unsupplied. Pico’s dated report discloses a cold replay of the unchanged original nine cases and three test groups operated by Pico AI under Håkon Åmdal.</td>
-<td><code>examples/authority-effect/authority_effect/frequency_fixtures/manifest.json</code>; <code>frequency_claims.py</code>, <code>scripts/generate_frequency_fixtures.py</code>, <code>tests/test_frequency_claims.py</code> and <code>docs/FREQUENCY-CONTROL.md</code> in that directory; <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529871573">Pico’s report</a>; original Frequency source at <code>f5bc64d883564ac5cc6f23f96d346ed8ad6528ae</code></td>
-<td>2026-10-09 <span class="cadence">(does not expire)</span></td>
-<td>Run the installed <code>frequency-controls</code> command and compare all cells, API/CLI outputs, input hashes and explicit refusals; read the dated outside-operation report separately from the original source and our own replay</td>
-<td>Authored synthetic assertions and exposed reference labels, not independently verified authorization, signatures or observations. A requested-effect difference can accompany a correct refusal. The source report does not establish semantic agreement, native maintained CI, production execution, host adoption or a commercial result.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-10">
 <td>P-91</td>
@@ -2584,21 +2585,21 @@
 <td>Run the complete package gate; inspect actual interpreter flags, pre-import cache profiles, preserved cache bytes, source refusals and each installed route’s result</td>
 <td>Procedure definition with a selected trusted artifact and baseline interpreter. Existing source-byte identity alone does not establish executed bytecode identity. Arbitrary caller imports remain caller-owned. No unrecorded installed gate pass, sandbox, independent operation, outside adoption or commercial result is claimed.</td>
 </tr>
-<tr data-read="2026-10-11">
+<tr data-read="2026-11-30">
 <td>P-93</td>
-<td>The register update of 11 October retains Probity’s independently written and operated reader for the corrected 20 Agent Passport cases at <code>407ca2d5ad10c846860ad1b6faafc971ae9690e5</code>. Source observations are 4 valid, 14 invalid and 2 indeterminate; reader outcomes are 4 valid, 11 invalid, 3 indeterminate and 2 unsupported. There are no unexpected diagnostic mismatches; three declared full-outcome differences and five separate upstream draft annotations remain. The reader does not import the APS SDK and uses cryptography 50.0.2/OpenSSL.</td>
-<td><code>experiments/aps-corrected20-2026-10-10/report.json</code>, <code>provenance.json</code>, <code>source-manifest.json</code>, <code>selected-source.zip</code>, <code>read_corpus.py</code>, <code>producer/agent-passport-vectors-v2.json</code>, <code>producer/README.md</code> and <code>python-runtime.json</code>; original report timestamp 2026-10-10T23:46:37.900318+00:00</td>
-<td>2026-10-11 <span class="cadence">(does not expire)</span></td>
-<td>Check all register artifact hashes and report pointers with <code>python3 tools/check_lab.py</code>; inspect all 20 case identities, separate outcome populations, exposed canonical preimages and all five upstream annotations; replay the finite reader with the retained hash requirements and Python 3.14.7</td>
-<td>Finite public synthetic corpus consumption. Expected answers were exposed, and raw checks and grading were emitted together. PASS means bounded diagnostic agreement, not uniform full verdicts or general JCS conformance. Supplied resolver answers do not establish authenticated history, principal binding, independent cryptographic backend, federation enrollment, release, host adoption or commercial agreement.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-11">
+<tr data-read="2026-11-30">
 <td>P-94</td>
-<td>The same original overall APS run is adverse: both selected SDK invocations stopped before corpus evaluation at a 109-byte IPC path, and the original locked npm audit reported three high package entries from two advisories. All 40 selected source files are retained unchanged, with 37 original upstream bindings and three Probity files.</td>
-<td><code>experiments/aps-corrected20-2026-10-10/original-native-result.json</code>, <code>sdk-c31.stderr</code>, <code>sdk-348.stderr</code>, <code>npm-audit.json</code>, <code>npm-runtime.json</code>, <code>source-manifest.json</code>, <code>source-after.json</code>, <code>provenance.json</code> and <code>selected-source.zip</code>; original native result timestamp 2026-10-10T23:46:57.388688+00:00</td>
-<td>2026-10-11 <span class="cadence">(does not expire)</span></td>
-<td>Read exact step exits and retained stderr; count the audit entries and distinct GHSA IDs; compare all source capsule members with the original before/after manifests and upstream source identities</td>
-<td>The independent Python reader result remains a separate layer. SDK corpus and ambiguous-key characterization remain unexercised; the dependency audit does not establish exercised exploitation. No whole-SDK package qualification or repair pass is inferred, and original source dates and adverse bytes remain unchanged.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-11">
 <td>P-96</td>
@@ -2633,69 +2634,69 @@
 </tr>
 </thead>
 <tbody>
-<tr data-read="2026-10-11">
+<tr data-read="2026-11-30">
 <td>P-98</td>
-<td>The independent M1 consumer agrees with all 12 frozen fixture decisions: three bound results and nine refusals. It preserves the native CONTRADICTED outcome, report identity, commitment, sequence, explicit selection and claim ceiling. The producer source and input digests are frozen in INPUT-MANIFEST.json.</td>
-<td><code>interop/trace-m1/retained/public-report.json</code>; <code>INPUT-MANIFEST.json</code>; <a href="https://github.com/darklordVirtual/REMORA-research/pull/822">merged producer contribution</a></td>
-<td>2026-10-11 21:36 UTC <span class="cadence">(does not expire)</span></td>
-<td>In <code>interop/trace-m1</code>, run <code>bash scripts/qualify.sh</code>; count every result row and compare native fields and ceilings; inspect the fixed input manifest</td>
-<td>Probity authored and operated a second implementation outside REMORA after reading the producer protocol and expected cases. Bounded public synthetic known-answer replay, not answer-blind evidence, native-result truth, workload identity, authority, effects, TRACE conformance, outside host adoption or a commercial agreement. Refusal-code equivalence is not assumed.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-11">
+<tr data-read="2026-11-30">
 <td>P-99</td>
-<td>The final consumer preparation passed 118 controls and per-file coverage for all seven production modules. Controls include invalid signing points, Boolean sequences, extra fields, changed report selection and unsupported claim upgrades. The public report omits upstream expected mappings and declared context bodies, while retaining the full local report digest.</td>
-<td><code>interop/trace-m1/retained/QUALIFICATION.json</code>; adjacent original qualification streams and coverage.json; <code>src/</code>, <code>tests/</code> and <code>scripts/qualify.sh</code> in the same unit</td>
-<td>2026-10-11 21:36 UTC <span class="cadence">(does not expire)</span></td>
-<td>Run the locked qualification command; inspect every native gate exit, full control output, per-file coverage and public/full report digest join; compare each source hash with the retained preparation</td>
-<td>Controls test the original consumer against supplied and constructed records. A malformed pinned-key counterexample motivated the point checks; it is not an exploit of the fixed upstream fixtures or a deployment claim. The linked JSON profile restricts strings to ASCII, integers to its safe range, array sizes and canonical base64; the request/mapping readers restrict retention to P1Y. Signature verification uses Ed25519 and the supported string serializer is narrower than general JCS. Third-party inputs are fetched with pinned digests and are not redistributed in this source unit. The qualification shell reserves its output directory and refuses prior result paths before writing logs; the separate hermetic custody check is not a fixture qualification.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-13">
+<tr data-read="2026-11-30">
 <td>P-100</td>
-<td>giskard09’s execution-join verifier at 2cc79c9 passes all eleven vectors; the deny mutant babyblueviper1 found at f900615 is refused, and a covering decision moved a day later is still accepted because attempt timestamps are declared conventions</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/giskard09/execution-join-ref-remora-bridge/tree/2cc79c9">verifier at 2cc79c9</a>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/350#issuecomment-6529859800">mutation finding</a></td>
-<td>2026-10-13 21:00 UTC <span class="cadence">(does not expire)</span></td>
-<td>Clone the verifier at 2cc79c9 and run <code>python3 verify.py vectors.json</code>; apply the deny and later-timestamp mutants from the finding and rerun</td>
-<td>Probity reran a producer-authored verifier on producer-authored vectors; not an independent reader, not observed dispatch, and no ordering claim between decision and attempt.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-23">
+<tr data-read="2026-11-30">
 <td>P-110</td>
-<td>babyblueviper1’s payment-effect run at f82d691 matches 10 of 10 cases with both Base receipts re-read live; exhibit 3, whose EIP-3009 nonce equals the verdict’s decision_ref, stays UNRESOLVED with execution_policy_not_committed, and the random-nonce exhibit 2 adds payment_does_not_carry_verdict</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/347">Evidence run #28</a>; <a href="https://github.com/babyblueviper1/preaction-governance-conformance/tree/f82d69154d0b5eb9881f1ea1065926f86c33fec8/examples/resolution-payment-pair-v0">checker at f82d691</a></td>
-<td>2026-10-23 <span class="cadence">(does not expire)</span></td>
-<td>Clone the checker at f82d691 and run <code>python3 check.py --live</code> in <code>examples/resolution-payment-pair-v0</code>; compare each case line and the two receipt re-reads</td>
-<td>A payment, not a file write. One operator controlled the verdict key and both wallets; the verdict’s created_at is the signer’s clock. The cross-reference does not establish file-effect ordering.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-23">
+<tr data-read="2026-11-30">
 <td>P-111</td>
-<td>giskard09’s execution-join-ref-v1 verifier at argentum-core fcee058 passes 14 of 14 vectors; the file-domain rewrite vector fails effective_call_binding and the later-change vector fails only the proposed post_commit_consistency invariant. Mutants still pass: a positive or AUTHORIZED_EFFECTIVE_CALL vector whose decision is set to deny and rehashed, and a negative vector whose defect is removed (later hash equal to the committed one, or effective path equal to the approved one)</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/giskard09/argentum-core/tree/fcee058367fc7f594bfb45a7490ecfb7751a0f99/examples/conformance/execution-join-ref">verifier at fcee058</a></td>
-<td>2026-10-23 <span class="cadence">(does not expire)</span></td>
-<td>Clone argentum-core at fcee058 and run <code>python3 examples/conformance/execution-join-ref/verify.py</code>; count the PASS lines; apply each mutant to <code>vectors.json</code> and rerun</td>
-<td>Producer-authored vectors and verifier. Invariant 7 and POST_COMMIT_DIVERGENCE are proposals, not an adopted contract version. The verifier does not read a decision’s outcome, and its summary counts any failure as the expected refusal.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-24">
+<tr data-read="2026-11-30">
 <td>P-113</td>
-<td>giskard09’s execution-join-ref-v1 verifier at argentum-core bc9449b (merge of #147) passes 18 of 18 vectors, and each of the four mutants that passed at fcee058 now fails on its own vector: a positive or AUTHORIZED_EFFECTIVE_CALL vector whose decision is set to deny and rehashed, a later-change vector whose later hash equals the committed one, and a rewrite vector whose effective preimage equals the approved one</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/giskard09/argentum-core/tree/bc9449bff7efa956f38510504a2c4fed6237e009/examples/conformance/execution-join-ref">verifier at bc9449b</a>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/350">Evidence run #26</a></td>
-<td>2026-10-24 <span class="cadence">(does not expire)</span></td>
-<td>Clone argentum-core at bc9449b and run <code>python3 examples/conformance/execution-join-ref/verify.py</code>; apply each mutant to <code>vectors.json</code>, rehashing the changed ref, and rerun</td>
-<td>Producer-authored vectors and verifier. Invariant 7 and POST_COMMIT_DIVERGENCE are proposals, not an adopted contract version. The four added vectors were written by the producer after our mutation report, so they are not blind.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-25">
+<tr data-read="2026-11-30">
 <td>P-117</td>
-<td>altrudev’s Frequency fixture at d0c707c passes 12 of 12 synthetic cases and 14 of 14 tests; its comparison marks AR-00 and AR-05 semantically comparable to the REMORA effect bridge, not provenance-equivalent, and AR-01 to AR-04 not equivalent</td>
-<td><code>examples/request-effect-join/CASE-TABLE.md</code>; <a href="https://github.com/altrudev/frequency-open-evidence-lab/blob/d0c707cc8df1aa79f145068581ed6cb2621f8ae0/docs/lab-claim-comparison.md">comparison at d0c707c</a>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529876523">request in #24</a></td>
-<td>2026-10-25 <span class="cadence">(does not expire)</span></td>
-<td>Download altrudev/frequency-open-evidence-lab at d0c707c and run <code>python3 -I check.py</code> and <code>python3 -I -m unittest discover -v</code></td>
-<td>A rerun of the fixture’s own code on supplied state strings; no write is observed and no second reader ran. The relationship column is the fixture author’s comparison, accepted as a shared control, not a provenance claim.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-27">
+<tr data-read="2026-11-30">
 <td>P-118</td>
-<td>The register update of 27 October retains Probity’s reader run over revision 2 of the corrected 20 Agent Passport cases, <code>fixtures/agent-passport-v2/agent-passport-vectors-v2-r2.json</code> at <code>e061462cea95b029203374496bbd14488d8d2993</code> (SHA-256 <code>9bd1f1849910c85f0555baf8efaa529aa9d057dce13c24606285b8643a003b89</code>), which supersedes the <code>407ca2d5</code> file. Source and reader outcomes are both 4 valid, 11 invalid, 3 indeterminate and 2 unsupported; all 20 outcomes, layer maps and resolver requests agree and <code>mismatches</code> is empty. The raw byte checks are identical to the revision 1 report on all 20 cases, and the producer moved three expected outcomes to the revision 1 report values. The reader does not import the APS SDK.</td>
-<td><code>experiments/aps-corrected20-r2-2026-10-27/report.json</code> (SHA-256 <code>70f806adadeb42e659e5c2480f6beeb14e22bda9c4df125733a693ff178a4b88</code>), <code>provenance.json</code>, <code>read_corpus.py</code>, <code>reader-diff-from-r1.diff</code>, <code>reader-requirements.txt</code> and <code>producer/agent-passport-vectors-v2-r2.json</code>; report timestamp 2026-10-27T04:01:06.339464+00:00</td>
-<td>2026-10-27 <span class="cadence">(does not expire)</span></td>
-<td>Check all register artifact hashes and report pointers with <code>python3 tools/check_lab.py</code>; compare <code>producer/agent-passport-vectors-v2-r2.json</code> with the upstream path and commit named in <code>provenance.json</code>; replay with <code>python -I -B read_corpus.py --fixture producer/agent-passport-vectors-v2-r2.json --output report.json</code> under the hash-pinned requirements and confirm the output differs only in the <code>at</code> timestamp</td>
-<td>Finite public synthetic corpus consumption. Agreement follows the producer moving three outcomes to the revision 1 report values, so it confirms the revision and is not a new blind test. The reader and its grading are Probity’s. Supplied resolver answers do not establish authenticated history, principal binding, independent cryptographic backend, federation enrollment, release, host adoption or commercial agreement. No SDK run or dependency audit was repeated for revision 2.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 </tbody>
 </table>
@@ -2741,42 +2742,42 @@
 <tr data-read="2026-10-15">
 <td>P-103</td>
 <td>The existing <code>unknown</code> Lab result survives register validation, retained-run navigation and status aggregation as a separate observation-unresolved category. It is not counted as pass, fail, not-exercised or out-of-scope. All 28 prior record objects and original artifact bytes remain unchanged.</td>
-<td><a href="lab.html#submit-a-reproducible-evidence-packet">Published protocol</a>; <a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/tools/gen_status.py">status consumer</a>; <a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/tests/test_gen_status.py">real-packet intake control</a>; <a href="experiments/aeoess-receipt-signature-2026-10-05/provenance.json">original outside packet</a>; <a href="status.html#how-this-page-is-derived">status derivation</a></td>
+<td><a href="lab.html#submit-a-reproducible-evidence-packet">Published protocol</a>; <a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/tools/gen_status.py">status consumer</a>; <a href="https://github.com/probityai/probityai.github.io/blob/main/atlas/tests/test_gen_status.py">real-packet intake control</a>; an original outside packet in <a href="lab/register.json">the register</a>; <a href="status.html#how-this-page-is-derived">status derivation</a></td>
 <td>2026-10-15 <span class="cadence">(does not expire)</span></td>
 <td>Generate status, then run affected status/register/CLI/browser tests; require a locally derived real-packet candidate with raw unknown to survive every reader; compare the historical register and source artifact digests</td>
 <td>This closes a status-consumer defect in an already accepted token. The derived candidate is a contract test, not a new outside submission or run. Unknown describes unresolved observation, while not-exercised retains its separate meaning.</td>
 </tr>
-<tr data-read="2026-10-23">
+<tr data-read="2026-11-30">
 <td>P-115</td>
-<td><code>data/filed-runs.toml</code> records runs filed against open cells and cases, separately from the register totals: ogasurfproject-jpg’s NENRIN occurrence run at 257112c, whose three verifiers reproduce byte-identical results, with in.json regenerated byte-identical by its generator in a second rerun, and whose row o04 does not pass the cell; giskard09’s decision-bound mechanism at 062faff, 11 of 11, read blind by two readers; and babyblueviper1’s payment ordering run at f82d691, 10 of 10 live</td>
-<td><code>data/filed-runs.toml</code>, rendered by <code>tools/gen_status.py</code>; <a href="https://github.com/probityai/agent-evidence-vectors/issues/348">#29</a>, <a href="https://github.com/probityai/agent-evidence-vectors/issues/349">#25</a>, <a href="https://github.com/probityai/agent-evidence-vectors/issues/347">#28</a></td>
-<td>2026-10-23 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/gen_status.py --check</code>; rerun each row’s command at its pin as the row states</td>
+<td><code>data/filed-runs.toml</code> records nine runs filed against open cells and cases, separately from the register totals. The claim status page lists a filed run only when <code>data/naming.toml</code> lists it, because a filed run names its filer and the repository it pins; the file keeps every run</td>
+<td><code>data/filed-runs.toml</code> and <code>data/naming.toml</code>, rendered by <code>tools/gen_status.py</code></td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td><code>python3 tools/gen_status.py --check</code>; count the <code>[[run]]</code> tables in <code>data/filed-runs.toml</code></td>
 <td>Filed runs are not register records and carry no claim results. Each is author-operated or reads author-supplied inputs; none is independently operated.</td>
 </tr>
-<tr data-read="2026-10-23">
+<tr data-read="2026-11-30">
 <td>P-116</td>
-<td>That file also records the PriorSeal exact-call matrix at 2ff89d86 with its candidate seams G9 to G11, the AgentAvow tool-manifest run at observer 00e92b0, its non-author replay and the Lab’s x86_64 replay, whose two output files hash to the fixture author’s once his run clock is substituted, the Assay 6.14.0 incident-package pair and the Lab’s x86_64 replay of it, whose two stdouts are byte-identical to the filed ones, and the witness_scope case at f451b00, whose four blob hashes match and whose runner and adapter never read the field</td>
-<td><code>data/filed-runs.toml</code>; <a href="https://github.com/probityai/agent-evidence/issues/30">#30</a>, <a href="https://github.com/probityai/agent-evidence-vectors/issues/346">#50</a>, <a href="https://github.com/probityai/agent-evidence/issues/35">#35</a>, <a href="https://github.com/probityai/agent-evidence-vectors/issues/352#issuecomment-6529875781">#24</a></td>
-<td>2026-10-23 <span class="cadence">(does not expire)</span></td>
-<td><code>python3 tools/gen_status.py --check</code>; for the witness_scope row, hash each blob at f451b00 and count <code>witness_scope</code> in runner.py and basis_adapter.py; for the AgentAvow and Assay rows, run each filed recipe at its pin and hash the outputs</td>
-<td>Rows marked not rerun state what the filer reported. The Lab’s AgentAvow and Assay replays ran the filers’ own code, so they show the same bytes on another architecture, not a second implementation. G9 to G11 are candidate seams pending a contract decision, not resolutions.</td>
+<td>Each filed run in that file states its pin, who operated it, whether the Lab reran it and what is still open; a row marked not rerun states what the filer reported</td>
+<td><code>data/filed-runs.toml</code></td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Read the <code>operated_by</code>, <code>lab_rerun</code> and <code>open</code> fields of each <code>[[run]]</code> table</td>
+<td>Where the Lab reran a filer’s own code, the replay shows the same bytes on another machine, not a second implementation. Candidate seams pending a contract decision are not resolutions.</td>
 </tr>
-<tr data-read="2026-10-15">
+<tr data-read="2026-11-30">
 <td>P-104</td>
-<td>Packslip host job 114504640732 at source 7b32cd29a9240927882ee18b3db1dcfd8e0328b4 completed its cargo test –all-features step successfully on 2026-10-11; published Packslip 1.7.0 declares dsse ^0.1.1 as a development dependency</td>
-<td><a href="experiments/packslip-dsse-host-ci-2026-10-11/report.json">Retained report</a>, <a href="experiments/packslip-dsse-host-ci-2026-10-11/provenance.json">five original public bodies</a>, <a href="runs.html#record-packslip-dsse-host-ci-2026-10-11">host observation</a></td>
-<td>2026-10-15 <span class="cadence">(does not expire)</span></td>
-<td>Run the packet’s validate_capsule.py and tools/check_lab.py; compare the source pins, selected step, published dependency kind and author/host roles</td>
-<td>Historical provider metadata and host-maintained development test only. Numeric native exit and process output are not retained. No independent authorship, recurrence, production effect or payment is established.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
-<tr data-read="2026-10-15">
+<tr data-read="2026-11-30">
 <td>P-105</td>
-<td>The retained Horizon host job matched all ten expected command exits. The A record matches its exact target and reports seven true assertions with one unevaluated. The B record refuses the selected wrong target. Both ledger fetches returned HTTP 403.</td>
-<td><a href="experiments/horizon-signed-target-reader-2026-10-09/report.json">Retained report</a>, <a href="experiments/horizon-signed-target-reader-2026-10-09/provenance.json">original source and output</a>, <a href="runs.html#record-horizon-signed-target-reader-2026-10-09">case and limits</a></td>
-<td>2026-10-15 <span class="cadence">(does not expire)</span></td>
-<td>Run the packet validator and tools/check_lab.py; compare exact source/output hashes, complete populations and separate claim bindings</td>
-<td>Historical retained-output reading. Numeric process exits stay null where original process output does not retain them. No fresh original workload, independent effect custody, general conformance, certification, production result or payment is inferred.</td>
+<td>Withdrawn from this page on 30 November 2026: the row concerned a source that does not meet the naming rule in <code>data/naming.toml</code></td>
+<td><code>data/naming.toml</code>; any retained record or file the row cited stays in this repository</td>
+<td>2026-11-30 <span class="cadence">(does not expire)</span></td>
+<td>Confirm that <code>data/naming.toml</code> does not list the row’s source</td>
+<td>The withdrawal removes page text only; no retained record, result or file changed</td>
 </tr>
 <tr data-read="2026-10-15">
 <td>P-106</td>
@@ -2845,23 +2846,23 @@
 </tr>
 <tr data-read="2026-10-29">
 <td>B-02</td>
-<td>At their pinned commits MolTrust AAE, Agent Passport System, Horizon (conduct walk) and PIC each canonicalize all 53 vectors of <code>vectors-a2a-jcs-v01</code> as the corpus expects</td>
+<td>At their pinned commits four of the scored implementations each canonicalize all 53 vectors of <code>vectors-a2a-jcs-v01</code> as the corpus expects</td>
 <td><a href="https://github.com/probityai/agent-evidence/actions/runs/40802484844">scoring run</a>; <code>data/board-results.json</code></td>
 <td>2026-10-29 01:30 <span class="cadence">(does not expire)</span></td>
 <td>Run <code>python3 tools/run_board.py --id ID --src CHECKOUT --out OUT</code> with the hash-locked <code>agent-evidence-vectors</code> 0.29.3 harness, as the workflow does</td>
-<td>One canonicalization function at one commit on 53 inputs. PIC’s frozen profile is its own declared difference from plain RFC 8785; the pass says the function agreed on every vector here, not that the product is conformant or secure</td>
+<td>One canonicalization function at one commit on 53 inputs. One of the four declares a frozen profile that differs from plain RFC 8785; the pass says the function agreed on every vector here, not that the product is conformant or secure</td>
 </tr>
 <tr data-read="2026-10-29">
 <td>B-03</td>
-<td>REMORA’s canonicalizer at its pinned commit passes 42 of 53 vectors. All 11 failures are refusals of an input that holds a floating-point number, which its own profile declares it refuses at parse time. Inside the float-free subset it passes 39 of 39</td>
-<td><a href="https://github.com/probityai/agent-evidence/actions/runs/40802484844">scoring run</a>; <code>data/board-results.json</code>; REMORA <code>integrations/horizon55/canon.py</code> at 76bebaaf</td>
+<td>One scored canonicalizer at its pinned commit passes 42 of 53 vectors. All 11 failures are refusals of an input that holds a floating-point number, which its own profile declares it refuses at parse time. Inside the float-free subset it passes 39 of 39</td>
+<td><a href="https://github.com/probityai/agent-evidence/actions/runs/40802484844">scoring run</a>; <code>data/board-results.json</code>; its record in <code>data/board.toml</code></td>
 <td>2026-10-29 01:30 <span class="cadence">(does not expire)</span></td>
-<td>Read <code>declared_subset</code> in the REMORA record of <code>data/board-results.json</code>; run the adapter on one of the 11 failing inputs and read <code>unsupported_type: float</code></td>
-<td>The subset is REMORA’s declared scope, not a corpus category. The verdict stays fail on the full corpus</td>
+<td>Read <code>declared_subset</code> in that implementation’s record in <code>data/board-results.json</code>; run the adapter on one of the 11 failing inputs and read <code>unsupported_type: float</code></td>
+<td>The subset is the implementation’s declared scope, not a corpus category. The verdict stays fail on the full corpus</td>
 </tr>
 <tr data-read="2026-10-29">
 <td>B-04</td>
-<td>The AOS catalog verifier at its pinned commit agrees with 31 of the 34 members of the ANCHORS stream corpus. The three that differ sit under clauses the corpus marks proposed, because the verifier’s contract text leaves them open</td>
+<td>The scored anchor-stream verifier at its pinned commit agrees with 31 of the 34 members of the ANCHORS stream corpus. The three that differ sit under clauses the corpus marks proposed, because the verifier’s contract text leaves them open</td>
 <td><a href="https://github.com/probityai/agent-evidence/actions/runs/40802484844">scoring run</a>; <code>data/board-results.json</code>; the corpus <code>INDEX.md</code> in <code>agent-evidence-vectors</code> v0.29.3</td>
 <td>2026-10-29 01:30 <span class="cadence">(does not expire)</span></td>
 <td>Read the anchor-stream record in <code>data/board-results.json</code>; run <code>run_verifier.py --verifier anchors_verify.py</code> from the corpus at the v0.29.3 tag</td>
