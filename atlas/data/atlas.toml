@@ -458,7 +458,7 @@ name = "Signed statement in an envelope (in-toto, DSSE)"
 layer = "L5"
 writer = "whoever holds the key"
 establishes = "The key holder signed these bytes and no others"
-cannot = "That the key holder observed what the bytes describe. The [APS/PriorSeal fixture run](experiments.html#aps-priorseal-e2) leaves PriorSeal signatures unexercised and a rehashed authorization survives at that target. The [observer consumer replay](experiments.html#observer-consumer-admission) checks signed history, authority and replay before admission, under author-produced PEER fixture pins; it establishes no independent custody"
+cannot = "That the key holder observed what the bytes describe. The [observer consumer replay](experiments.html#observer-consumer-admission) checks signed history, authority and replay before admission, under author-produced PEER fixture pins; it establishes no independent custody"
 [[mechanism]]
 name = "Canonicalization (RFC 8785)"
 layer = "L5"

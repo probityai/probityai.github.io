@@ -41,8 +41,8 @@ A digest here is the SHA-256 of the artifact's source file in the site's reposit
 | artifact | version | date | status | source SHA-256 (first 16) | note |
 |----|----|----|----|----|----|
 | [Home page](index.md) | 1.14 | 2026-10-15 | draft | `86d02a24ffc251fc` `src/index.md` | Links the verifier task to exact-source Action controls and their retained hosted result |
-| [Atlas](atlas.md) | 0.6.1-preview | 2026-10-16 | draft | `5916f6c357237620` `data/atlas.toml` | Records jcs-admit 0.1.2 and dsse 0.1.3 from full registry byte readback; other source and corpus pins stay unchanged |
-| [Experiments](experiments.md) | 0.5 | 2026-10-16 | draft | `46886465fa56ff12` `src/experiments.md` | Returns from the original admission experiment to its worked article and exact presentation packet |
+| [Atlas](atlas.md) | 0.6.2-preview | 2026-11-30 | draft | `7e2d3422fdcc7b94` `data/atlas.toml` | Drops the signed-envelope row's reference to a fixture run whose sources do not meet the naming rule in data/naming.toml; other source and corpus pins stay unchanged |
+| [Experiments](experiments.md) | 0.6 | 2026-11-30 | draft | `1858ce0a4f32e9a6` `src/experiments.md` | Withdraws the text of E4, whose two outside sources do not meet the naming rule in data/naming.toml; its run record is unchanged |
 | [Claim ledger](claims.md) | 0.8.38 | 2026-11-30 | draft | `3a166b46bf516fa7` `CLAIMS.md` | Withdraws the text of rows whose source does not meet the naming rule in data/naming.toml and keeps their identifiers; the retained records and files are unchanged |
 | [Probity Open Evidence Lab](lab.md) | 0.1.17 | 2026-11-30 | draft | `d37a5b9049d654b7` `src/lab.md` | Names only sources that meet the naming rule in data/naming.toml; sections that stood on other sources are removed, and their records stay in the register |
 | [Claim status](status.md) | 0.5 | 2026-11-30 | draft | `5515884b8a1a8c6b` `src/status.md` | Lists records, filed runs and open cells only when data/naming.toml names their source; the totals still count every record |
