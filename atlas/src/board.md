@@ -1,7 +1,7 @@
 ---
 title: "Conformance board"
 subtitle: "Outside implementations we can run, scored against one pinned corpus"
-status: "Generated from the board data; corpus agent-evidence-vectors 0.29.3, results of 2026-10-29."
+status: "Generated from the board data; corpus agent-evidence-vectors 0.29.3, results of 2026-11-30."
 description: "How outside implementations are scored against the pinned agent-evidence-vectors corpus, the ones this page names under its naming rule, and a count of the scored, not runnable and held implementations it does not name."
 ---
 
