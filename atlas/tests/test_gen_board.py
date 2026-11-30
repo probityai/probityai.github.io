@@ -86,6 +86,7 @@ class TestNaming:
         rule = Naming(frozenset({"big-org/big"}), (), frozenset(), frozenset())
         page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []}, rule)
         assert "[BIG](https://github.com/big-org/big)" in page
+        assert "A verdict is kept only when" in page
         for hidden in ("small-org", "SMALL", "tiny-org", "TINY", "quiet-org", "QUIET"):
             assert hidden not in page
         assert "1 implementation scored against the corpus is not named here" in page
@@ -95,4 +96,5 @@ class TestNaming:
     def test_default_naming_is_the_committed_file(self) -> None:
         page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []})
         assert "big-org" not in page
+        assert "A verdict is kept only when" not in page
         assert "2 implementations scored against the corpus are not named here" in page
