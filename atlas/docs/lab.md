@@ -17,21 +17,16 @@ The Open Evidence Lab helps teams test a specific question like this. A useful r
 | Your question | Start here |
 |----|----|
 | How can tests pass while the evidence says a claim failed? | [Read the worked report](evidence-test-meaning.md). Its refund story is hypothetical. |
-| Does a signed witness record cover this exact endpoint? | [Run the signed-pair reader](nenrin-witness-pair.md), keep the assertion values, or bring another pair. |
 | Does a wrapper's PASS match its command result and report? | [Run the corrected-wrapper cases](e030-corrected-wrapper.md) or keep the reader in CI. |
 | What has someone actually run? | [Browse retained runs](runs.md). Each entry links its original report and stated limits. |
-| Does a published host package keep a test dependency? | [Read Packslip's historical host observation](runs.md#record-packslip-dsse-host-ci-2026-10-11). |
-| What did the outside host CI establish about signed records and the exact endpoint? | [Read the retained case](runs.md#record-horizon-signed-target-reader-2026-10-09). |
 | Where did the ten SDK serializers match, differ or refuse the selected bytes? | [Read the retained case](runs.md#record-ten-sdk-json-bytes-2026-10-09). |
 | Which NIST AI 300-1 structural and mutation checks actually ran? | [Read the retained case](runs.md#record-nist-ai300-1-checker-2026-10-13). |
 | Can genuine signatures survive a broken or rolled-back stored history? | [Read the retained case](runs.md#record-signed-history-boundaries-2026-10-13). |
 | Did the guard distinguish a benign document from an actual force push? | [Read the retained case](runs.md#record-ratchet-benign-heredoc-2026-10-15). |
-| How do I check approval, retries, and a missing acknowledgement? | [Read the refund example](https://github.com/probityai/probity/blob/main/packages/agent-evidence-observer/docs/reference/APS-REFUND-RETRIES.md). |
 | Did a database write match its approval, even if the state changed later? | [Try the SQL example](approved-sql.md) and bring a native audit pair. |
 | Did the agent change the call after approval, or did the resource change later? | [Compare the request/effect cases](request-effect-join.md) and bring a reader or retained run. |
 | Did an agent purchase that was approved get charged, ordered and delivered as approved? | [Read the checkout assessment](agent-checkout-assessment.md) and run the public refund-handoff cases. |
 | Does an approved target, completion report or later observation establish the same thing? | [Try the authority and effect controls](authority-effect-cases.md) and compare the separate conclusions. |
-| Does a signed native result identify the selected report without enlarging its claim? | [Replay the independent M1 consumer](trace-m1-consumer.md) and inspect its retained decisions. |
 | How do I replay an existing result? | [Open the retained replay procedure](#start-with-a-run-that-exists) in the technical notes below. |
 
 <a id="bring-one-question"></a>
@@ -77,8 +72,6 @@ Maintainers can use this protocol to submit a verifier run, a host-project CI in
 
 The [task-grouped rates example](task-grouped-rates.md) shows how to retain a matched benign control, repeated episodes, unresolved labels and two weighting targets when reporting uncertainty. Its invented labels make the calculation reproducible; they add no empirical record to the register.
 
-The [published robot controls companion](provael-task-controls.md) reads Provael's original simulator reports and the author's correction. It retains the matched controls, unknown runtime provenance and complete task-resampling weights. This is a publisher-report-derived reading alongside the register.
-
 <a id="test-outcomes-and-evidence-conclusions"></a>
 
 ## Test outcomes and evidence conclusions
@@ -87,49 +80,18 @@ The [worked report example](evidence-test-meaning.md) explains why all conforman
 
 [Inspect the retained record](runs.md#record-w3c-report-replay-2026-10-06) or [check the original-output accounting](experiments/w3c-report-replay-2026-10-06/README.md). The maintained consumer checks file bindings and complete per-case accounting. It does not execute the captured reader copies. The record keeps the original report separate from two later diagnostic controls and retains unexercised action, independent-operation and outside-host claims.
 
-<a id="corrected-agent-passport-corpus-independent-reader"></a>
-
-## Corrected Agent Passport corpus: independent reader
-
-Probity wrote and operated a separate Python reader for APS/AEOESS's 20 frozen synthetic Agent Passport cases, using the corrected source at `407ca2d5ad10c846860ad1b6faafc971ae9690e5`. The [unchanged native report](experiments/aps-corrected20-2026-10-10/report.json) and [source and runtime record](experiments/aps-corrected20-2026-10-10/README.md) retain the inputs and comparisons.
-
-The source records four valid, fourteen invalid and two indeterminate SDK observations. The reader returns four valid, eleven invalid, three indeterminate and two unsupported outcomes. Its diagnostic and exposed-preimage checks agree. Three declared full-outcome differences remain visible; the report's `PASS` does not make the verdicts identical.
-
-Five upstream draft annotations remain separate from those outcome counts: `did-web-resolver-not-found`, `expired`, `not-yet-valid`, `record-type-changed` and `version-changed`. The reader uses supplied resolver answers and evaluation times. It does not establish historical key authority, principal binding or live identity acceptance. Ed25519 checks use cryptography/OpenSSL; the reader does not import the APS SDK or claim an independent cryptographic backend.
-
-The original overall run remains adverse. Both selected SDK invocations stopped at IPC creation before corpus evaluation, and their original locked dependency audit retains three high entries and two advisories. The useful reader result stays separate from those failures, whole-SDK qualification, federation enrollment and host adoption. All earlier register objects and evidence bytes are unchanged.
-
-<a id="revision-2-of-the-corrected-corpus"></a>
-
-### Revision 2 of the corrected corpus
-
-APS/AEOESS then published revision 2 of the file, at `e061462cea95b029203374496bbd14488d8d2993`, SHA-256 `9bd1f1849910c85f0555baf8efaa529aa9d057dce13c24606285b8643a003b89`. Probity ran the same reader over it with a small [retained diff](experiments/aps-corrected20-r2-2026-10-27/reader-diff-from-r1.diff). The [report](experiments/aps-corrected20-r2-2026-10-27/report.json) shows source and reader both at four valid, eleven invalid, three indeterminate and two unsupported outcomes, with all 20 outcomes, layer maps and resolver requests in agreement and no declared difference. Its raw byte checks match the revision 1 report on all 20 cases. The producer moved three expected outcomes to the values the revision 1 report returned, so this confirms the revision and is not a new blind test. The [source and run record](experiments/aps-corrected20-r2-2026-10-27/README.md) holds the hash-pinned requirements and the replay command. The revision 1 record above stays as published, and no SDK invocation or dependency audit was repeated.
-
-<a id="outside-receipt-verifier-and-primitive-identifier-checks"></a>
-
-## Outside receipt verifier and primitive identifier checks
-
-The 25th record retains the run merged in [APS conformance PR 154](https://github.com/Agent-Authority-Conformance/aps-conformance-suite/pull/154). All 24 earlier register objects and their evidence bytes are unchanged. The original [operator declaration](experiments/aeoess-receipt-signature-2026-10-05/RUN.md) names Claude under Tymofii Pidlisnyi (@aeoess)'s revocable mandate, with human review. Atlas retains that declaration without independently authenticating the actor, model, review or container custody.
-
-The run covers 25 receipt fixtures with `@veritasacta/verify` 0.10.21. Both key-window profiles match the public expected answers. The repeated reports and stdout are byte-identical. A runner-authored thin wrapper invokes GNU `sha256sum` for 21 context-free identifiers; all match. Four context-bearing identifiers remain explicitly uncovered. Harness interpretation and grading remain author implementation. Expected answers were exposed, and answers and grades were emitted together.
-
-The always-valid control produces eight failures and three SHOULD refusals. A signature mutation affects five members that share one receipt; all five fail with `signature_invalid` under both profiles. The explicitly selected unmodified corpus passes all 25 members. The [derived report](experiments/aeoess-receipt-signature-2026-10-05/report.json), [complete original source and controls](experiments/aeoess-receipt-signature-2026-10-05/README.md) and [provenance](experiments/aeoess-receipt-signature-2026-10-05/provenance.json) retain these layers. The data-only checker executes no captured code.
-
-This fixture record establishes no independent effect custody, maintained host job, full-family admission or production workload result. [Claims P-75 and P-76](claims.md) bind the retained results and their limits.
-
 <a id="new-raw-admission-and-response-routing-comparisons"></a>
 
 ## New raw-admission and response-routing comparisons
 
-Three additional records bring the register to 22. The 19 earlier objects and their original evidence bytes are preserved. Each new record keeps the native archives, selected source, operators and outcome fields together.
+These records were added when the register reached 22. The earlier objects and their original evidence bytes are preserved. Each new record keeps the native archives, selected source, operators and outcome fields together.
 
 | Route | Recorded result | Evidence |
 |----|----|----|
-| APS receipt and JCS admission | Node 20.20.2 and 22.23.3 each ran 1,223 pinned cases: 1,048 exact admitted byte matches and 175 refusals. Parsed serialization accepted 42 raw-refusal rows; strict parsing differed on 23 policy rows. Both duplicate-issuer receipt controls stopped before signatures. | [Report](experiments/aps-jcs-2026-10-04/report.json), [originals and source](experiments/aps-jcs-2026-10-04/README.md), [provenance](experiments/aps-jcs-2026-10-04/provenance.json). Numeric and Unicode profiles stay distinct; machine outcomes agree across runtimes, with 88 diagnostic prose differences. |
 | ADK user responses, Observer and Verify | Each qualified PR/main run covers grant, denial and long-running completion. Responses reach the issuing agent and call; later plain text returns to root. Signed observed writes are 1/0/1. Both routing-reader outputs repeat exactly; six actual Verify cases repeat with three boundary controls. | [Report](experiments/google-adk-responses-2026-10-04/report.json), [all four attempts and replay](experiments/google-adk-responses-2026-10-04/README.md), [provenance](experiments/google-adk-responses-2026-10-04/provenance.json). Real ADK with scripted model responses. The long-running write belongs to the same host operator, separately from its native start-only tool body. |
 | Go JCS consumer | Go 1.25.5 and 1.27.1 each ran the same 1,263 cases: 1,077 exact byte matches, 181 raw refusals and five scalar-root refusals. Every bare Go outcome is retained separately, including 1,129 accepts. Six distinct PR/push/main archives retain the repeated population. | [Report](experiments/go-jcs-2026-10-04/report.json), [originals and replay](experiments/go-jcs-2026-10-04/README.md), [provenance](experiments/go-jcs-2026-10-04/provenance.json). Admission runs on original bytes before the pinned Go writer. |
 
-These are author-operated comparisons. APS receipt verification, raw admission, native task routing, effects and publication remain separate axes. Observer and Verify custody remains PEER; the older 16-row comparison and its separately pinned prospective eight-task study keep their original status. Outside host adoption and independently operated custody need their own executed evidence.
+These are author-operated comparisons. Raw admission, native task routing, effects and publication remain separate axes. Observer and Verify custody remains PEER; the older 16-row comparison and its separately pinned prospective eight-task study keep their original status. Outside host adoption and independently operated custody need their own executed evidence.
 
 The ADK record retains its initial reader failure and label-boundary correction alongside both fully qualified runs. New source-derived checks authenticate every original member and re-derive the displayed fields from native output. Source retention preceded indexing; expected outcomes were exposed and native comparisons were emitted together.
 
@@ -157,36 +119,6 @@ The [report](experiments/ag2-push-authority-2026-10-04/report.json), [originals 
 The first local reader failure stays separate from the first Actions setup failure, which ran no native cases and produced no artifact. Both qualified PR and main archives remain intact. Restore the 15 empty refused-case workspace directories before an installed replay; no file bytes change.
 
 Sender, target, keys and storage share the author operator (PEER). Automatic task callbacks, an outside callback service, independent custody and recurring host adoption remain untested. Original protobuf wire bytes are retained; the reader checks captured JSON semantics. The older 16-row comparison stays pinned, and the prospective eight-task implementation-owned study has not started. [Claims P-71 and P-72](claims.md) bind these results to the retained originals.
-
-<a id="remora-execution-boundary-run-records"></a>
-
-## REMORA execution-boundary run records
-
-The 24th [register record](lab/register.json) holds the run records for REMORA's three frozen execution-boundary contracts at `fe324dd734734d9227aa894330ac52c2bb916b94`. The separate reader ran at `308c5b4401b18d42ed73dea80459375932e6b8e8`, whose reader files equal the reviewed head `bf294ec7`. The 23 earlier record objects and their bytes are unchanged.
-
-| Contract | Claim | Cases | Result per case |
-|----|----|----|----|
-| `exact-call-binding-v1` | `exact_call_binding` | 13 | 11 `ESTABLISHED`, 2 `NOT_ESTABLISHED` |
-|  | `single_use_authorization` | 2 | 2 `ESTABLISHED` |
-| `fresh-authority-v1` | `fresh_authority_at_dispatch` | 14 | 13 `ESTABLISHED`, 1 `NOT_ESTABLISHED` |
-| `effect-evidence-v1` | `effect_state_distinction` | 12 | 12 `ESTABLISHED` |
-
-All 41 results equal the fixture expectations on CPython 3.13.15 and 3.14.7. The same run passed 13 additional cases, eight malformed-input refusals, nine source mutations and 20 Verify decisions. The [report](experiments/remora-boundary-2026-10-04/report.json), [records and originals](experiments/remora-boundary-2026-10-04/README.md) and [provenance](experiments/remora-boundary-2026-10-04/provenance.json) keep both Actions archives; the Lab checker recomputes each package digest from retained manifests and input hashes and derives every displayed count. The missing reference verifier contributes its declared digest; its source was not retained.
-
-Each `external-run-record-v1` states `SECOND_IMPLEMENTATION`, an external operator and `NOT_INDEPENDENT`, exactly as the reader emits it, so under REMORA's rule it supports `REPRODUCED`. Authorization signatures use a public test-only key; the effect `hash` rule stays unsupported; fixture premises are taken as supplied. Expected outcomes were exposed. The [scope correction](experiments/remora-boundary-2026-10-04/README.md) preserves the original presentation and native results. Producer review of these run records starts when they are shared with REMORA. [Claims P-73 and P-74](claims.md) bind these results.
-
-<a id="submitted-producer-fixture-runs"></a>
-
-## Submitted producer-fixture runs
-
-The separate Probity readers have executed the accepted pinned fixture populations. These submissions retain the original CI archives, raw exchanges, environment, reader hashes and source pins. REMORA producer review is open. [JEP's maintainer confirmed the host-operated reproduction and merged the reader](https://github.com/hjs-spec/jep-core/pull/48#issuecomment-5975088744): 25 validation, four producer and eight acceptance assertions pass. These original Probity-run records remain separate from the later host PR and main runs.
-
-| Submission | Recorded result | Evidence and limits |
-|----|----|----|
-| REMORA E7 | All five native cases match the frozen package; global capability completeness remains `NOT_ESTABLISHED` | [Native external run record](experiments/remora-e7-2026-10-02/external-run-record-v1.json), [full report](experiments/remora-e7-2026-10-02/report.json), [provenance](experiments/remora-e7-2026-10-02/provenance.json), [original archive](experiments/remora-e7-2026-10-02/original-artifact.zip) |
-| JEP Core 0.7 | Validation 25 of 25, producer four of four, acceptance eight of eight | [Complete exchanges and results](experiments/jep-core07-2026-10-02/report.json), [provenance](experiments/jep-core07-2026-10-02/provenance.json), [original archive including SQLite state](experiments/jep-core07-2026-10-02/original-artifact.zip) |
-
-REMORA's native `INDEPENDENT` classification uses its package's external-operator and implementation criteria. Probity controls its reader and run; independent effect custody remains unestablished. Its [seven-day producer review](https://github.com/darklordVirtual/REMORA-research/issues/707#issuecomment-5957358281) runs from October 2, 2026 at 17:04:37 UTC through October 9 at 17:04:37 UTC. Any unresolved disagreement will remain attached to the result. The [JEP maintainer supports a separate required candidate check after reviewing regression and suite-update handling](https://github.com/hjs-spec/jep-core/pull/48#issuecomment-5976676141). That recurring candidate integration remains pending. JEP's acceptance effects are synthetic local SQLite rows; they establish no external act, power-loss recovery or distributed failover. Both studies used exposed expected answers. The reports retain actual outputs before comparison but publish them together; this deviates from the lab's separate raw-result-publication step and is recorded in both provenance files.
 
 <a id="retained-recovery-and-actual-weight-runs"></a>
 
@@ -222,28 +154,6 @@ The paired CPU native compact archive is an original producer artifact, retained
 The first preparation failed before inference after 472,190,754 response-body bytes; a separately declared corrected preparation used 472,221,945 bytes. Their cumulative 944,412,699 bytes span two declared 512 MiB envelopes, rather than one acquisition budget. No model inference was retried. Native token, whole-process CPU, serial elapsed time and shared process-lifetime peak RSS stay labelled by their actual scope. Author-written expectations were exposed.
 
 The four continuation additions bring the register to ten retained records, with each measured claim bound to literal report fields. All four continuation records remain Probity-operated; none establishes producer acceptance, an outside maintained workflow, independent effect/key/store/clock custody, host power-loss recovery or a general exactly-once guarantee. SDK behavior and actual-weight quality remain separate measurements.
-
-<a id="native-metadata-and-separate-endpoint-state"></a>
-
-## Native metadata and separate endpoint state
-
-An additional [ExecSurface state-join record](experiments/execsurface-state-2026-10-02/report.json) retains one declared generated-file overwrite and its separate before/after captures. Actual native metadata carries one successful file-descriptor write; the companion carries the declared nine-byte endpoint state and authenticates a source-selected byte predicate. Native schema-v2 metadata contains neither the written bytes nor the write count. Endpoint snapshots do not prove that no intermediate writes occurred.
-
-The record remains voluntary/peer/log-import/software-only. Its predicate is valid, native invocation reports complete and the selected byte join verifies, while `scopeComplete` is false and typed collection health remains `unknown-no-typed-envelope`. Each of these is reported on its own. The producer's native learn/check PASS is a same-byte calibration outside the claimed signed interval; it does not establish authority, collection health or task quality. Same-team software signing does not establish independent key, store or clock custody.
-
-[The original exact-main archive](experiments/execsurface-state-2026-10-02/original-artifact.zip) and [source/member provenance](experiments/execsurface-state-2026-10-02/provenance.json) retain all twenty-nine provider members, including native trace, snapshots, commitment/envelope, selected publication policy and calibration. The signed interval retains eighteen selected files. The register now contains eleven records; this additional record preserves all ten earlier entries and their archive bytes. Linux x86_64 ptrace scope and backend limitations remain explicit; no outside adoption or independent effect custody is established.
-
-<a id="atomic-native-local-delegation-evaluation"></a>
-
-## Atomic native local-delegation evaluation
-
-An author-operated Atomic run passes all four declared cases using twelve distinct reader processes. The cases preserve a narrow grant across exact retries and fresh process starts, retain local revocation while allowing a distinct renewal, refuse expired/altered/ambiguous grants with a valid recovery control, and keep local self-contained selection separate from externally keyed issuer verification and other-subject grants.
-
-[The original native report](experiments/atomic-delegation-2026-10-02/report.json), [complete capsule](experiments/atomic-delegation-2026-10-02/native-run-capsule.zip) and [provenance](experiments/atomic-delegation-2026-10-02/provenance.json) retain the exact executable, source snapshots, lockfile, fixed test population and original build/case output. The capsule packages unmodified local run files; it is an author-assembled archive, not a CI provider ZIP.
-
-The [immutable Atomic fork source](https://github.com/astrogilda/atomic/tree/80be8dae6feb8b9106181b78fba2c7c6a7c8f4d8) contains the [rerun command and boundary](https://github.com/astrogilda/atomic/blob/80be8dae6feb8b9106181b78fba2c7c6a7c8f4d8/tools/native-evaluation/README.md). Normal reader-process restarts establish local certificate-selection persistence; they do not establish crash-mid-write recovery, server permission enforcement, remote revocation or external effect custody. Child process identifiers are unsigned runner testimony. Expected outcomes were exposed in the tests, and observations and assertions were emitted together.
-
-This record adds to the register and preserves all fifteen earlier register objects and artifact bytes. Upstream maintainer acceptance, completed host CI, recurring outside use and independently operated custody remain unestablished for this contribution.
 
 <a id="start-with-a-run-that-exists"></a>
 

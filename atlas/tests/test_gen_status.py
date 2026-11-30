@@ -13,6 +13,13 @@ spec = importlib.util.spec_from_file_location("gen_status", ROOT / "tools/gen_st
 gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)
 
+from naming import Naming  # noqa: E402
+
+
+def allow(records=("p-run", "a-run", "unresolved"), runs=("x-run",)):
+    """A naming rule that lists the synthetic records, runs and example.org cells these tests use."""
+    return Naming(frozenset(), ("https://example.org/",), frozenset(records), frozenset(runs))
+
 
 def record(rid, results, roles):
     return {"id": rid, "evidenceClaim": "public-fixture-check", "reviewState": "retained", "roles": roles,
@@ -66,7 +73,7 @@ def test_totals_count_each_result_under_its_record_class():
     register = {"records": [
         record("p-run", ["pass", "fail", "not-exercised", "out-of-scope"], {"runner": "Probity CI"}),
         record("a-run", ["pass", "pass"], {"fixtureOperator": "same-operator-fixture"})]}
-    page = gen.render(register, open_cells())
+    page = gen.render(register, open_cells(), naming=allow())
     assert "| ESTABLISHED (`pass`) | 1 | 2 | 0 | **3** |" in page
     assert "| CONTRADICTED (`fail`) | 1 | 0 | 0 | **1** |" in page
     assert "| NOT_ESTABLISHED, out of scope (`out-of-scope`) | 1 | 0 | 0 | **1** |" in page
@@ -79,7 +86,7 @@ def test_unknown_observation_counts_separately_from_unexercised_checks():
     register = {"records": [
         record("unresolved", ["unknown", "not-exercised", "out-of-scope"],
                {"runner": "a producer's own CI"})]}
-    page = gen.render(register, open_cells())
+    page = gen.render(register, open_cells(), naming=allow())
     assert "| unknown, observation unresolved (`unknown`) | 0 | 1 | 0 | **1** |" in page
     assert "| NOT_ESTABLISHED, not exercised (`not-exercised`) | 0 | 1 | 0 | **1** |" in page
     assert "| 0 | 0 | 2 (1 out of scope) | 1 | author-operated |" in page
@@ -115,7 +122,7 @@ def test_real_outside_packet_can_support_a_local_unknown_intake_candidate():
 
 
 def test_start_cells_lead_and_are_not_repeated():
-    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells())
+    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells(), naming=allow())
     start, rest = page.split("## Every open cell", 1)
     assert "**B x X**" in start and "a passing case shows x" in start
     assert "b cannot show x" not in rest and "a cannot show x" in rest
@@ -143,14 +150,16 @@ def filed_run(**changes):
 
 def test_filed_runs_are_listed_and_not_counted():
     register = {"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}
-    page = gen.render(register, open_cells(), {"run": [filed_run(id="x-run", link="https://example.org/1")]})
+    page = gen.render(register, open_cells(), {"run": [filed_run(id="x-run", link="https://example.org/1")]},
+                      naming=allow())
     assert "## Runs filed against cells and cases" in page
     assert "[`x-run`](https://example.org/1)" in page
     assert page.count("| records | 1 |") == 1
 
 
 def test_no_filed_runs_leaves_no_section():
-    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells())
+    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells(),
+                      naming=allow())
     assert "Runs filed against" not in page
 
 
@@ -165,3 +174,42 @@ def test_repeated_filed_run_id_is_refused():
     with pytest.raises(ValueError):
         gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells(),
                    {"run": [filed_run(id="a"), filed_run(id="a")]})
+
+
+def test_unlisted_record_is_counted_but_not_named():
+    register = {"records": [record("p-run", ["pass"], {"runner": "Probity CI"}),
+                            record("small-run", ["pass", "fail"], {"runner": "Probity CI"})]}
+    page = gen.render(register, open_cells(), naming=allow(records=("p-run",)))
+    assert "small-run" not in page and "small run" not in page
+    assert "| records | 2 | 0 | 0 | **2** |" in page
+    assert "1 further record concerns a source that does not meet the naming rule" in page
+    assert "it is counted in the totals above and not listed here." in page
+
+
+def test_unlisted_cell_and_its_start_entry_are_left_out_and_starts_renumbered():
+    cells = open_cells()
+    cells["cell"][1]["url"] = "https://small.example.net/b"
+    cells["cell"].append({"mechanism": "mech:c", "mechanism_title": "C", "property": "prop:x", "property_title": "X",
+                          "property_question": "is x so", "words": "c cannot show x", "url": "https://example.org/c",
+                          "basis": "states the limit", "excerpt": "c cannot show x"})
+    cells["start"].append({"rank": 2, "mechanism": "mech:c", "property": "prop:x", "passing_case": "c passes"})
+    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, cells, naming=allow())
+    assert "small.example.net" not in page and "b cannot show x" not in page
+    assert "Start with this one:" in page and "1. **C x X**" in page
+    assert "## Every open cell (2)" in page and "The 1 cell above" in page
+    assert "1 further open cell concerns a source" in page and "and 2 open cells." in page
+
+
+def test_unlisted_filed_runs_leave_only_a_count():
+    register = {"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}
+    runs = {"run": [filed_run(id="s-run", link="https://example.org/1"), filed_run(id="t-run", link="https://example.org/2")]}
+    page = gen.render(register, open_cells(), runs, naming=allow())
+    assert "Runs filed against" not in page and "s-run" not in page
+    assert "2 filed runs concern a source that does not meet the naming rule" in page
+    assert "they are outside the register and the totals above." in page
+
+
+def test_default_naming_is_the_committed_file():
+    page = gen.render({"records": [record("p-run", ["pass"], {"runner": "Probity CI"})]}, open_cells())
+    assert "p-run" not in page
+    assert "2 open cells concern a source" in page
