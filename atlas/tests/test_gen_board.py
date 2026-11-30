@@ -67,3 +67,34 @@ class TestPage:
         removed = [i for i in board["implementation"] if "removed" in i]
         for item in removed:
             assert f"github.com/{item['repo']}" not in page
+
+
+class TestNaming:
+    @staticmethod
+    def board() -> dict:
+        meta = {"vectors_version": "0.0.1"}
+        family = {"fam": {"title": "Fam", "corpus": "c", "target": "t", "vectors": 1, "what": "One value."}}
+        scored = [row(id=i, name=i.upper(), repo=f"{i}-org/{i}", status="scored",
+                      declared_scope="scope", run=[{"family": "fam"}]) for i in ("big", "small")]
+        stuck = row(id="tiny", name="TINY", repo="tiny-org/tiny")
+        held = row(id="quiet", name="QUIET", repo="quiet-org/quiet", status="held")
+        return {"meta": meta, "family": family, "implementation": [*scored, stuck, held]}
+
+    def test_only_listed_repositories_are_named_and_the_rest_counted(self) -> None:
+        from naming import Naming
+
+        rule = Naming(frozenset({"big-org/big"}), (), frozenset(), frozenset())
+        page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []}, rule)
+        assert "[BIG](https://github.com/big-org/big)" in page
+        assert "A verdict is kept only when" in page
+        for hidden in ("small-org", "SMALL", "tiny-org", "TINY", "quiet-org", "QUIET"):
+            assert hidden not in page
+        assert "1 implementation scored against the corpus is not named here" in page
+        assert "1 implementation read and found not runnable is not named here" in page
+        assert "1 implementation held out of the tables is not named here" in page
+
+    def test_default_naming_is_the_committed_file(self) -> None:
+        page = gen_board.render(self.board(), {"generated": "2026-11-30", "results": []})
+        assert "big-org" not in page
+        assert "A verdict is kept only when" not in page
+        assert "2 implementations scored against the corpus are not named here" in page
