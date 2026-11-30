@@ -40,12 +40,6 @@ not establish an outside run or agreement on Windows. A successful control job
 can contain a required refusal. Read the [test-result explanation](evidence-test-meaning.html)
 and [claim ledger](claims.html) for the result's scope.
 
-## Run a local replay
-
-To produce a new local APS/PriorSeal capture, use the [replay tools guide](replay-tools.html).
-Declare the caller and keep the source hashes, actual process logs and result together.
-The guide links one complete pinned procedure, including the copied-file route.
-
 ## Read a retained run
 
 From a pinned Atlas checkout:

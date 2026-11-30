@@ -15,7 +15,7 @@ comparison, reported completion and a supplied observation as separate results.
 A matching reported target does not establish that execution reached it.
 
 The [source map](examples/authority-effect/docs/SOURCE-MAP.md) credits the
-PriorSeal, AEOESS, Frequency and scanner submissions that motivated these
+four pinned outside submissions that motivated these
 controls. Probity wrote this reader and its fixtures. Original contributions,
 new reader authorship, who operated a run and what a host adopted retain
 separate credit.

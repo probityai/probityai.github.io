@@ -6,7 +6,7 @@ An agent gets permission to write a file, then changes the path before sending t
 
 Now take a different case: the approved write completes, and someone changes the file later. That later change needs its own observation. It should not erase the earlier matching result.
 
-[Read the shared case table](examples/request-effect-join/CASE-TABLE.md). It follows `giskard09`'s [selected execution-join contract](https://github.com/giskard09/argentum-core/blob/f4d989052bb3a61691b1b156cd6dd655793fea4f/docs/spec/execution-join-ref-v1.md) and keeps the proposed later-state outcome separate from its existing digest checks.
+[Read the shared case table](examples/request-effect-join/CASE-TABLE.md). It follows an outside producer's selected execution-join contract, pinned in the table, and keeps the proposed later-state outcome separate from its existing digest checks.
 
 Bring a reader, the producer's vectors, or a retained file-effect run to the [Lab thread](https://github.com/probityai/agent-evidence-vectors/issues/352). Another project can run the same cases and compare outcomes directly with you. We maintain the case table and credit the case, code and runs separately.
 

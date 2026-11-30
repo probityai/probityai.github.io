@@ -66,15 +66,6 @@ status = "draft"
 note = "Authored labels, paired task resampling, explicit weighting targets and unresolved outcomes"
 
 [[artifact]]
-name = "Published robot controls companion"
-page = "provael-task-controls.html"
-source = "examples/provael-task-controls/source-record.json"
-version = "0.1"
-date = "2026-10-03"
-status = "draft"
-note = "Original publisher simulator labels, matched controls, corrected interpretation and exact paired task weights"
-
-[[artifact]]
 name = "Authored policy vocabulary finding"
 page = "vocabulary-findings.html"
 source = "src/vocabulary-findings.md"
@@ -105,10 +96,10 @@ note = "Uses existing registry-release rows for actual native Rust crates withou
 name = "Automation guide"
 page = "automation.html"
 source = "src/automation.md"
-version = "0.2"
-date = "2026-10-15"
+version = "0.3"
+date = "2026-11-30"
 status = "draft"
-note = "Explains the existing Vectors Action failure controls with exact source and hosted job"
+note = "Explains the existing Vectors Action failure controls with exact source and hosted job; the local replay section is withdrawn under the naming rule"
 
 [[artifact]]
 name = "Catalog maintenance guide"
@@ -147,16 +138,6 @@ status = "draft"
 note = "Appends current Python guide source reviews while retaining all earlier recipe and Action pins"
 
 [[artifact]]
-name = "Caller-declared APS and PriorSeal replay guide"
-page = "replay-tools.html"
-source = "src/replay-tools.md"
-version = "0.1"
-date = "2026-10-06"
-status = "draft"
-note = "Links one complete v2 procedure, explicit caller declarations, hashes of files read at invocation and actual process outputs; historical results stay unchanged"
-
-
-[[artifact]]
 name = "Historical report and diagnostic retained record"
 page = "runs.html"
 source = "experiments/w3c-report-replay-2026-10-06/report.json"
@@ -174,7 +155,6 @@ date = "2026-10-06"
 status = "draft"
 note = "Worked hypothetical refund story with historical package pins, retained per-case data and a maintained Lab checking route"
 
-
 [[artifact]]
 name = "Approved SQL illustration"
 page = "approved-sql.html"
@@ -188,19 +168,19 @@ note = "Checked supplied-record comparison; native audit pair and independent re
 name = "Request and effect join cases"
 page = "request-effect-join.html"
 source = "src/request-effect-join.md"
-version = "0.1"
-date = "2026-10-09"
+version = "0.1.1"
+date = "2026-11-30"
 status = "proposed"
-note = "Selected producer contract and separate pre-dispatch, post-commit and target-coverage cases"
+note = "Selected producer contract, pinned in the case table without naming its producer, and separate pre-dispatch, post-commit and target-coverage cases"
 
 [[artifact]]
 name = "Synthetic authority, report and observation controls"
 page = "authority-effect-cases.html"
 source = "src/authority-effect-cases.md"
-version = "0.1.0"
-date = "2026-10-09"
+version = "0.1.1"
+date = "2026-11-30"
 status = "synthetic controls"
-note = "Authored supplied-record comparisons, source attribution and an installed-package gate; live effects, independent observation and outside operation remain separate"
+note = "Authored supplied-record comparisons, source attribution in the source map and an installed-package gate; live effects, independent observation and outside operation remain separate"
 
 [[artifact]]
 name = "Agent checkout authority-to-effect assessment"

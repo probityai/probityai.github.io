@@ -26,12 +26,6 @@ The [recorded `action` job](https://github.com/probityai/agent-evidence-vectors/
 
 The workflow declares `contents: read`. Its checkout dependency is the historical floating `actions/checkout@v4`; the recorded checkout head fixes the Action, verifier and corpus source. This author-operated control result does not establish an outside run or agreement on Windows. A successful control job can contain a required refusal. Read the [test-result explanation](evidence-test-meaning.md) and [claim ledger](claims.md) for the result's scope.
 
-<a id="run-a-local-replay"></a>
-
-## Run a local replay
-
-To produce a new local APS/PriorSeal capture, use the [replay tools guide](replay-tools.md). Declare the caller and keep the source hashes, actual process logs and result together. The guide links one complete pinned procedure, including the copied-file route.
-
 <a id="read-a-retained-run"></a>
 
 ## Read a retained run

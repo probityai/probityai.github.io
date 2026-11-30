@@ -7,13 +7,13 @@ toc: false
 
 A wrapper can finish successfully and still leave you without a usable report. This check compares the actual command result, the recorded status and the report's fields.
 
-The corrected Frequency wrapper now returns failed command exits. It still prints `PASS` when an exit-zero verifier produces no report or a bad one. The reader catches those cases and keeps each raw result.
+The corrected outside wrapper now returns failed command exits. It still prints `PASS` when an exit-zero verifier produces no report or a bad one. The reader catches those cases and keeps each raw result.
 
 [Run the example](examples/e030-corrected-wrapper/README.md), compare another wrapper, or keep the check in your CI. Bring your output to the [shared case thread](https://github.com/probityai/agent-evidence/issues/31).
 
 The retained run covers 14 cases and 63 tests. Failed commands, absent and malformed reports, wrong inputs, stale times and a linked report stay separate. These are injected commands and example reports; they do not run the producer's verifier.
 
-Credit stays with imokokok for the original finding, Pico/Håkon Åmdal for the outside E030 run and kept check, and the native producers for their contracts. The original vector and outside result remain unchanged.
+Credit stays with the finder of the original defect, the outside operator of the E030 run and kept check, and the native producers for their contracts; the source map below records each of them. The original vector and outside result remain unchanged.
 
 <details>
 <summary>Source, run contract and retained results</summary>
