@@ -751,6 +751,15 @@ def check_rendered_claim_rows(source: str, rendered: list[str]) -> None:
         raise SystemExit(1)
 
 
+def orphan_cadence_entries(claims: str, cadence: dict[str, object]) -> list[str]:
+    """Cadence entries that name no row of the ledger.
+
+    data/claim_cadence.toml classifies ledger rows; an entry whose row was removed or renamed
+    classifies nothing and hides that the row it was written for is gone."""
+    rows = set(re.findall(r"(?m)^\|\s*([A-Z]+-[A-Za-z0-9]+)\s*\|", claims))
+    return sorted(cid for cid in cadence if cid not in rows)
+
+
 def release_cadence_violations(claims: str, cadence: dict[str, object]) -> list[str]:
     """Rows whose claim names a current or latest release but whose cadence lets it outlive one.
 
@@ -863,9 +872,14 @@ def build(out: Path) -> None:
     for page in pages:
         render(page, out / f"{page.stem}.html", built)
     cadence = tomllib.loads((ROOT / "data" / "claim_cadence.toml").read_text(encoding="utf-8"))["cadence"]
-    violations = release_cadence_violations((ROOT / "CLAIMS.md").read_text(encoding="utf-8"), cadence)
+    claims_source = (ROOT / "CLAIMS.md").read_text(encoding="utf-8")
+    violations = release_cadence_violations(claims_source, cadence)
     if violations:
         sys.stderr.write("claim rows that can outlive the release they name:\n  " + "\n  ".join(violations) + "\n")
+        raise SystemExit(1)
+    orphans = orphan_cadence_entries(claims_source, cadence)
+    if orphans:
+        sys.stderr.write("data/claim_cadence.toml entries that name no ledger row: " + ", ".join(orphans) + "\n")
         raise SystemExit(1)
     render(ROOT / "CLAIMS.md", out / "claims.html", built)
     claims = out / "claims.html"
