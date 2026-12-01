@@ -39,3 +39,18 @@ def test_actual_bad_metadata_html_is_refused_when_rows_are_plain_prose():
     assert "C-35" in altered and "C-36" in altered
     with pytest.raises(SystemExit):
         build.stamp_cadence(altered)
+
+
+def test_cadence_entry_without_a_ledger_row_is_named():
+    source = "| C-35 | package |\n| C-36 | footer |\n"
+    assert build.orphan_cadence_entries(source, {"C-35": 7, "C-36": "none"}) == []
+    assert build.orphan_cadence_entries(source, {"C-35": 7, "D-05": "none", "A-01": 7}) == ["A-01", "D-05"]
+    # A row identifier inside prose or a longer identifier is not a row.
+    assert build.orphan_cadence_entries("see C-35 here\n| C-350 | x |\n", {"C-35": 7}) == ["C-35"]
+
+
+def test_committed_cadence_names_only_ledger_rows():
+    import tomllib
+    root = Path(__file__).resolve().parents[1]
+    cadence = tomllib.loads((root / "data/claim_cadence.toml").read_text(encoding="utf-8"))["cadence"]
+    assert build.orphan_cadence_entries((root / "CLAIMS.md").read_text(encoding="utf-8"), cadence) == []
