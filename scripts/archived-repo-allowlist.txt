@@ -2,7 +2,6 @@
 # Read by scripts/archived-repo-gate.py. A line is `<path or dir/**>  # <reason>`.
 scripts/archived-repo-gate.py  # the gate itself
 scripts/archived-repo-gate-test.py  # the gate's tests
-scripts/archived-repo-allowlist.txt  # this list
 atlas/experiments/**  # retained experiment records: their provenance and custody files name the repository each run read, and recorded digests pin them
 atlas/docs/experiments/**  # the published copy of the retained experiment records
 atlas/examples/e030-corrected-wrapper/**  # a retained qualification record naming its historical baseline commit

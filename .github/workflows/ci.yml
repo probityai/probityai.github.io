@@ -125,7 +125,7 @@ jobs:
           .venv/bin/python walk.py verify "$directory"
         done
   atlas_agent_errata_watch:
-    name: Harness Watch pinned row import / watch-import
+    name: pinned-row-import / watch-import
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_agent_errata_watch }}
@@ -258,7 +258,7 @@ jobs:
         name: approved-sql-supplied-record-controls
         path: atlas/examples/approved-sql/gate-results/
   atlas_aps_priorseal_replay:
-    name: APS and PriorSeal source replay / source-replay
+    name: source-replay / signed-source-replay
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_aps_priorseal_replay }}
@@ -337,7 +337,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       if: always()
       with:
-        name: aps-priorseal-source-replay
+        name: source-replay-result
         path: |
           atlas/.build/aps-priorseal-replay/result/receipt.json
           atlas/.build/aps-priorseal-replay/contract-result/record.json
@@ -611,7 +611,7 @@ jobs:
         name: corrected-wrapper-process-and-report-controls
         path: atlas/examples/e030-corrected-wrapper/gate-results/
   atlas_motebit_approval_triad:
-    name: Motebit approval triad reader / independent-reader-controls
+    name: approval-triad-reader / independent-reader-controls
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_motebit_approval_triad }}
@@ -651,7 +651,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       if: always()
       with:
-        name: motebit-approval-triad-controls
+        name: approval-triad-controls
         path: |
           atlas/.build/motebit-approval-triad/report.json
           atlas/.build/motebit-approval-triad/junit.xml
@@ -659,7 +659,7 @@ jobs:
           atlas/.build/motebit-approval-triad/runtime.json
         if-no-files-found: error
   atlas_nenrin_tsunagi_referee:
-    name: nenrin-tsunagi-referee / action-presence-under-the-board-referee
+    name: action-presence-referee / action-presence-under-the-board-referee
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_nenrin_tsunagi_referee }}
@@ -709,7 +709,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       if: always()
       with:
-        name: nenrin-tsunagi-referee
+        name: action-presence-referee
         path: atlas/.research-cache/referee-run/tsunagi.txt
   atlas_nenrin_witness_pair:
     name: signed-witness-pair / signature-and-target-controls
@@ -744,7 +744,7 @@ jobs:
         name: signed-witness-pair-controls
         path: atlas/examples/nenrin-witness-pair/gate-results/
   atlas_provael_task_controls:
-    name: provael-task-controls / publisher-control-reader
+    name: task-controls / publisher-control-reader
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_provael_task_controls }}
@@ -786,7 +786,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       if: always()
       with:
-        name: provael-publisher-control-reader
+        name: publisher-control-reader
         path: |
           atlas/provael-control-report.json
           atlas/provael-required-source.zip
@@ -953,7 +953,7 @@ jobs:
         name: task-grouped-rate-reader
         path: atlas/grouped-rate-report.json
   atlas_trace_m1_consumer:
-    name: trace-m1-consumer / pinned-inputs-and-consumer-controls
+    name: pinned-consumer / pinned-inputs-and-consumer-controls
     needs:
     - changes
     if: ${{ fromJSON(needs.changes.outputs.run).atlas_trace_m1_consumer }}
@@ -978,7 +978,7 @@ jobs:
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       if: always()
       with:
-        name: trace-m1-native-results
+        name: pinned-consumer-native-results
         path: |
           atlas/interop/trace-m1/results/qualification/
           atlas/interop/trace-m1/results/replay-r1/public-report.json
