@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResponseScope: Probity Verdict term</title>
+<meta name="description" content="The ResponseScope term of the Probity Verdict vocabulary.">
+<link rel="canonical" href="https://w3id.org/probity-verdict/term/ResponseScope">
+<link rel="alternate" type="text/turtle" href="https://probityai.org/probity-verdict/model/0.1.0/atlas.skos.ttl">
+<style>
+:root{color-scheme:light dark;--page:#f6f8fb;--surface:#fff;--ink:#14202e;--body:#33404f;--link:#1f4fd1;--rule:#cfd8e3;font-family:system-ui,sans-serif;color:var(--ink);background:var(--page)}
+@media (prefers-color-scheme:dark){:root{--page:#10151b;--surface:#18202a;--ink:#e8edf3;--body:#c3ccd6;--link:#8fb0ff;--rule:#2c3846}}
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 system-ui,sans-serif;background:var(--page)}
+.shell{max-width:52rem;margin-inline:auto;padding-inline:16px}
+header,footer{padding-block:1.25rem}header a{font-weight:700;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--rule);color:var(--body);font-size:.9375rem;margin-top:3rem}
+a{color:var(--link)}p,li,td,dd{color:var(--body)}h1{line-height:1.2}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.875em}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+section.entry{border-top:1px solid var(--rule);padding-top:.5rem;margin-top:1.5rem}
+section.entry:target{background:var(--surface);outline:2px solid var(--link);padding-inline:.75rem}
+section.entry h2{font-size:1.15rem;margin:.25rem 0}
+dl{margin:.25rem 0}dt{font-weight:600;margin-top:.5rem}dd{margin-left:1rem}
+</style>
+</head>
+<body>
+<header class="shell"><a href="https://probityai.org/probity-verdict/">Probity Verdict vocabulary</a></header>
+<main class="shell">
+<h1><code>ResponseScope</code></h1>
+<p>Concept scheme: <code>https://w3id.org/probity-verdict/term/ResponseScope</code>.</p>
+<p>The unit a response acts on, a closed ladder from no action to a fleet pause (research 1358 specs/severity/SPEC.md section 4, after the key practices&#x27; future-work item on severity scores, kp:353, and kp:197). It is a separate axis from ResponseFunction, which says what the event removes or restores; scope says how much of the system it reaches.</p>
+<p>The datatype of the same name is <a href="https://w3id.org/probity-verdict/ResponseScope"><code>ResponseScope</code></a>.</p>
+<p>5 values. A value's identifier is the scheme's identifier, a slash and the key.</p>
+<section class="entry" id="block_action">
+<h2><code>block_action</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/ResponseScope/block_action</code>.</p>
+<p>One action is blocked; a restriction on that action.</p>
+
+</section>
+<section class="entry" id="end_trajectory">
+<h2><code>end_trajectory</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/ResponseScope/end_trajectory</code>.</p>
+<p>One trajectory of the agent is ended; a stop of that trajectory.</p>
+
+</section>
+<section class="entry" id="halt_run">
+<h2><code>halt_run</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/ResponseScope/halt_run</code>.</p>
+<p>The whole run is halted; a stop of that run.</p>
+
+</section>
+<section class="entry" id="pause_similar">
+<h2><code>pause_similar</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/ResponseScope/pause_similar</code>.</p>
+<p>Other similar agents are paused or shut down until control measures are strengthened and verified (kp:197); a pause across the fleet.</p>
+
+</section>
+<section class="entry" id="record_only">
+<h2><code>record_only</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/ResponseScope/record_only</code>.</p>
+<p>The incident is recorded and no act is blocked: a blocked attempt or a finding with no rating.</p>
+
+</section></main>
+<footer><div class="shell">Generated from the vocabulary model, version 0.1.0, model digest <code>608c5a3b7797cf11</code>. Identifiers under <code>https://w3id.org/probity-verdict/</code> are permanent; the pages they redirect to may move. Text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div></footer>
+</body>
+</html>

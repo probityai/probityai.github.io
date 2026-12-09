@@ -1,0 +1,24 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/hand/VERIS-1.4.2
+# mapping_set_description: "The hand mapping of VERIS-1.4.2 to the incident ontology (crosswalk-second/mappings/VERIS-1.4.2-agent-values.tsv); candidate-only."
+# license: https://creativecommons.org/licenses/by/4.0/
+# extension_definitions:
+#   - slot_name: object_resolution
+#     property: https://w3id.org/probity-verdict/mappings/object_resolution
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+#   - slot_name: coder_match
+#     property: https://w3id.org/probity-verdict/mappings/coder_match
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+# curie_map:
+#   atlas: https://w3id.org/probity-verdict/model/
+#   atlas-v1m: https://w3id.org/probity-verdict/v1m/
+#   atlas-v1: https://w3id.org/probity-verdict/v1/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+#   VERIS: https://w3id.org/probity-verdict/schemes/VERIS/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment	object_resolution	coder_match
+VERIS:actor.external.variety.Agentic%20system	actor.external.variety = Agentic system	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	hand-mapping:VERIS-1.4.2-agent-values.tsv	The value names the acting computational system; the atlas SLOT.agent holds the same thing. VERIS has no principal-agent pair, so DEL.agency_form is not reached (crosswalk.csv row 110, VL-7).	v1-term	structural
+VERIS:actor.internal.variety.Agentic%20system	actor.internal.variety = Agentic system	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	hand-mapping:VERIS-1.4.2-agent-values.tsv	Same value under the internal actor; the internal/external split is a party role (REC.party_role in crosswalk.csv row 109), not a delegation fact.	v1-term	structural
+VERIS:actor.external.motive.Misalignment	actor.external.motive = Misalignment	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	hand-mapping:VERIS-1.4.2-agent-values.tsv	Definition: not intended or permitted by its operator but executed by an agentic system to fulfil an assigned task. That is an objective given by the operator and carried out beyond permission; ours separates objective source from intent relation, so the VERIS value covers both at once (crosswalk.csv row 111).	v1-term	similar-label
+VERIS:actor.internal.motive.Misalignment	actor.internal.motive = Misalignment	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	hand-mapping:VERIS-1.4.2-agent-values.tsv	Same value under the internal actor.	v1-term	similar-label
+VERIS:action.error.variety.Inadequate%20containment	action.error.variety = Inadequate containment	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	hand-mapping:VERIS-1.4.2-agent-values.tsv	Failure to enforce technical or logical boundaries around an agentic system: a control that failed. It names no limit (CRO.limit) and no way (CRO.way) (crosswalk.csv row 113).	v1-term	partial
