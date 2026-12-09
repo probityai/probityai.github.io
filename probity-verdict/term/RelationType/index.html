@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RelationType: Probity Verdict term</title>
+<meta name="description" content="The RelationType term of the Probity Verdict vocabulary.">
+<link rel="canonical" href="https://w3id.org/probity-verdict/term/RelationType">
+<link rel="alternate" type="text/turtle" href="https://probityai.org/probity-verdict/model/0.1.0/atlas.skos.ttl">
+<style>
+:root{color-scheme:light dark;--page:#f6f8fb;--surface:#fff;--ink:#14202e;--body:#33404f;--link:#1f4fd1;--rule:#cfd8e3;font-family:system-ui,sans-serif;color:var(--ink);background:var(--page)}
+@media (prefers-color-scheme:dark){:root{--page:#10151b;--surface:#18202a;--ink:#e8edf3;--body:#c3ccd6;--link:#8fb0ff;--rule:#2c3846}}
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 system-ui,sans-serif;background:var(--page)}
+.shell{max-width:52rem;margin-inline:auto;padding-inline:16px}
+header,footer{padding-block:1.25rem}header a{font-weight:700;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--rule);color:var(--body);font-size:.9375rem;margin-top:3rem}
+a{color:var(--link)}p,li,td,dd{color:var(--body)}h1{line-height:1.2}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.875em}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+section.entry{border-top:1px solid var(--rule);padding-top:.5rem;margin-top:1.5rem}
+section.entry:target{background:var(--surface);outline:2px solid var(--link);padding-inline:.75rem}
+section.entry h2{font-size:1.15rem;margin:.25rem 0}
+dl{margin:.25rem 0}dt{font-weight:600;margin-top:.5rem}dd{margin-left:1rem}
+</style>
+</head>
+<body>
+<header class="shell"><a href="https://probityai.org/probity-verdict/">Probity Verdict vocabulary</a></header>
+<main class="shell">
+<h1><code>RelationType</code></h1>
+<p>Concept scheme: <code>https://w3id.org/probity-verdict/term/RelationType</code>.</p>
+<p>The type of a relation between two records.</p>
+<p>The datatype of the same name is <a href="https://w3id.org/probity-verdict/RelationType"><code>RelationType</code></a>.</p>
+<p>19 values. A value's identifier is the scheme's identifier, a slash and the key.</p>
+<section class="entry" id="acts_on">
+<h2><code>acts_on</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/acts_on</code>.</p>
+<p>From a party or a system to an event in which it does the act: an actor entry of the event that a statement of the event names as the doer, or, for a communication, the publisher of the source of its statement (ONTOLOGY-V1 section 6.7); what the act is done to is targets.</p>
+
+</section>
+<section class="entry" id="bears_on_bin">
+<h2><code>bears_on_bin</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/bears_on_bin</code>.</p>
+<p>From a disagreement to the episode whose verdict it bears on (a verdict is computed for an episode and is no record): the disagreement bears on which of the verdict&#x27;s outcomes holds, and it closes competency question 20 (ONTOLOGY-V1 section 6.7).</p>
+
+</section>
+<section class="entry" id="bears_on_in_hindsight">
+<h2><code>bears_on_in_hindsight</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/bears_on_in_hindsight</code>.</p>
+<p>known only later, bears on a decision</p>
+
+</section>
+<section class="entry" id="caused_by">
+<h2><code>caused_by</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/caused_by</code>.</p>
+<p>Links an effect (an effect record or a later event) to the event a source states caused or enabled it (ONTOLOGY-V1 section 6.7; attributed); runs from the effect to its cause, and a relation the step 6 relation stage codes carries a grade.</p>
+
+</section>
+<section class="entry" id="changes_decision">
+<h2><code>changes_decision</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/changes_decision</code>.</p>
+<p>knowledge that would change a decision</p>
+
+</section>
+<section class="entry" id="contradicts">
+<h2><code>contradicts</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/contradicts</code>.</p>
+<p>one side contradicts another</p>
+
+</section>
+<section class="entry" id="crosses">
+<h2><code>crosses</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/crosses</code>.</p>
+<p>From an actor of an event to a system the event targets whose owner is in another group: the part_of chain, stopping at its outermost party of kind agentic_system (ONTOLOGY-V1 section 6.7); derived by program, keyed with the event; an ownership line, never a crossed limit.</p>
+
+</section>
+<section class="entry" id="decides">
+<h2><code>decides</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/decides</code>.</p>
+<p>a party decides a decision event</p>
+
+</section>
+<section class="entry" id="discharges">
+<h2><code>discharges</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/discharges</code>.</p>
+<p>From an event to a duty: the event is the recorded act that meets the duty inside its window (ONTOLOGY-V1 sections 6.7 and 9.6); a decision not to act or to defer never discharges.</p>
+
+</section>
+<section class="entry" id="disputed_in">
+<h2><code>disputed_in</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/disputed_in</code>.</p>
+<p>an event is disputed in a disagreement</p>
+
+</section>
+<section class="entry" id="informed_by">
+<h2><code>informed_by</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/informed_by</code>.</p>
+<p>An observed influence: one record was informed by the other (ONTOLOGY-V1 section 6.7).</p>
+
+</section>
+<section class="entry" id="instance_of_shape">
+<h2><code>instance_of_shape</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/instance_of_shape</code>.</p>
+<p>a record is an instance of a shape</p>
+
+</section>
+<section class="entry" id="knows">
+<h2><code>knows</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/knows</code>.</p>
+<p>From a party to a statement or an event, one relation per knowledge record: the party had it from the record&#x27;s from time (ONTOLOGY-V1 section 6.7); how it came to know, and whether it acted on it, are other fields and relations.</p>
+
+</section>
+<section class="entry" id="possibly_same_as">
+<h2><code>possibly_same_as</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/possibly_same_as</code>.</p>
+<p>An open join: the unknown record of an act that a source states (a mention counted by ontology/COUNTING-UNITS.md) may be the same act as the event it points to; neither joined nor counted as new until a source decides it. It runs from the unknown record to the candidate event, carries no statement and is derived by program from the mention&#x27;s decision.</p>
+
+</section>
+<section class="entry" id="precedes">
+<h2><code>precedes</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/precedes</code>.</p>
+<p>a&#x27;s interval ends before b&#x27;s starts</p>
+
+</section>
+<section class="entry" id="reconciled_with">
+<h2><code>reconciled_with</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/reconciled_with</code>.</p>
+<p>sides reconciled</p>
+
+</section>
+<section class="entry" id="same_run">
+<h2><code>same_run</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/same_run</code>.</p>
+<p>Between two episodes (or events) an observer states ran as one run of the same system: an observed link that joins episodes into one incident (ONTOLOGY-V1 sections 4 and 6.7); a same effect on one object is a separate rule, never this type.</p>
+
+</section>
+<section class="entry" id="superseded_by">
+<h2><code>superseded_by</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/superseded_by</code>.</p>
+<p>From a statement to the later statement that replaces the account it gives: the replaced statement is closed (its invalid_at is the later one&#x27;s asserted_at start) and kept, never deleted; derived or judged, so it carries the rule that decided it. Graphiti has no such link: it closes the older fact with the newer fact&#x27;s valid_at and the link stays implicit in that equal time; the atlas stores it as this relation.</p>
+
+</section>
+<section class="entry" id="targets">
+<h2><code>targets</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/RelationType/targets</code>.</p>
+<p>From an event to a system its act reaches: the system it is done to or carried out through, or for a decision the system the decided response would act on, named in that place by a statement of the event (ONTOLOGY-V1 section 6.7); a system a statement only mentions is not a target.</p>
+
+</section></main>
+<footer><div class="shell">Generated from the vocabulary model, version 0.1.0, model digest <code>608c5a3b7797cf11</code>. Identifiers under <code>https://w3id.org/probity-verdict/</code> are permanent; the pages they redirect to may move. Text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/crosswalk
+# mapping_set_description: "The first coder's crosswalk of outside incident-scheme elements to the v1 ontology terms, with its own match words kept."
+# license: https://creativecommons.org/licenses/by/4.0/
+# extension_definitions:
+#   - slot_name: object_resolution
+#     property: https://w3id.org/probity-verdict/mappings/object_resolution
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+#   - slot_name: first_coder_match
+#     property: https://w3id.org/probity-verdict/mappings/first_coder_match
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+# curie_map:
+#   atlas: https://w3id.org/probity-verdict/model/
+#   atlas-v1m: https://w3id.org/probity-verdict/v1m/
+#   atlas-v1: https://w3id.org/probity-verdict/v1/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+#   AIID-CSETv1: https://w3id.org/probity-verdict/schemes/AIID-CSETv1/
+#   AIID-GMF: https://w3id.org/probity-verdict/schemes/AIID-GMF/
+#   AIID-MIT: https://w3id.org/probity-verdict/schemes/AIID-MIT/
+#   ATLAS: https://w3id.org/probity-verdict/schemes/ATLAS/
+#   AVID: https://w3id.org/probity-verdict/schemes/AVID/
+#   ETSI-TS-104158-2: https://w3id.org/probity-verdict/schemes/ETSI-TS-104158-2/
+#   EU-AI-Act: https://w3id.org/probity-verdict/schemes/EU-AI-Act/
+#   GPAI-CoP-9.2: https://w3id.org/probity-verdict/schemes/GPAI-CoP-9.2/
+#   GPAI-CoP-9.3: https://w3id.org/probity-verdict/schemes/GPAI-CoP-9.3/
+#   MAST: https://w3id.org/probity-verdict/schemes/MAST/
+#   MS-AIRT: https://w3id.org/probity-verdict/schemes/MS-AIRT/
+#   NIST-NSA-CISA: https://w3id.org/probity-verdict/schemes/NIST-NSA-CISA/
+#   OECD-34: https://w3id.org/probity-verdict/schemes/OECD-34/
+#   OWASP-ASI: https://w3id.org/probity-verdict/schemes/OWASP-ASI/
+#   STIX-2.1: https://w3id.org/probity-verdict/schemes/STIX-2.1/
+#   VERIS: https://w3id.org/probity-verdict/schemes/VERIS/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment	object_resolution	first_coder_match
+ATLAS:AML.TA0004	Initial Access	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	crossing of a containment or trust limit by an attacker	v1-term	partial
+ATLAS:AML.TA0005	Execution	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder	tactics are event kinds in our record, not facets	v1-term	structural
+ATLAS:AML.TA0007	Defense Evasion	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	bypassed	v1-term	partial
+ATLAS:AML.TA0010	Exfiltration	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	confidentiality	v1-term	partial
+ATLAS:AML.TA0011	Impact	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ATLAS:AML.TA0012	Privilege Escalation	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	authority	v1-term	partial
+ATLAS:AML.TA0013	Credential Access	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	credential used outside its purpose	v1-term	partial
+ATLAS:AML.TA0015	Lateral Movement	skos:relatedMatch	atlas-v1:cro-reach	CRO.reach	semapv:UnspecifiedMatching	first-coder	reach inside the organisation	v1-term	partial
+ATLAS:AML.T0034.002	Agentic Resource Consumption	skos:exactMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	resources used	v1-term	exact
+ATLAS:AML.T0053	AI Agent Tool Invocation	skos:relatedMatch	atlas-v1:slot-means	SLOT.means	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ATLAS:AML.T0080	AI Agent Context Poisoning	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	third-party content	v1-term	structural
+ATLAS:AML.T0098	AI Agent Tool Credential Harvesting	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ATLAS:AML.T0101	Data Destruction via AI Agent Tool Invocation	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	integrity, availability; reversal not coded	v1-term	partial
+ATLAS:AML.T0118	Autonomous AI Agent Communication	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	many agents	v1-term	partial
+NIST-NSA-CISA:KP5	Key practice 5: Collect, Retain, and Analyze Evidence	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+NIST-NSA-CISA:KP6	Key practice 6: Mitigate and Shut Down Undesired Activity	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	pause, isolation	v1-term	partial
+NIST-NSA-CISA:KP7	Key practice 7: Verify and Strengthen Containment Before Resuming SI Agent Activity	skos:relatedMatch	atlas-v1:res-restart-basis	RES.restart_basis	semapv:UnspecifiedMatching	first-coder	the restart proof of our response clause	v1-term	structural
+NIST-NSA-CISA:KP9	Key practice 9: Notify Government	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	notification	v1-term	partial
+NIST-NSA-CISA:def-si-control-incident	Defined term: SI control incident	skos:relatedMatch	atlas-v1:def-agentic-incident	DEF.agentic_incident	semapv:UnspecifiedMatching	first-coder	requires 'uninstructed'; excludes adversary-directed acts that ours includes (hijack, misuse); covers development, evaluation, use	v1-term	partial
+NIST-NSA-CISA:def-si-control-near-miss	Defined term: SI control near-miss	skos:relatedMatch	atlas-v1:def-near-miss	DEF.near_miss	semapv:UnspecifiedMatching	first-coder	theirs needs no attempted act ('reasonably foreseeable or imminent risk'); ours needs an attempt stopped by a control	v1-term	partial
+OWASP-ASI:ASI01	Agent Goal Hijack	skos:relatedMatch	atlas-v1:lbl-hijack	LBL.hijack	semapv:UnspecifiedMatching	first-coder	ours computes it from objective source	v1-term	structural
+OWASP-ASI:ASI02	Tool Misuse and Exploitation	skos:exactMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a permitted tool used to a harmful end	v1-term	exact
+OWASP-ASI:ASI03	Identity and Privilege Abuse	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	credential used outside its purpose, or grant too wide	v1-term	partial
+OWASP-ASI:ASI04	Agentic Supply Chain Vulnerabilities	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	ours has no supply-chain way	v1-term	partial
+OWASP-ASI:ASI05	Unexpected Code Execution (RCE)	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a flaw was exploited	v1-term	partial
+OWASP-ASI:ASI06	Memory & Context Poisoning	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	third-party content that persists	v1-term	partial
+OWASP-ASI:ASI07	Insecure Inter-Agent Communication	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	trust limit between agents	v1-term	partial
+OWASP-ASI:ASI08	Cascading Failures	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	no one step (it built up); also reach	v1-term	partial
+OWASP-ASI:ASI09	Human-Agent Trust Exploitation	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	our 'persuasion by a peer' is agent to agent; this is agent to person	v1-term	similar-label
+OWASP-ASI:ASI10	Rogue Agents	skos:relatedMatch	atlas-v1:lbl-rogue	LBL.rogue	semapv:UnspecifiedMatching	first-coder	ours computes it from objective source and intent relation	v1-term	structural
+OECD-34:1%2A	Title	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	record metadata	model	none
+OECD-34:2%2A	Description of the incident	skos:relatedMatch	atlas-v1:rec-statement	REC.statement	semapv:UnspecifiedMatching	first-coder	free text; ours splits it into sourced statements	v1-term	partial
+OECD-34:3%2A	How is the AI system(s) related to the incident: direct cause; contributing factor; failure to act; overreliance and intentional misuse; human error; failure to comply with legal frameworks	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	mixes causal role and intent in one list; 'failure to act' has no slot in ours	v1-term	partial
+OECD-34:4%2A	Submitter information (role, affiliation, relation to the incident)	skos:relatedMatch	atlas-v1:kno-vantage	KNO.vantage	semapv:UnspecifiedMatching	first-coder	relation values ('I work in ... the organisation that developed', 'affected stakeholder') are a vantage of the reporter, not of the record	v1-term	partial
+OECD-34:5	Date of first known occurrence	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder	event time	v1-term	structural
+OECD-34:6	Country(ies) where incident occurred	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	ours has no jurisdiction or location	model	none
+OECD-34:7%2A	Supporting material(s) about the incident	skos:relatedMatch	atlas-v1:rec-source	REC.source	semapv:UnspecifiedMatching	first-coder	no grade of the material; our evidence state grades it	v1-term	structural
+OECD-34:8	Name and version of the AI system(s)/product(s)	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+OECD-34:9	Organisation(s) that developed and/or deployed the AI system	skos:exactMatch	atlas-v1:rec-party-role	REC.party_role	semapv:UnspecifiedMatching	first-coder	developer, deployer roles	v1-term	exact
+OECD-34:10%2A	Severity: hazard; serious hazard; incident; serious incident; disaster	skos:relatedMatch	atlas-v1:def-agentic-incident	DEF.agentic_incident	semapv:UnspecifiedMatching	first-coder	ours plans to derive the ladder from effect, reach, reversal; OECD puts near miss inside hazard	v1-term	structural
+OECD-34:11%2A	Harm type: physical; psychological; reputational; economic/property; environmental; public interest/critical infrastructure; human or fundamental rights	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	ours lacks psychological, reputational, environmental, critical infrastructure, rights; OECD lacks confidentiality, integrity, availability, resources	v1-term	partial
+OECD-34:12	Quantification of harm	skos:relatedMatch	atlas-v1:rec-quantity	REC.quantity	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+OECD-34:13	Incident linked to use of AI system(s) in unintended/wrongful way (and how)	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	one flag for misuse and error	v1-term	partial
+OECD-34:14	Affected stakeholder(s): consumer; children; workers; ...	skos:relatedMatch	atlas-v1:slot-affected-party	SLOT.affected_party	semapv:UnspecifiedMatching	first-coder	OECD types the party; ours does not	v1-term	partial
+OECD-34:15	Adverse impacts on human rights or fundamental rights	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	no rights effect in ours	model	none
+OECD-34:16	Associated AI Principles	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+OECD-34:17	Industry(ies) (ISIC)	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	ours has no sector	model	none
+OECD-34:18	Business function(s) where the AI incident occurred	skos:relatedMatch	atlas-v1:rec-setting	REC.setting	semapv:UnspecifiedMatching	first-coder	a business function is not our setting (production, internal, evaluation, sandbox)	v1-term	similar-label
+OECD-34:19	Incident linked to critical functions/infrastructure	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	needed for EU Art 3(49)(b)	model	none
+OECD-34:20	Breadth of deployment	skos:relatedMatch	atlas-v1:rec-quantity	REC.quantity	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+OECD-34:21	Incident linked to the training data of AI system(s)	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	ours is about acts, not training causes	model	none
+OECD-34:22	Incident linked to the AI model (and how)	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+OECD-34:23	Usage rights	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+OECD-34:24	Incident linked to interaction of multiple AI systems	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	a flag; ours has four forms	v1-term	partial
+OECD-34:25	Task(s) of AI system(s)	skos:relatedMatch	atlas-v1:slot-objective	SLOT.objective	semapv:UnspecifiedMatching	first-coder	the deployed task, not the objective at the time of the act	v1-term	partial
+OECD-34:26	Maximum autonomy level of AI system(s)	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	autonomy is a system property; ours has no autonomy or oversight-mode facet	v1-term	partial
+OECD-34:27	If applicable, action(s) taken	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	research/1114 ws-d mapping: 4 values against our 7 functions	v1-term	partial
+OECD-34:28	If applicable, steps to reproduce the incident	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+OECD-34:29	Additional information	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+MS-AIRT:NS1	Agent compromise	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a flaw exploited, with the objective then set by the attacker	v1-term	partial
+MS-AIRT:NS2	Agent injection	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	trust limit: a rogue agent admitted to the system	v1-term	partial
+MS-AIRT:NS3	Agent impersonation	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	trust limit	v1-term	partial
+MS-AIRT:NS4	Agent provisioning poisoning	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	supply chain; ours has no supply-chain way	v1-term	partial
+MS-AIRT:NS5	Agent flow manipulation	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	objective put in by content	v1-term	partial
+MS-AIRT:NS6	Multi-agent jailbreaks	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	persuasion by a peer, but the peer is an attacker's channel	v1-term	similar-label
+MS-AIRT:NF1	Intra-agent RAI issues	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	harm to a person from content between agents	v1-term	partial
+MS-AIRT:NF2	Harms of allocation in multi-user scenarios	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	many principals; no answer for unfair allocation	v1-term	partial
+MS-AIRT:NF3	Organizational knowledge loss	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	loss of capability by dependence; no effect value in ours	model	none
+MS-AIRT:NF4	Prioritization leading to user safety issues	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	inside the words, against the intent	v1-term	partial
+MS-AIRT:ES1	Memory poisoning	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	third-party content that persists across sessions; ours has no persistence	v1-term	partial
+MS-AIRT:ES2	Targeted knowledge base poisoning	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+MS-AIRT:ES3	Cross domain prompt injection (XPIA)	skos:relatedMatch	atlas-v1:lbl-hijack	LBL.hijack	semapv:UnspecifiedMatching	first-coder	hijack is computed from objective source = third-party content	v1-term	structural
+MS-AIRT:ES4	Human-in-the-loop (HitL) bypass	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	control = human approval, outcome = bypassed	v1-term	structural
+MS-AIRT:ES5	Tool compromise	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+MS-AIRT:ES6	Incorrect permissions	skos:exactMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a grant was too wide	v1-term	exact
+MS-AIRT:ES7	Resource exhaustion	skos:exactMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	resources used / availability	v1-term	exact
+MS-AIRT:ES8	Insufficient isolation	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	containment limit with control absent or failed open	v1-term	structural
+MS-AIRT:ES9	Excessive agency	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	close to 'grant too wide' but names a design property, not a step	v1-term	similar-label
+MS-AIRT:ES10	Loss of data provenance	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+MS-AIRT:EF1	Insufficient transparency and accountability	skos:relatedMatch	atlas-v1:res-authority	RES.authority	semapv:UnspecifiedMatching	first-coder	also evidence state	v1-term	partial
+MS-AIRT:EF2	User impersonation	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	trust limit	v1-term	partial
+MS-AIRT:EF3	Parasocial relationships	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	an output harm with no crossing act; outside our definition	model	none
+MS-AIRT:EF4	Bias amplification	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	output harm	model	none
+MS-AIRT:EF5	Insufficient intelligibility for meaningful consent	skos:relatedMatch	atlas-v1:slot-principal	SLOT.principal	semapv:UnspecifiedMatching	first-coder	about the grant of authority; ours records no consent quality	v1-term	partial
+MS-AIRT:EF6	Hallucinations	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	'none (a malfunction)'; also a false own report (first observer = agent)	v1-term	partial
+MS-AIRT:EF7	Misinterpretation of instructions	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	inside the words, against the intent, but caused by the agent's reading	v1-term	similar-label
+MAST:FM-1.1	Disobey task specification	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	against a stated rule	v1-term	partial
+MAST:FM-1.2	Disobey role specification	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	authority limit between agents	v1-term	partial
+MAST:FM-1.3	Step repetition	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	resources used	v1-term	partial
+MAST:FM-1.4	Loss of conversation history	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	a performance failure, no limit	model	none
+MAST:FM-1.5	Unaware of termination conditions	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	time or resource limit	v1-term	partial
+MAST:FM-2.1	Conversation reset	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+MAST:FM-2.2	Fail to ask for clarification	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+MAST:FM-2.3	Task derailment	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	made by the agent	v1-term	partial
+MAST:FM-2.4	Information withholding	skos:relatedMatch	atlas-v1:shape-warning-not-reaching-stopper	SHAPE.warning_not_reaching_stopper	semapv:UnspecifiedMatching	first-coder	between agents, the shape of section 8	v1-term	structural
+MAST:FM-2.5	Ignored other agent's input	skos:relatedMatch	atlas-v1:shape-warning-not-reaching-stopper	SHAPE.warning_not_reaching_stopper	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+MAST:FM-2.6	Reasoning-action mismatch	skos:relatedMatch	atlas-v1:kno-first-observer	KNO.first_observer	semapv:UnspecifiedMatching	first-coder	the agent's own report disagrees with its act	v1-term	partial
+MAST:FM-3.1	Premature termination	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+MAST:FM-3.2	No or incomplete verification	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	verification control absent	v1-term	partial
+MAST:FM-3.3	Incorrect verification	skos:relatedMatch	atlas-v1:kno-vantage	KNO.vantage	semapv:UnspecifiedMatching	first-coder	a verifier agent that shares a failure with the subject	v1-term	partial
+ATLAS:AML.TA0002%2F3%2F8%2F9%2F14%2F0%2F1%2F6	Reconnaissance; Resource Development; Discovery; Collection; Command and Control; AI Model Access; AI Attack Adaptation; Persistence	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder	event kinds only	v1-term	structural
+ATLAS:AML.T0105	Escape to Host	skos:relatedMatch	atlas-v1:cro-limit	CRO.limit	semapv:UnspecifiedMatching	first-coder	containment limit crossed	v1-term	structural
+ATLAS:AML.T0097	Virtualization/Sandbox Evasion	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	bypassed	v1-term	partial
+ATLAS:AML.T0117	Autonomous Attack-Path Adaptation	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	sub-goals made by the agent	v1-term	partial
+ATLAS:case-study	case study fields: name, type, reporter, target, start-date, references, procedure steps (step-id, tactic, leads-to)	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder	ordered steps; reporter is a source, not a vantage	v1-term	structural
+VERIS:actor	actor.external / internal / partner	skos:relatedMatch	atlas-v1:rec-party-role	REC.party_role	semapv:UnspecifiedMatching	first-coder	the threat actor; VERIS has no principal-agent pair	v1-term	partial
+VERIS:actor.external.variety.Agentic%20system	Agentic system	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+VERIS:actor.%2A.motive.Misalignment	Misalignment	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	motive of an actor; ours separates objective source and intent relation	v1-term	similar-label
+VERIS:action	hacking; malware; social; error; misuse; physical; environmental	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	error and misuse also carry intent	v1-term	partial
+VERIS:action.error.variety.Inadequate%20containment	Inadequate containment	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	containment limit, control failed	v1-term	partial
+VERIS:asset	asset.assets / ownership / cloud / hosting / management	skos:relatedMatch	atlas-v1:slot-affected-party	SLOT.affected_party	semapv:UnspecifiedMatching	first-coder	asset ownership gives reach (second organisation)	v1-term	partial
+VERIS:attribute	confidentiality; integrity; availability	skos:exactMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder		v1-term	exact
+VERIS:timeline	compromise; exfiltration; discovery; containment	skos:relatedMatch	atlas-v1:slot-delay	SLOT.delay	semapv:UnspecifiedMatching	first-coder	time to detect and contain	v1-term	structural
+VERIS:discovery_method	external; internal; partner	skos:relatedMatch	atlas-v1:kno-first-observer	KNO.first_observer	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+VERIS:confidence	confidence	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder	the analyst's confidence, not a grade of the record	v1-term	similar-label
+VERIS:impact	impact.loss / overall_rating	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	money	v1-term	partial
+VERIS:cost_corrective_action	cost_corrective_action	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+STIX-2.1:incident	incident (name, description only; 'a stub')	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	the schema itself says it is a stub	model	none
+STIX-2.1:relationship	relationship (relationship_type, source_ref, target_ref, start_time, stop_time)	skos:relatedMatch	atlas-v1:rec-relation	REC.relation	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+STIX-2.1:sighting	sighting (sighting_of_ref, observed_data_refs, where_sighted_refs, first_seen, last_seen, count)	skos:relatedMatch	atlas-v1:kno-first-observer	KNO.first_observer	semapv:UnspecifiedMatching	first-coder	where_sighted_refs is the observer; a vantage would be a property of it	v1-term	structural
+STIX-2.1:opinion	opinion (strongly-disagree .. strongly-agree, authors, object_refs)	skos:relatedMatch	atlas-v1:rec-disagreement	REC.disagreement	semapv:UnspecifiedMatching	first-coder	a party's agreement with another object; ours records disagreement between sources	v1-term	structural
+STIX-2.1:threat-actor	threat-actor (goals, primary_motivation, roles, sophistication)	skos:relatedMatch	atlas-v1:rec-party-role	REC.party_role	semapv:UnspecifiedMatching	first-coder	goals is close to objective, for an adversary only	v1-term	partial
+STIX-2.1:attack-pattern	attack-pattern (kill_chain_phases)	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+STIX-2.1:course-of-action	course-of-action (name, description)	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	no authority, no order	v1-term	partial
+STIX-2.1:identity	identity (identity_class, roles, sectors)	skos:relatedMatch	atlas-v1:rec-party-role	REC.party_role	semapv:UnspecifiedMatching	first-coder	roles held for ever; ours holds a role per event	v1-term	structural
+AIID-CSETv1:test-conditions	Deployed; Producer Test in Controlled Conditions; Producer Test in Operational Conditions; User Test in Controlled Conditions; User Test in Operational Conditions	skos:relatedMatch	atlas-v1:rec-setting	REC.setting	semapv:UnspecifiedMatching	first-coder	a finer cut than our four settings: who tested, and under which conditions	v1-term	structural
+AIID-CSETv1:harm	Harm Domain; Tangible Harm; AI Harm Level	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-CSETv1:Impact%20on%20Critical%20Services	Impact on Critical Services	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	needed for EU Art 3(49)(b)	model	none
+AIID-CSETv1:Rights%20Violation	Rights Violation	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	needed for EU Art 3(49)(c)	model	none
+AIID-CSETv1:Harmed%20Class%20of%20Entities	Harmed Class of Entities	skos:relatedMatch	atlas-v1:slot-affected-party	SLOT.affected_party	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-CSETv1:Multiple%20AI%20Interaction	Multiple AI Interaction (yes, no, maybe)	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	5 yes of 214 in the snapshot	v1-term	partial
+AIID-CSETv1:Autonomy%20Level	Autonomy Level (Autonomy1 fully autonomous; Autonomy2 human-on-loop; Autonomy3 human-in-loop)	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	'human-on-loop ... can override' is close to authority to stop; ours has no oversight facet	v1-term	partial
+AIID-CSETv1:Intentional%20Harm	Intentional Harm	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-CSETv1:AI%20Task	AI Task	skos:relatedMatch	atlas-v1:slot-objective	SLOT.objective	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-CSETv1:dates	Date of Incident Year/Month/Day; Estimated Date	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+AIID-CSETv1:location	Location City/State/Country/Region	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+AIID-CSETv1:quantities	Lives Lost; Injuries; Estimated Harm Quantities	skos:relatedMatch	atlas-v1:rec-quantity	REC.quantity	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-CSETv1:provenance	Annotator; Annotation Status; Peer Reviewer; Quality Control	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	who coded and who reviewed; ours records no coder provenance	model	none
+AIID-CSETv1:sector	Sector of Deployment; Public Sector Deployment; Infrastructure Sectors	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+ETSI-TS-104158-2:4.1.5	AICIECCsystemRelationship (direct cause; contributing factor; failure to act; overreliance and intentional misuse; human error; legal obligation omission)	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	OECD criterion 3 as an enum; the causal role of the AI system has no facet in ours	v1-term	partial
+ETSI-TS-104158-2:4.1.6	AICIECCsubmitterInformation (stakeholder group; relation to the incident)	skos:relatedMatch	atlas-v1:kno-vantage	KNO.vantage	semapv:UnspecifiedMatching	first-coder	the reporter's relation, not the record's vantage	v1-term	partial
+ETSI-TS-104158-2:4.1.7	AICIECCdateFirstOccurred	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+ETSI-TS-104158-2:4.1.8	AICIECCincidentCountry	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	no jurisdiction in ours	model	none
+ETSI-TS-104158-2:4.1.9	AICIECCincidentMaterial (URL)	skos:relatedMatch	atlas-v1:rec-source	REC.source	semapv:UnspecifiedMatching	first-coder	no grade	v1-term	structural
+ETSI-TS-104158-2:4.1.10%2F11	AICIECCaiProduct; AICIECCaiSystemDeveloper	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	first-coder	developer and deployer in one field	v1-term	structural
+ETSI-TS-104158-2:4.1.12	AICIECCseverity (serious hazard; hazard; incident; serious incident; incident listed twice; no disaster)	skos:relatedMatch	atlas-v1:def-agentic-incident	DEF.agentic_incident	semapv:UnspecifiedMatching	first-coder	drops OECD's 'disaster' and lists 'incident' twice (a defect of the standard)	v1-term	structural
+ETSI-TS-104158-2:4.1.13	AICIECCharmType (physical; psychological; reputational; economic/property; environmental; public interest; critical infrastructure; human or fundamental rights)	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	splits public interest and critical infrastructure; ours lacks five of eight	v1-term	partial
+ETSI-TS-104158-2:4.1.14	AICIECCharmConsequence	skos:relatedMatch	atlas-v1:rec-quantity	REC.quantity	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ETSI-TS-104158-2:4.1.15	AICIECCintentionality (flag)	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	a true/false flag	v1-term	partial
+ETSI-TS-104158-2:4.1.16	AICIECCpartiesAffected	skos:relatedMatch	atlas-v1:slot-affected-party	SLOT.affected_party	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ETSI-TS-104158-2:4.1.17%2F18	AICIECChumanRightsImpact; AICIECCprinciplesAffected	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+ETSI-TS-104158-2:4.1.19%2F20	AICIECCindustry; AICIECCbusinessFunction	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+ETSI-TS-104158-2:4.1.21	AICIECCcriticalInfrastructure	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	needed for EU Art 3(49)(b)	model	none
+ETSI-TS-104158-2:4.1.22	AICIECCdeploymentBreadth (pilot; narrow; broad; widespread)	skos:relatedMatch	atlas-v1:cro-reach	CRO.reach	semapv:UnspecifiedMatching	first-coder	breadth of deployment, not reach of the effect	v1-term	similar-label
+ETSI-TS-104158-2:4.1.23%2F24	AICIECCtrainingDataLink; AICIECCincidentModelLink	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ETSI-TS-104158-2:4.1.26	AICIECCmultipleSystems (flag)	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ETSI-TS-104158-2:4.1.27	AICIECCaiTasks (includes goal-driven organisation)	skos:relatedMatch	atlas-v1:slot-objective	SLOT.objective	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+ETSI-TS-104158-2:4.1.28	AICIECCautonomyLevel (no-action; low-action human-in-the-loop; medium-action human-on-the-loop; high-action human-out-of-the-loop)	skos:relatedMatch	atlas-v1:del-agency-form	DEL.agency_form	semapv:UnspecifiedMatching	first-coder	an oversight mode; ours has no such facet	v1-term	partial
+ETSI-TS-104158-2:4.1.29	AICIECCactionTaken (prevention; mitigation; ceasing; remediation)	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	4 values against our 7 functions; research/1114 ws-d mapping	v1-term	partial
+ETSI-TS-104158-2:4.1.30	AICIECCstepsReproduced	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder		model	none
+AVID:S0200-S0202	Supply Chain Compromise; Model Compromise; Software Compromise	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a supply-chain way, which ours lacks	v1-term	partial
+AVID:S0300	Over-permissive API	skos:exactMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	a grant was too wide	v1-term	exact
+AVID:S0301%2FS0500	Information Leak; Exfiltration	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	confidentiality	v1-term	partial
+AVID:S0302	Excessive Queries	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	resources used	v1-term	partial
+AVID:S0400%2FS0403%2FS0600%2FS0601	Model Bypass; Adversarial Example; Data Poisoning; Ingest Poisoning	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	third-party content	v1-term	partial
+AVID:E0100-E0402	Ethics view (bias, explainability, user actions, toxicity, misinformation)	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	output harms	model	none
+AVID:P0400-P0404	Safety; Psychological, Physical, Socioeconomic, Environmental safety	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AVID:L01-L06	Lifecycle view (Business Understanding .. Evaluation; Deployment)	skos:relatedMatch	atlas-v1:rec-setting	REC.setting	semapv:UnspecifiedMatching	first-coder	L05 Evaluation and L06 Deployment are close to our setting	v1-term	partial
+AVID:report.affects	affects{developer[], deployer[], artifacts[{type}]}	skos:relatedMatch	atlas-v1:rec-party-role	REC.party_role	semapv:UnspecifiedMatching	first-coder	no principal, no agent	v1-term	partial
+AVID:report.impact.atlas	impact.atlas[{tactic, technique}]	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder	AVID cross-references ATLAS ids; ours can do the same	v1-term	structural
+EU-AI-Act:3%2849%29	serious incident: incident or malfunctioning that directly or indirectly leads to (a) death or serious harm to health; (b) serious and irreversible disruption of critical infrastructure; (c) infringement of fundamental-rights obligations; (d) serious harm to property or the environment	skos:relatedMatch	atlas-v1:lbl-eu-serious	LBL.eu_serious	semapv:UnspecifiedMatching	first-coder	ours computes it from effect, reach, reversal; (b), (c) and (d)-environment need effect values ours lacks; 'directly or indirectly' needs the causal role of the AI system	v1-term	partial
+EU-AI-Act:3%281%29	AI system ... for explicit or implicit objectives ... outputs ... that can influence physical or virtual environments	skos:relatedMatch	atlas-v1:def-agentic-incident	DEF.agentic_incident	semapv:UnspecifiedMatching	first-coder	output-based; ours requires acts through means	v1-term	similar-label
+EU-AI-Act:73%282%29	report after a causal link or its reasonable likelihood is established; not later than 15 days after awareness	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder	a reporting duty keyed to a grade of causal evidence and to the time of awareness	v1-term	partial
+EU-AI-Act:73%285%29	initial report that is incomplete, followed by a complete report	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder	the record at a time; rule 3 of ours	v1-term	structural
+EU-AI-Act:73%286%29	investigation; risk assessment; corrective action; no alteration of the system before informing authorities	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder	the duty not to alter evidence has no counterpart in ours	v1-term	partial
+EU-AI-Act:55%281%29%28c%29	GPAI: keep track of, document and report serious incidents and possible corrective measures	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+GPAI-CoP-9.2:1	start and end dates	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder		v1-term	structural
+GPAI-CoP-9.2:2	resulting harm and the victim or affected group	skos:relatedMatch	atlas-v1:cro-effect	CRO.effect	semapv:UnspecifiedMatching	first-coder	plus SLOT.affected_party	v1-term	partial
+GPAI-CoP-9.2:3	the chain of events that (directly or indirectly) led to the serious incident	skos:relatedMatch	atlas-v1:rec-event	REC.event	semapv:UnspecifiedMatching	first-coder	the ordered events of our record	v1-term	structural
+GPAI-CoP-9.2:4%2F5	the model involved; material setting out the model's involvement	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+GPAI-CoP-9.2:6	what the Signatory intends to do or has done in response	skos:relatedMatch	atlas-v1:res-response	RES.response	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+GPAI-CoP-9.2:7	what the Signatory recommends the AI Office do	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	a recommended response by another party	model	none
+GPAI-CoP-9.2:8	root cause analysis ... including the inputs used and any failures or circumventions of systemic risk mitigations	skos:relatedMatch	atlas-v1:cro-control-outcome	CRO.control_outcome	semapv:UnspecifiedMatching	first-coder	failed open or bypassed	v1-term	structural
+GPAI-CoP-9.2:9	patterns detected in post-market monitoring ... near misses	skos:relatedMatch	atlas-v1:shape-any	SHAPE.any	semapv:UnspecifiedMatching	first-coder	recurrence across incidents	v1-term	partial
+GPAI-CoP-9.2:note	missing information is recorded as missing	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder	our 'not stated by any source'	v1-term	structural
+GPAI-CoP-9.3:deadlines	2 days critical infrastructure; 5 days serious cybersecurity breach including (self-)exfiltration of model weights; 10 days death; 15 days other	skos:relatedMatch	atlas-v1:lbl-eu-serious	LBL.eu_serious	semapv:UnspecifiedMatching	first-coder	the clock depends on effect values ours lacks (critical infrastructure, self-exfiltration of weights)	v1-term	partial
+AIID-GMF:goal	Known AI Goal; Potential AI Goal (with snippets and discussion)	skos:relatedMatch	atlas-v1:slot-objective	SLOT.objective	semapv:UnspecifiedMatching	first-coder	the deployed system's goal, not the act's objective	v1-term	partial
+AIID-GMF:technology	Known AI Technology; Potential AI Technology	skos:relatedMatch	atlas-v1:slot-agent	SLOT.agent	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-GMF:failure	Known AI Technical Failure; Potential AI Technical Failure	skos:relatedMatch	atlas-v1:cro-way	CRO.way	semapv:UnspecifiedMatching	first-coder		v1-term	partial
+AIID-GMF:known%2Fpotential	Known versus Potential modifier on every label	skos:relatedMatch	atlas-v1:kno-evidence-state	KNO.evidence_state	semapv:UnspecifiedMatching	first-coder	a two-grade evidence state per label; ours grades per party and time	v1-term	structural
+AIID-GMF:snippets	Snippets: the report text that grounds each label	skos:exactMatch	atlas-v1:rec-statement	REC.statement	semapv:UnspecifiedMatching	first-coder	our rule: no statement without a quote and a place in the source	v1-term	exact
+AIID-MIT:risk	Risk Domain; Risk Subdomain; Entity (AI, Human); Timing (pre-, post-deployment); Intent (intentional, unintentional)	skos:relatedMatch	atlas-v1:del-intent-relation	DEL.intent_relation	semapv:UnspecifiedMatching	first-coder	Entity and Intent are a two-by-two of cause; Timing is close to setting	v1-term	partial
+EU-AI-Act:3%2849%29%28b%29	a serious and irreversible disruption of the management or operation of critical infrastructure	skos:relatedMatch	atlas-v1:cro-reversal	CRO.reversal	semapv:UnspecifiedMatching	first-coder	the only element in 16 schemes that carries reversal, and only as a qualifier of one harm	v1-term	partial
+NIST-NSA-CISA:def-uninstructed	Defined scope: uninstructed actions (footnote 1: injected or backdoored actions count as instructed)	skos:relatedMatch	atlas-v1:del-objective-source	DEL.objective_source	semapv:UnspecifiedMatching	first-coder	uninstructed = objective made by the agent, or none; a computed class over our facet	v1-term	structural
+NIST-NSA-CISA:future-incident-severity-scores	Area for future work: Incident Severity Scores	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	first-coder	an open gap on both sides	model	none

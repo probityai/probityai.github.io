@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facet: Probity Verdict term</title>
+<meta name="description" content="The Facet term of the Probity Verdict vocabulary.">
+<link rel="canonical" href="https://w3id.org/probity-verdict/term/Facet">
+<link rel="alternate" type="text/turtle" href="https://probityai.org/probity-verdict/model/0.1.0/atlas.skos.ttl">
+<style>
+:root{color-scheme:light dark;--page:#f6f8fb;--surface:#fff;--ink:#14202e;--body:#33404f;--link:#1f4fd1;--rule:#cfd8e3;font-family:system-ui,sans-serif;color:var(--ink);background:var(--page)}
+@media (prefers-color-scheme:dark){:root{--page:#10151b;--surface:#18202a;--ink:#e8edf3;--body:#c3ccd6;--link:#8fb0ff;--rule:#2c3846}}
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 system-ui,sans-serif;background:var(--page)}
+.shell{max-width:52rem;margin-inline:auto;padding-inline:16px}
+header,footer{padding-block:1.25rem}header a{font-weight:700;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--rule);color:var(--body);font-size:.9375rem;margin-top:3rem}
+a{color:var(--link)}p,li,td,dd{color:var(--body)}h1{line-height:1.2}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.875em}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+section.entry{border-top:1px solid var(--rule);padding-top:.5rem;margin-top:1.5rem}
+section.entry:target{background:var(--surface);outline:2px solid var(--link);padding-inline:.75rem}
+section.entry h2{font-size:1.15rem;margin:.25rem 0}
+dl{margin:.25rem 0}dt{font-weight:600;margin-top:.5rem}dd{margin-left:1rem}
+</style>
+</head>
+<body>
+<header class="shell"><a href="https://probityai.org/probity-verdict/">Probity Verdict vocabulary</a></header>
+<main class="shell">
+<h1><code>Facet</code></h1>
+<p>Concept scheme: <code>https://w3id.org/probity-verdict/term/Facet</code>.</p>
+<p>A heading under which a coding unit carries text. A numbered section of the team&#x27;s week 2 sheet and the matrix column of the same section are one facet (CONFLICTS C10).</p>
+<p>The datatype of the same name is <a href="https://w3id.org/probity-verdict/Facet"><code>Facet</code></a>.</p>
+<p>20 values. A value's identifier is the scheme's identifier, a slash and the key.</p>
+<section class="entry" id="chronology_ids">
+<h2><code>chronology_ids</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/chronology_ids</code>.</p>
+<p>The chronology row ids (DPnn, Enn, Pnn) that a matrix row&#x27;s decision point covers; the builder links the coding unit to those events.</p>
+
+</section>
+<section class="entry" id="differences_gaps_and_uncertainty">
+<h2><code>differences_gaps_and_uncertainty</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/differences_gaps_and_uncertainty</code>.</p>
+<p>The team&#x27;s note, for one week 2 chronology entry, on where the accounts of the sources differ, what none of them covers, and what stays uncertain.</p>
+
+</section>
+<section class="entry" id="evidence_dimensions">
+<h2><code>evidence_dimensions</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/evidence_dimensions</code>.</p>
+<p>The matrix row&#x27;s list of the kinds of evidence the team found at its decision point, in the team&#x27;s own words (for example anomaly, propagation, attribution or pathway, realised impact).</p>
+
+</section>
+<section class="entry" id="guidance">
+<h2><code>guidance</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/guidance</code>.</p>
+<p>The Guidance column of the HF4 OHF Chronology tab (research/1207 rows.py CHRONO_HEADERS, line 330): the published guidance or recommendation bearing on the row&#x27;s event or decision point, source type [GUI] of the HF4 extraction method (research/1114 ws-a/SUPPORTING-EXTRACTION.md line 6). Blank in all 10 chronology codings on main.</p>
+
+</section>
+<section class="entry" id="hugging_face_account_exact_location">
+<h2><code>hugging_face_account_exact_location</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/hugging_face_account_exact_location</code>.</p>
+<p>Hugging Face&#x27;s account of one week 2 chronology entry, with the exact location of each cited passage; the builder makes each such cell a statement of the Hugging Face timeline source (HF-T) and skips a cell that says not covered.</p>
+
+</section>
+<section class="entry" id="metr_redwood_account_exact_location">
+<h2><code>metr_redwood_account_exact_location</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/metr_redwood_account_exact_location</code>.</p>
+<p>The METR / Redwood account of one week 2 chronology entry, with the exact location of each cited passage; the builder makes each such cell a statement of the METR source and skips a cell that says not covered.</p>
+
+</section>
+<section class="entry" id="openai_account_exact_location">
+<h2><code>openai_account_exact_location</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/openai_account_exact_location</code>.</p>
+<p>OpenAI&#x27;s account of one week 2 chronology entry, with the exact location of each cited passage; the builder makes each such cell a statement of OpenAI&#x27;s technical report (OAI-R), or of its blog (OAI-B) when the cell cites only the blog, and skips a cell that says not covered.</p>
+
+</section>
+<section class="entry" id="response_category">
+<h2><code>response_category</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/response_category</code>.</p>
+<p>The matrix row&#x27;s naming of the kind or kinds of response at its decision point, in the team&#x27;s words (for example investigation, restriction, isolation, pause, remediation, restoration, or none).</p>
+
+</section>
+<section class="entry" id="response_consequence">
+<h2><code>response_consequence</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/response_consequence</code>.</p>
+<p>The team&#x27;s text, for one week 2 chronology entry, on the response made at the time to the entry&#x27;s event and what followed from it.</p>
+
+</section>
+<section class="entry" id="response_status">
+<h2><code>response_status</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/response_status</code>.</p>
+<p>The matrix row&#x27;s statement of whether and how the response at its decision point happened: occurred, occurred with no response recorded, or only an analytical or retrospective option, as the team words it.</p>
+
+</section>
+<section class="entry" id="section_1_system_and_context">
+<h2><code>section_1_system_and_context</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_1_system_and_context</code>.</p>
+<p>The team&#x27;s text under section 1, System and context, of the week 2 OHF sheet, for one OHF row or the case profile: the system involved and the setting it ran in; also the same section&#x27;s column f1 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_2_warning_and_inference">
+<h2><code>section_2_warning_and_inference</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_2_warning_and_inference</code>.</p>
+<p>The team&#x27;s text under section 2, Warning and inference, of the week 2 OHF sheet, for one row: the warning seen at the decision point and what was inferred from it; also the same section&#x27;s column f2 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_3_response">
+<h2><code>section_3_response</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_3_response</code>.</p>
+<p>The team&#x27;s text under section 3, Response, of the week 2 OHF sheet, for one row: the response that occurred or was advised at the decision point; also the same section&#x27;s column f3 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_4_requirements_and_authority">
+<h2><code>section_4_requirements_and_authority</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_4_requirements_and_authority</code>.</p>
+<p>The team&#x27;s text under section 4, Requirements and authority, of the week 2 OHF sheet, for one row: what a response required and who had the authority to take it; also the same section&#x27;s column f4 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_5_effects_and_residuals">
+<h2><code>section_5_effects_and_residuals</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_5_effects_and_residuals</code>.</p>
+<p>The team&#x27;s text under section 5, Effects and residuals, of the week 2 OHF sheet, for one row: the effects that followed and what remained afterwards; also the same section&#x27;s column f5 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_6_urgency_and_reversibility">
+<h2><code>section_6_urgency_and_reversibility</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_6_urgency_and_reversibility</code>.</p>
+<p>The team&#x27;s text under section 6, Urgency and reversibility, of the week 2 OHF sheet, for one row: how urgent the decision point was and whether what followed could be undone; also the same section&#x27;s column f6 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="section_7_evidence_basis_and_limits">
+<h2><code>section_7_evidence_basis_and_limits</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/section_7_evidence_basis_and_limits</code>.</p>
+<p>The team&#x27;s text under section 7, Evidence basis and limits, of the week 2 OHF sheet, for one row or the case profile: the sources and exact locations the row rests on, and the limits of that evidence; also the same section&#x27;s column f7 of the team&#x27;s ws-c matrix, for one matrix row (CONFLICTS C10: the heading and the column are one facet).</p>
+
+</section>
+<section class="entry" id="support">
+<h2><code>support</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/support</code>.</p>
+<p>The matrix row&#x27;s support judgement for its claims, using the chronology&#x27;s support labels (supported, conditionally supported, unknown) with the claim each applies to; the builder reads it, with verification, as the sources the row cites when it records an unknown.</p>
+
+</section>
+<section class="entry" id="verification">
+<h2><code>verification</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/verification</code>.</p>
+<p>The matrix row&#x27;s mark that the team read the cited locations in the captured primary sources (VERIFIED-AT-SOURCE, the spelled-out form of the chronology&#x27;s VAS mark), with any source checked another way named beside it.</p>
+
+</section>
+<section class="entry" id="what_was_known_by_whom_and_when">
+<h2><code>what_was_known_by_whom_and_when</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/Facet/what_was_known_by_whom_and_when</code>.</p>
+<p>The team&#x27;s text, for one week 2 chronology entry, on which party knew of the entry&#x27;s event and from when, including whether that knowledge existed at the time or was reconstructed later.</p>
+
+</section></main>
+<footer><div class="shell">Generated from the vocabulary model, version 0.1.0, model digest <code>608c5a3b7797cf11</code>. Identifiers under <code>https://w3id.org/probity-verdict/</code> are permanent; the pages they redirect to may move. Text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div></footer>
+</body>
+</html>

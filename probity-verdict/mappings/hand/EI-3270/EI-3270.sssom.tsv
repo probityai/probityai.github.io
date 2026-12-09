@@ -1,0 +1,20 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/hand/EI-3270
+# mapping_set_description: "The hand mapping of EI-3270 to the incident ontology (crosswalk-second/mappings/EI-3270-near-hit.tsv); candidate-only."
+# license: https://creativecommons.org/licenses/by/4.0/
+# extension_definitions:
+#   - slot_name: object_resolution
+#     property: https://w3id.org/probity-verdict/mappings/object_resolution
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+#   - slot_name: coder_match
+#     property: https://w3id.org/probity-verdict/mappings/coder_match
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+# curie_map:
+#   atlas: https://w3id.org/probity-verdict/model/
+#   atlas-v1m: https://w3id.org/probity-verdict/v1m/
+#   atlas-v1: https://w3id.org/probity-verdict/v1/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+#   EI-3270: https://w3id.org/probity-verdict/schemes/EI-3270/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment	object_resolution	coder_match
+EI-3270:def:near-hit	Defined term: near hit (or near miss)	skos:narrowMatch	atlas-v1:def-near-miss	DEF.near_miss	semapv:UnspecifiedMatching	hand-mapping:EI-3270-near-hit.tsv	Synonym row, amended: an EI near hit is any unexpected event whose outcome could have caused injury or loss and did not (ei:461), including one avoided by luck (ei:487). The atlas near miss (ONTOLOGY-V1, Near miss) needs a control acting at the final stage before the effect, so the EI term is broader, not a synonym (research 1358 ELEMENT19-PROFILE.md, finding 3).	v1-term	broader

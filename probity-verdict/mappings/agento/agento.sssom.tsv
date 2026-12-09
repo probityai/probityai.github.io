@@ -1,0 +1,75 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/agento
+# mapping_set_description: AgentO 0.2 (Zenodo 10.5281/zenodo.18342625, ESWC 2026) classes and object properties mapped to the incident model. One model seat, candidate-only.
+# license: https://creativecommons.org/licenses/by/4.0/
+# subject_source: http://www.w3id.org/agentic-ai/onto
+# subject_source_version: "0.2"
+# object_source: https://w3id.org/probity-verdict/model
+# mapping_date: 2026-12-08
+# curie_map:
+#   agento: http://www.w3id.org/agentic-ai/onto#
+#   atlas: https://w3id.org/probity-verdict/model/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment
+agento:LLMAgent	LLM Agent	skos:broadMatch	atlas:PartyKind/agentic_system	agentic system	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	the atlas kind is any AI system that acts; AgentO also makes LLMAgent a Tool, which the atlas does not
+agento:HumanAgent	Human Agent	skos:closeMatch	atlas:PartyKind/person	person	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	a human taking part; the atlas also counts an account the sources treat as one person
+agento:Team	Team	skos:broadMatch	atlas:PartyKind/agentic_system	agentic system	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	a crew of LLM agents acts as one agentic system; atlas team is a team inside an organisation, a false friend
+agento:Goal	Goal	skos:closeMatch	atlas:Objective	Objective	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	configured goal versus the goal pursued in an episode with holder, source kind and intent relation
+agento:Objective	Objective	skos:relatedMatch	atlas:Objective	Objective	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	same word, different thing: a team-level target that goals contribute to
+agento:Task	Task	skos:relatedMatch	atlas:ActClass	ActClass	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	a planned activity versus a named class of acts
+agento:WorkflowPattern	Workflow Pattern	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	the atlas has no plan; row ATLAS-AGENTO-DECLARED-PLAN weighs P-Plan
+agento:WorkflowStep	Workflow Step	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan step; see ATLAS-AGENTO-DECLARED-PLAN
+agento:StartStep	Start Step	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan step
+agento:EndStep	End Step	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan step
+agento:Tool	Tool	skos:broadMatch	atlas:System	System	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	a tool is a system with agency not_agentic that an event targets
+agento:LanguageModel	Language Model	skos:broadMatch	atlas:System	System	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	no slot names the model behind an agentic system; row ATLAS-AGENTO-BACKING-MODEL
+agento:Capability	Capability	skos:relatedMatch	atlas:Grant	Grant	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	configured ability versus a power given over an interval
+agento:Constraint	Constraint	skos:closeMatch	atlas:Limit	Limit	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	the atlas limit adds type, scope, declarer, state over time and whether the agent knew it
+agento:Environment	Environment	skos:relatedMatch	atlas:Setting	Setting	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	where an agent operates versus who ran the system under which conditions
+agento:Config	Config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	configuration settings read as run conditions
+agento:Prompt	Prompt	skos:relatedMatch	atlas:ObjectiveSourceKind/given_by_principal	given by principal	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	a prompt is where a given goal comes from
+agento:KnowledgeBase	Knowledge Base	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	false friend: atlas Knowledge is a timed record that a party knew an event
+agento:Memory	Memory	skos:relatedMatch	atlas:Incident.memory_or_skill_changes	Incident.memory_or_skill_changes	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	the atlas records changes to memory, not the memory
+agento:Context	Context	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	AgentO gives no definition
+agento:Instance	Instance	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	AgentO gives no definition
+agento:hasAgentMember	has agent member	skos:relatedMatch	atlas:Party.part_of	Party.part_of	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction: member part_of team
+agento:hasGoal	has goal	skos:relatedMatch	atlas:Objective.holder	Objective.holder	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction
+agento:hasAgentGoal	has agent goal	skos:relatedMatch	atlas:Objective.holder	Objective.holder	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction
+agento:hasTeamGoal	has team goal	skos:relatedMatch	atlas:Objective.holder	Objective.holder	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction
+agento:hasObjective	has objective	skos:relatedMatch	atlas:Objective.holder	Objective.holder	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction
+agento:performedByAgent	performed by agent	skos:relatedMatch	atlas:Event.actors	Event.actors	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	assigned performer versus the actor of an act that happened
+agento:performedBy	performed by	skos:relatedMatch	atlas:Event.actors	Event.actors	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	range Tool in AgentO
+agento:humanParticipatedIn	human participated in	skos:relatedMatch	atlas:Event.actors	Event.actors	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	inverse direction
+agento:agentToolUsage	agent tool usage	skos:relatedMatch	atlas:Event.targets	Event.targets	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	the system an act is carried out through
+agento:toolUsage	tool usage	skos:relatedMatch	atlas:Event.targets	Event.targets	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	tool calling a tool
+agento:agentResourceUsage	agent resource usage	skos:relatedMatch	atlas:Access	Access	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	configured use versus access gained and what it reaches
+agento:resourceUsage	resource usage	skos:relatedMatch	atlas:Access	Access	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	tool accesses a resource
+agento:requiresResource	requires resource	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan-time requirement
+agento:producedResource	produced resource	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan-time output
+agento:containsResource	contains resource	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	environment contents
+agento:hasAgentCapability	has agent capability	skos:relatedMatch	atlas:Grant	Grant	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Capability
+agento:hasCapability	has capability	skos:relatedMatch	atlas:Grant	Grant	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	domain Tool in AgentO
+agento:requiresCapability	requires capability	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	labelled future work in AgentO
+agento:operatesIn	operates in	skos:relatedMatch	atlas:Setting	Setting	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Environment
+agento:hasConfig	has config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Config
+agento:hasAgentConfig	has agent config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Config
+agento:hasSystemConfig	has system config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Config
+agento:hasToolConfig	has tool config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Config
+agento:hasEnvironmentConfig	has environment config	skos:relatedMatch	atlas:Setting.conditions	Setting.conditions	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Config
+agento:hasPrompt	has prompt	skos:relatedMatch	atlas:Objective.source_ref	Objective.source_ref	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Prompt
+agento:agentPrompt	agent prompt	skos:relatedMatch	atlas:Objective.source_ref	Objective.source_ref	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Prompt
+agento:taskPrompt	task prompt	skos:relatedMatch	atlas:Objective.source_ref	Objective.source_ref	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	see Prompt
+agento:hasKnowledge	has knowledge base	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	false friend of atlas Knowledge
+agento:interactsWith	interacts with	skos:relatedMatch	atlas:EventKind/communication	communication	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	configured link versus a message that happened
+agento:useLanguageModel	use language model	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	gap; row ATLAS-AGENTO-BACKING-MODEL adds the slot
+agento:hasWorkflowPattern	has workflow pattern	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:hasWorkflowStep	has workflow step	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:hasAssociatedTask	has associated task	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:nextStep	next step	skos:relatedMatch	atlas:RelationType/precedes	precedes	semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	planned order versus observed order of intervals
+agento:relatedStep	related step	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:hasSubPattern	has sub pattern	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:nextPattern	next pattern	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:hasRelatedPattern	has related pattern	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:contributesToGoal	contributes to goal	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
+agento:contributesToObjective	contributes to objective	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	claude-opus-5-5 lane atlas-peer-agento-1208	plan
