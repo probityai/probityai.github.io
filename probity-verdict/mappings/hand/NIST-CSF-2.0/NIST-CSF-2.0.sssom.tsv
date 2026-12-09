@@ -1,0 +1,47 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/hand/NIST-CSF-2.0
+# mapping_set_description: "The hand mapping of NIST-CSF-2.0 to the incident ontology (crosswalk-second/mappings/NIST-CSF-2.0-atlas-target.tsv); candidate-only."
+# license: https://creativecommons.org/licenses/by/4.0/
+# extension_definitions:
+#   - slot_name: object_resolution
+#     property: https://w3id.org/probity-verdict/mappings/object_resolution
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+#   - slot_name: coder_match
+#     property: https://w3id.org/probity-verdict/mappings/coder_match
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+# curie_map:
+#   atlas: https://w3id.org/probity-verdict/model/
+#   atlas-v1m: https://w3id.org/probity-verdict/v1m/
+#   atlas-v1: https://w3id.org/probity-verdict/v1/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+#   NIST-CSF-2.0: https://w3id.org/probity-verdict/schemes/NIST-CSF-2.0/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment	object_resolution	coder_match
+NIST-CSF-2.0:ID.IM-03	ID.IM-03	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the atlas holds no improvement record; ResponseTimeline.closed is the nearest field (vector: timeline.json ID.IM-03)	model	
+NIST-CSF-2.0:DE.AE-02	DE.AE-02	skos:relatedMatch	atlas:Incident.response_timelines	Incident.response_timelines	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	ResponseTimeline.suspected and declared (vector: timeline.json DE.AE-02)	model	
+NIST-CSF-2.0:DE.AE-03	DE.AE-03	skos:relatedMatch	atlas:OutcomeAssessment.evidence_confidence	OutcomeAssessment.evidence_confidence	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	EvidenceConfidence high reads two or more independent parties (vector: integrity.json DE.AE-03)	model	
+NIST-CSF-2.0:DE.AE-04	DE.AE-04	skos:relatedMatch	atlas:OutcomeAssessment.level	OutcomeAssessment.level	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the level, kept apart from evidence_confidence (vector: integrity.json DE.AE-04)	model	
+NIST-CSF-2.0:DE.AE-08	DE.AE-08	skos:relatedMatch	atlas:ResponseTimeline.declared_under	ResponseTimeline.declared_under	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	a declaration names the criteria it met (OUR rule) (vector: timeline.json DE.AE-08)	model	
+NIST-CSF-2.0:RS.MA-02	RS.MA-02	skos:relatedMatch	atlas:ResponseTimeline.triaged	ResponseTimeline.triaged	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the order rule over the states (OUR rule) (vector: timeline.json RS.MA-02)	model	
+NIST-CSF-2.0:RS.MA-03	RS.MA-03	skos:relatedMatch	atlas:OutcomeAssessment.level	OutcomeAssessment.level	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	categorization on the L1 to L5 scale; confidence never lowers it (vector: integrity.json RS.MA-03)	model	
+NIST-CSF-2.0:RS.AN-06	RS.AN-06	skos:relatedMatch	atlas:OutcomeAssessment.integrity_basis	OutcomeAssessment.integrity_basis	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	IntegrityBasis of the investigation records (vector: integrity.json RS.AN-06)	model	
+NIST-CSF-2.0:RS.AN-07	RS.AN-07	skos:relatedMatch	atlas:OutcomeAssessment.integrity_basis	OutcomeAssessment.integrity_basis	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	high confidence needs a basis other than none (OUR rule) (vector: integrity.json RS.AN-07)	model	
+NIST-CSF-2.0:RS.AN-08	RS.AN-08	skos:relatedMatch	atlas:OutcomeAssessment.evidence_confidence	OutcomeAssessment.evidence_confidence	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	an evidence confidence names its integrity basis (OUR rule) (vector: integrity.json RS.AN-08)	model	
+NIST-CSF-2.0:DE.AE-06	DE.AE-06	skos:relatedMatch	atlas:Event.kind	Event.kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	a provision of adverse-event information to staff or tools is a communication event; who received it is its target (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:DE.AE-07	DE.AE-07	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the atlas records no threat-intelligence input to an analysis; a Statement may cite one as a source (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.MA-01	RS.MA-01	skos:relatedMatch	atlas:Duty.action_kind	Duty.action_kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	a plan executed once declared is a duty whose trigger is the declaration; the atlas holds no plan record (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.MA-04	RS.MA-04	skos:relatedMatch	atlas:Event.kind	Event.kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	an escalation is a decision event whose decider is the party it was escalated to (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.MA-05	RS.MA-05	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	recovery-initiation criteria are a plan property the atlas does not hold; Event.response_function=restoration records the act (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.AN-03	RS.AN-03	skos:relatedMatch	atlas:Investigation.objective	Investigation.objective	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	analysis of what took place and its root cause is the investigation; the cause record is planned (IAT-E19-CAUSE) (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.CO-02	RS.CO-02	skos:relatedMatch	atlas:Duty.report_stage	Duty.report_stage	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	a notification owed to a stakeholder is a duty whose discharge is a communication event; report_stage names which report (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.CO-03	RS.CO-03	skos:relatedMatch	atlas:Event.kind	Event.kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	information shared with a designated stakeholder is a communication event; ReleasePolicy holds what may be shared (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.MI-01	RS.MI-01	skos:relatedMatch	atlas:Event.response_function	Event.response_function	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	containment is isolation, restriction, pause or stop of the response; response_outcome records whether it held (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RS.MI-02	RS.MI-02	skos:relatedMatch	atlas:Event.response_function	Event.response_function	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	eradication removes the cause; remediation is the nearest response function (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-01	RC.RP-01	skos:relatedMatch	atlas:Event.response_function	Event.response_function	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the recovery portion executed is a restoration response event (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-02	RC.RP-02	skos:relatedMatch	atlas:Event.response_function	Event.response_function	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	selection and scope of recovery actions are not recorded; the actions performed are restoration events (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-03	RC.RP-03	skos:relatedMatch	atlas:EvidencePreservation.integrity_basis	EvidencePreservation.integrity_basis	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	verification of restoration assets before use reads as an integrity basis of the preserved assets (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-04	RC.RP-04	skos:exactMatch	sssom:NoTermFound		semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	post-incident operational norms are an organisation's plan, not an incident attribute (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-05	RC.RP-05	skos:relatedMatch	atlas:Event.response_outcome	Event.response_outcome	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	confirmed normal status is a response outcome (effective) of the restoration events (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.RP-06	RC.RP-06	skos:relatedMatch	atlas:ResponseTimeline.closed	ResponseTimeline.closed	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	the end of recovery declared on criteria is the closed state of the party's timeline (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.CO-03	RC.CO-03	skos:relatedMatch	atlas:Event.kind	Event.kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	recovery progress communicated is a communication event of the responding party (vector: none: not a Table 8 subcategory)	model	
+NIST-CSF-2.0:RC.CO-04	RC.CO-04	skos:relatedMatch	atlas:Event.kind	Event.kind	semapv:UnspecifiedMatching	hand-mapping:NIST-CSF-2.0-atlas-target.tsv	a public update is a publication event (vector: none: not a Table 8 subcategory)	model	

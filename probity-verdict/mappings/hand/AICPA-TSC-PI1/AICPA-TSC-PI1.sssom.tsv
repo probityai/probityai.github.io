@@ -1,0 +1,24 @@
+# mapping_set_id: https://w3id.org/probity-verdict/mappings/hand/AICPA-TSC-PI1
+# mapping_set_description: "The hand mapping of AICPA-TSC-PI1 to the incident ontology (crosswalk-second/mappings/AICPA-TSC-PI1-atlas-target.tsv); candidate-only."
+# license: https://creativecommons.org/licenses/by/4.0/
+# extension_definitions:
+#   - slot_name: object_resolution
+#     property: https://w3id.org/probity-verdict/mappings/object_resolution
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+#   - slot_name: coder_match
+#     property: https://w3id.org/probity-verdict/mappings/coder_match
+#     type_hint: http://www.w3.org/2001/XMLSchema#string
+# curie_map:
+#   atlas: https://w3id.org/probity-verdict/model/
+#   atlas-v1m: https://w3id.org/probity-verdict/v1m/
+#   atlas-v1: https://w3id.org/probity-verdict/v1/
+#   semapv: https://w3id.org/semapv/vocab/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   sssom: https://w3id.org/sssom/
+#   AICPA-TSC: https://w3id.org/probity-verdict/schemes/AICPA-TSC/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_tool	comment	object_resolution	coder_match
+AICPA-TSC:PI1.1	Criterion PI1.1	skos:relatedMatch	atlas:Effect.kind	Effect.kind	semapv:UnspecifiedMatching	hand-mapping:AICPA-TSC-PI1-atlas-target.tsv	PI1.1 defines the processing objectives, data and product specifications; it is the yardstick an integrity effect is judged against, not an effect itself. The planned processing_integrity value (SOC2 model slots, wave 1-MODEL) would take the same yardstick.	model	related
+AICPA-TSC:PI1.2	Criterion PI1.2	skos:narrowMatch	atlas:Effect.kind	Effect.kind	semapv:UnspecifiedMatching	hand-mapping:AICPA-TSC-PI1-atlas-target.tsv	Controls over input completeness and accuracy: an input that is incomplete or inaccurate is an integrity effect on the processed data, and PI1.2 also covers timeliness, which integrity does not record.	model	broader
+AICPA-TSC:PI1.3	Criterion PI1.3	skos:narrowMatch	atlas:Effect.kind	Effect.kind	semapv:UnspecifiedMatching	hand-mapping:AICPA-TSC-PI1-atlas-target.tsv	Processing that does not meet specification is an integrity effect; PI1.3 also covers processing that is late or unauthorized, which the atlas holds elsewhere (availability, the actor and authority fields).	model	broader
+AICPA-TSC:PI1.4	Criterion PI1.4	skos:narrowMatch	atlas:Effect.kind	Effect.kind	semapv:UnspecifiedMatching	hand-mapping:AICPA-TSC-PI1-atlas-target.tsv	Output delivered incompletely or inaccurately is an integrity effect; output delivered to unintended parties (PI1.4 point of focus 2) is a confidentiality effect, and late output is availability.	model	broader
+AICPA-TSC:PI1.5	Criterion PI1.5	skos:narrowMatch	atlas:Effect.kind	Effect.kind	semapv:UnspecifiedMatching	hand-mapping:AICPA-TSC-PI1-atlas-target.tsv	Stored inputs, items in processing and outputs that are corrupted or incomplete are an integrity effect; their theft or destruction (points of focus 1 and 2) is confidentiality or availability.	model	broader

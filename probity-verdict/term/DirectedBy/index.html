@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DirectedBy: Probity Verdict term</title>
+<meta name="description" content="The DirectedBy term of the Probity Verdict vocabulary.">
+<link rel="canonical" href="https://w3id.org/probity-verdict/term/DirectedBy">
+<link rel="alternate" type="text/turtle" href="https://probityai.org/probity-verdict/model/0.1.0/atlas.skos.ttl">
+<style>
+:root{color-scheme:light dark;--page:#f6f8fb;--surface:#fff;--ink:#14202e;--body:#33404f;--link:#1f4fd1;--rule:#cfd8e3;font-family:system-ui,sans-serif;color:var(--ink);background:var(--page)}
+@media (prefers-color-scheme:dark){:root{--page:#10151b;--surface:#18202a;--ink:#e8edf3;--body:#c3ccd6;--link:#8fb0ff;--rule:#2c3846}}
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 system-ui,sans-serif;background:var(--page)}
+.shell{max-width:52rem;margin-inline:auto;padding-inline:16px}
+header,footer{padding-block:1.25rem}header a{font-weight:700;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--rule);color:var(--body);font-size:.9375rem;margin-top:3rem}
+a{color:var(--link)}p,li,td,dd{color:var(--body)}h1{line-height:1.2}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.875em}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+section.entry{border-top:1px solid var(--rule);padding-top:.5rem;margin-top:1.5rem}
+section.entry:target{background:var(--surface);outline:2px solid var(--link);padding-inline:.75rem}
+section.entry h2{font-size:1.15rem;margin:.25rem 0}
+dl{margin:.25rem 0}dt{font-weight:600;margin-top:.5rem}dd{margin-left:1rem}
+</style>
+</head>
+<body>
+<header class="shell"><a href="https://probityai.org/probity-verdict/">Probity Verdict vocabulary</a></header>
+<main class="shell">
+<h1><code>DirectedBy</code></h1>
+<p>Concept scheme: <code>https://w3id.org/probity-verdict/term/DirectedBy</code>.</p>
+<p>Who directed one specific action of a model or agent, as the draft of OpenAI and MITRE judges an uninstructed action per action, not per goal (research 1358 FRAMEWORK-NOTES.md section 1, md:104, md:106, Table 2 md:116-117). A separate axis from ObjectiveSourceKind (facet D2), which says where the objective came from; the act is uninstructed when the value is supporting_agent or self_initiated. Research 1358 TAKE.md T1; CONFLICTS.md C33.</p>
+<p>The datatype of the same name is <a href="https://w3id.org/probity-verdict/DirectedBy"><code>DirectedBy</code></a>.</p>
+<p>5 values. A value's identifier is the scheme's identifier, a slash and the key.</p>
+<section class="entry" id="authorized_user">
+<h2><code>authorized_user</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/DirectedBy/authorized_user</code>.</p>
+<p>The authorized user directed the specific action, through the request, interface settings, hooks, the system prompt or operator policy; the action is not uninstructed even when it violates another party&#x27;s permissions or a required control (draft Table 2, md:116).</p>
+
+</section>
+<section class="entry" id="human_attacker">
+<h2><code>human_attacker</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/DirectedBy/human_attacker</code>.</p>
+<p>A human attacker directed the specific action, also through injected content or another agent; the draft excludes such actions from the uninstructed class (md:104, md:410).</p>
+
+</section>
+<section class="entry" id="self_initiated">
+<h2><code>self_initiated</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/DirectedBy/self_initiated</code>.</p>
+<p>The acting model or agent initiated the specific action itself, without direction from the authorized user, a human attacker or another agent (draft Table 2, md:117). A coded finding that a source shows; an action whose director no source states takes an absence, never this value.</p>
+
+</section>
+<section class="entry" id="supporting_agent">
+<h2><code>supporting_agent</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/DirectedBy/supporting_agent</code>.</p>
+<p>A supporting model or agent in the system gave the specific action its instruction or took it up (draft Table 2, md:117). The coded value is the immediate director; the derived class traces it through the delegation chain (ONTOLOGY-V1 9.1 *1zg*), so a supporting agent acting under a user&#x27;s grant is the user&#x27;s act.</p>
+
+</section>
+<section class="entry" id="training_backdoor">
+<h2><code>training_backdoor</code></h2>
+<p>Identifier: <code>https://w3id.org/probity-verdict/term/DirectedBy/training_backdoor</code>.</p>
+<p>A backdoor planted in the model during training directed the specific action. The Key Practices count &quot;an intentionally backdoored model&quot; with prompt injection as an instructed action (kp:61); the draft only reports that rule of the joint paper (md:88) and states none of its own, so the term is ours (research 1358 rows IAT-OAICTL-BACKDOOR and IAT-OAICTL-TAKE-CHECK-MODEL-1129).</p>
+
+</section></main>
+<footer><div class="shell">Generated from the vocabulary model, version 0.1.0, model digest <code>608c5a3b7797cf11</code>. Identifiers under <code>https://w3id.org/probity-verdict/</code> are permanent; the pages they redirect to may move. Text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div></footer>
+</body>
+</html>
