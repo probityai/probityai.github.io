@@ -167,66 +167,66 @@
       "kind": "source"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/steps.json",
+      "source": "R2-receipts/gate-results/steps.json",
       "destination": "examples/nenrin-witness-pair/qualification/steps.json",
-      "bytes": 5165,
-      "sha256": "9835db60d7b52a690d003faf9b1774b068f31afe6b80edf7db052505ccaf641b",
+      "bytes": 4264,
+      "sha256": "76eb34e9ac5ac55678edbcbb9642e248162747df6daa825a3e4e5d3fc4595eda",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/tests.xml",
+      "source": "R2-receipts/gate-results/tests.xml",
       "destination": "examples/nenrin-witness-pair/qualification/tests.xml",
       "bytes": 17186,
       "sha256": "2b814baaaf41a0048bd68942d27050780b23606300e9f08ff9a7735371f97d53",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/coverage.json",
+      "source": "R2-receipts/gate-results/coverage.json",
       "destination": "examples/nenrin-witness-pair/qualification/coverage.json",
       "bytes": 22257,
       "sha256": "7e422b325c885266c65f04dcad989075a0e2bd8d56e5c316e987de1dbd3607c1",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/per-file-coverage.stdout",
+      "source": "R2-receipts/gate-results/per-file-coverage.stdout",
       "destination": "examples/nenrin-witness-pair/qualification/per-file-coverage.json",
       "bytes": 169,
       "sha256": "f71d9216e9aca3f80a535903a09fa652fdef3e1219e994a148d51826d62823da",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/pair-a-a2a.stdout",
+      "source": "R2-receipts/gate-results/pair-a-a2a.stdout",
       "destination": "examples/nenrin-witness-pair/qualification/pair-a-a2a.json",
       "bytes": 3340,
       "sha256": "15e3b36739eb5445f747b31bdd0febbce071ad66d886c2c320115bd9a581e940",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/pair-b-a2a.stdout",
+      "source": "R2-receipts/gate-results/pair-b-a2a.stdout",
       "destination": "examples/nenrin-witness-pair/qualification/pair-b-a2a.json",
       "bytes": 2917,
       "sha256": "8b57e4401992e635ba7298c7a825aa63c3bfb9d43c42ee483e01afe10c0c951f",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/pair-a-slash.stdout",
+      "source": "R2-receipts/gate-results/pair-a-slash.stdout",
       "destination": "examples/nenrin-witness-pair/qualification/pair-a-slash.json",
       "bytes": 3330,
       "sha256": "68909c071aa28a654742c1052c0e4cc7b67ba7b05eb37323f8c9871b4bbf2f68",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R2-receipts/gate-results/pair-b-slash.stdout",
+      "source": "R2-receipts/gate-results/pair-b-slash.stdout",
       "destination": "examples/nenrin-witness-pair/qualification/pair-b-slash.json",
       "bytes": 2918,
       "sha256": "af8bdf94b254b6fc95d242dbb9224060e6a2956206d2de579f1f4e31b4bd8d99",
       "kind": "retained-real-receipt"
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/FINAL-R2-QUALIFICATION.json",
+      "source": "FINAL-R2-QUALIFICATION.json",
       "destination": "examples/nenrin-witness-pair/qualification/RESULT.json",
-      "bytes": 12441,
-      "sha256": "a62d69efa2ffd811703bae0df6daf8e01502eb2fa1fe3ff1f37f0bb5b8d1bd39",
+      "bytes": 11540,
+      "sha256": "081de07ac9e70668348bf495ae7de35a815b29ab23dc3f74cd9b537d90d325f1",
       "kind": "bounded-qualification-record"
     }
   ],
@@ -240,25 +240,25 @@
   },
   "original_r1_adverse_receipts": [
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R1-DIAGNOSIS.json",
+      "source": "R1-DIAGNOSIS.json",
       "destination": "examples/nenrin-witness-pair/qualification/original-r1/diagnosis.json",
       "sha256": "ef62f607c41e2b6d6619b51a4099f4aa3188baa90f29626f5ccdadd8828411b3",
       "bytes": 5005
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R1-receipts/gate-results/steps.json",
+      "source": "R1-receipts/gate-results/steps.json",
       "destination": "examples/nenrin-witness-pair/qualification/original-r1/steps.json",
-      "sha256": "40cb6f0166e9449bf7b8b2a9bc6e9bc28705808810e2bc05a48e7b085c0b4dd5",
+      "sha256": "499567e0df35f465ee6d0e54899bc876e9ebaec194580086b15b329c01ca97f0",
       "bytes": 1385
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R1-receipts/gate-results/tests.xml",
+      "source": "R1-receipts/gate-results/tests.xml",
       "destination": "examples/nenrin-witness-pair/qualification/original-r1/tests.xml",
       "sha256": "cb3f83381e8732d89e990ba959022845749d72998b608c94c373c430bc827d33",
       "bytes": 21457
     },
     {
-      "source": "execution/_raw/oel-nenrin-witness-reader-r1/R1-receipts/gate-results/per-file-coverage.stderr",
+      "source": "R1-receipts/gate-results/per-file-coverage.stderr",
       "destination": "examples/nenrin-witness-pair/qualification/original-r1/per-file-coverage.stderr",
       "sha256": "93181ceebaaba4c5f3aed7c9727eed6db9cb66701976871fa0cfc39998fdc55a",
       "bytes": 4356
