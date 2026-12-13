@@ -13,7 +13,7 @@
   {
     "step": "lint",
     "argv": [
-      "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r1/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "ruff",
       "check",
@@ -28,7 +28,7 @@
   {
     "step": "format",
     "argv": [
-      "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r1/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "ruff",
       "format",
@@ -44,7 +44,7 @@
   {
     "step": "readme",
     "argv": [
-      "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r1/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "scripts/readme-lint.py"
     ],
     "actual_exit": 0,
@@ -54,7 +54,7 @@
   {
     "step": "per-file-coverage",
     "argv": [
-      "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r1/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "scripts/check_coverage.py",
       "--src-dir",
       "witness_case",

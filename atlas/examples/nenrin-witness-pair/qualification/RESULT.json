@@ -33,7 +33,7 @@
     {
       "step": "lint",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "ruff",
         "check",
@@ -48,7 +48,7 @@
     {
       "step": "format",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "ruff",
         "format",
@@ -64,7 +64,7 @@
     {
       "step": "readme",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "scripts/readme-lint.py"
       ],
       "actual_exit": 0,
@@ -74,7 +74,7 @@
     {
       "step": "per-file-coverage",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "scripts/check_coverage.py",
         "--src-dir",
         "witness_case",
@@ -89,7 +89,7 @@
     {
       "step": "coverage-json",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "coverage",
         "json",
@@ -103,11 +103,11 @@
     {
       "step": "pair-a-a2a",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "witness_case.reader",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/a.api.json",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/a.key.json",
+        "<workdir>/fixtures/a.api.json",
+        "<workdir>/fixtures/a.key.json",
         "--record-sha256",
         "747ecd97635e104e75185212cfb70e3cc37310ea1f41966a818bfb5b5d57df15",
         "--key-document-sha256",
@@ -126,11 +126,11 @@
     {
       "step": "pair-b-a2a",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "witness_case.reader",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/b.api.json",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/b.key.json",
+        "<workdir>/fixtures/b.api.json",
+        "<workdir>/fixtures/b.key.json",
         "--record-sha256",
         "e1521f115d61116e3c4d7957903c12afe88617cff468403351f5cea432894b24",
         "--key-document-sha256",
@@ -149,11 +149,11 @@
     {
       "step": "pair-a-slash",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "witness_case.reader",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/a.api.json",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/a.key.json",
+        "<workdir>/fixtures/a.api.json",
+        "<workdir>/fixtures/a.key.json",
         "--record-sha256",
         "747ecd97635e104e75185212cfb70e3cc37310ea1f41966a818bfb5b5d57df15",
         "--key-document-sha256",
@@ -172,11 +172,11 @@
     {
       "step": "pair-b-slash",
       "argv": [
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "witness_case.reader",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/b.api.json",
-        "/home/gate/work/oel-nenrin-witness-reader-r1-nenrin-witness-r2/fixtures/b.key.json",
+        "<workdir>/fixtures/b.api.json",
+        "<workdir>/fixtures/b.key.json",
         "--record-sha256",
         "e1521f115d61116e3c4d7957903c12afe88617cff468403351f5cea432894b24",
         "--key-document-sha256",

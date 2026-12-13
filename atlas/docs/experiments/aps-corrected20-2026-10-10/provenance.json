@@ -32,16 +32,16 @@
     "step": {
       "name": "aps-independent-corrected20",
       "command": [
-        "/home/gate/work/atlas-lab-owned-atlas-aps20-oct10-normal-r1/.atlas-tools/aps-runtime/python-reader/bin/python",
+        "<workdir>/.atlas-tools/aps-runtime/python-reader/bin/python",
         "-I",
         "-B",
-        "/home/gate/work/atlas-lab-owned-atlas-aps20-oct10-normal-r1/lab-native-results/aps-source/read_corpus.py",
+        "<workdir>/lab-native-results/aps-source/read_corpus.py",
         "--fixture",
-        "/home/gate/work/atlas-lab-owned-atlas-aps20-oct10-normal-r1/lab-native-results/aps-source/inputs/corrected20/agent-passport-vectors-v2.json",
+        "<workdir>/lab-native-results/aps-source/inputs/corrected20/agent-passport-vectors-v2.json",
         "--output",
-        "/home/gate/work/atlas-lab-owned-atlas-aps20-oct10-normal-r1/lab-native-results/aps-independent-reader.json"
+        "<workdir>/lab-native-results/aps-independent-reader.json"
       ],
-      "cwd": "/home/gate/work/atlas-lab-owned-atlas-aps20-oct10-normal-r1",
+      "cwd": "<workdir>",
       "startedAt": "2026-10-10T23:46:37.609363+00:00",
       "completedAt": "2026-10-10T23:46:37.916397+00:00",
       "exit": 0

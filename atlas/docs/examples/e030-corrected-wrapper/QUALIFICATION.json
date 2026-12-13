@@ -51,7 +51,7 @@
     {
       "step": "inputs",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "scripts.fetch_inputs"
       ],
@@ -60,7 +60,7 @@
     {
       "step": "lint",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "ruff",
         "check",
@@ -74,7 +74,7 @@
     {
       "step": "format",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "ruff",
         "format",
@@ -89,7 +89,7 @@
     {
       "step": "readme",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "scripts/readme-lint.py"
       ],
       "actual_exit": 0
@@ -97,7 +97,7 @@
     {
       "step": "per-file-coverage",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "scripts/check_coverage.py",
         "--src-dir",
         "e030_case",
@@ -110,7 +110,7 @@
     {
       "step": "coverage-json",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "coverage",
         "json",
@@ -122,15 +122,15 @@
     {
       "step": "demonstration",
       "argv": [
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.venv/bin/python",
+        "<workdir>/.venv/bin/python",
         "-m",
         "e030_case.regression",
         "--operator",
         "Probity Codex / ordinary shared BoxPool author-run",
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.inputs/review",
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.inputs/aps",
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/.inputs/priorseal",
-        "/home/gate/work/oel-e030-wrapper-case-r1-e030-wrapper-r3/gate-results/demonstration"
+        "<workdir>/.inputs/review",
+        "<workdir>/.inputs/aps",
+        "<workdir>/.inputs/priorseal",
+        "<workdir>/gate-results/demonstration"
       ],
       "actual_exit": 0
     }
