@@ -6,161 +6,161 @@
   "selected_manifest_sha256": "a5b504629c539e0a4359a669e265a2cf3b4dcaef43451acec607b618368e7069",
   "selected_files": [
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/.gitignore",
+      "source": ".gitignore",
       "destination": "examples/nenrin-witness-pair/.gitignore",
       "bytes": 95,
       "sha256": "eac725bf4736ed32628e8c47e0b7a71104dc732e07158c02ff3bfa051923e6f4",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/AGENTS.md",
+      "source": "AGENTS.md",
       "destination": "examples/nenrin-witness-pair/AGENTS.md",
       "bytes": 705,
       "sha256": "e78605a305a15ac37009c4b05b41f5651e04b82ac304b45f22b19f94c69ab054",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/README.md",
+      "source": "README.md",
       "destination": "examples/nenrin-witness-pair/README.md",
       "bytes": 1405,
       "sha256": "b7289c53567d5271a0622426c64b7ffe92f6aa7b6d91cbbf3cbb843209d9a6e1",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/docs/INPUT-CONTRACT.md",
+      "source": "docs/INPUT-CONTRACT.md",
       "destination": "examples/nenrin-witness-pair/docs/INPUT-CONTRACT.md",
       "bytes": 3002,
       "sha256": "cc2c3326ba2a740a8cbcb14433b7754e98ba920d298f1df9c2e81f1cd2f80a8b",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/docs/QUALIFICATION.md",
+      "source": "docs/QUALIFICATION.md",
       "destination": "examples/nenrin-witness-pair/docs/QUALIFICATION.md",
       "bytes": 1937,
       "sha256": "2f9d87d20399dd7fad4761e9fad68126012f84533f7c7067206e49ecc1698367",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/docs/SOURCE-MAP.md",
+      "source": "docs/SOURCE-MAP.md",
       "destination": "examples/nenrin-witness-pair/docs/SOURCE-MAP.md",
       "bytes": 2670,
       "sha256": "953895ff8ad186d55d13e88f2dc0679c6005b1995f6e99d07ea390f09b78ef9a",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/a.api.json",
+      "source": "fixtures/a.api.json",
       "destination": "examples/nenrin-witness-pair/fixtures/a.api.json",
       "bytes": 8747,
       "sha256": "ceff4501242956b8fba637ed6c8571f4b3cfb188162bfc8d56e7a785d41a7cec",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/a.key.json",
+      "source": "fixtures/a.key.json",
       "destination": "examples/nenrin-witness-pair/fixtures/a.key.json",
       "bytes": 79,
       "sha256": "c2aeb7c14095aa8e22eeb6fea2d7d8975ba77db87825a25738155ff77f0bf609",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/b.api.json",
+      "source": "fixtures/b.api.json",
       "destination": "examples/nenrin-witness-pair/fixtures/b.api.json",
       "bytes": 8607,
       "sha256": "491e8e927f94d6c8fb5db79ca63c8029b5debbaf05182fdd729f41c41daedc2a",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/b.key.json",
+      "source": "fixtures/b.key.json",
       "destination": "examples/nenrin-witness-pair/fixtures/b.key.json",
       "bytes": 74,
       "sha256": "cb761905d8a2af4145c62e453fa8c65a4c9bb616ecbf727f4aacddb1f65131f2",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/ledger73.ots",
+      "source": "fixtures/ledger73.ots",
       "destination": "examples/nenrin-witness-pair/fixtures/ledger73.ots",
       "bytes": 1599,
       "sha256": "a425332429d9cda7ba9ed5030d3df11bad951def96a23c84601587c1db273f93",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/fixtures/pins.json",
+      "source": "fixtures/pins.json",
       "destination": "examples/nenrin-witness-pair/fixtures/pins.json",
       "bytes": 934,
       "sha256": "4452245cbd4dfbf0f3c18b83e7485c09325eb70d03f3e4b63a42e82592260287",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/pyproject.toml",
+      "source": "pyproject.toml",
       "destination": "examples/nenrin-witness-pair/pyproject.toml",
       "bytes": 539,
       "sha256": "804e0b01bbaef68ab1df5132a23fa89ddbd985625ac1f280041d3a8ac9b7a86d",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/scripts/check_coverage.py",
+      "source": "scripts/check_coverage.py",
       "destination": "examples/nenrin-witness-pair/scripts/check_coverage.py",
       "bytes": 12896,
       "sha256": "0d1d575245b51762de8fb1cc23251816a1d2808c0b44846334981fcfceebaae9",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/scripts/qualify.py",
+      "source": "scripts/qualify.py",
       "destination": "examples/nenrin-witness-pair/scripts/qualify.py",
       "bytes": 4003,
       "sha256": "aa84faf22dfe989997e2efa958c490cb68ddf0fa75115f5bad49cb12e7c8eefe",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/scripts/readme-lint.py",
+      "source": "scripts/readme-lint.py",
       "destination": "examples/nenrin-witness-pair/scripts/readme-lint.py",
       "bytes": 5146,
       "sha256": "ce6f7082503ea7b948d0306e125ad3d9c5e9e3ee5d1d7b47c8a054a266b169a8",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/scripts/run-gate.sh",
+      "source": "scripts/run-gate.sh",
       "destination": "examples/nenrin-witness-pair/scripts/run-gate.sh",
       "bytes": 88,
       "sha256": "d75b5e678e90feadc909f932003bd7b4e03f6d68240ddb7582d5f2f57d9e128b",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/tests/test_io.py",
+      "source": "tests/test_io.py",
       "destination": "examples/nenrin-witness-pair/tests/test_io.py",
       "bytes": 3310,
       "sha256": "d54a45702b2d10584af29feb303e906265d1ae0c1e98c743122f35c79301da99",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/tests/test_reader.py",
+      "source": "tests/test_reader.py",
       "destination": "examples/nenrin-witness-pair/tests/test_reader.py",
       "bytes": 11058,
       "sha256": "44e74bdd64f9e3d6499e0dbafaea25b30dd075b50e97833f3645e89db03f16a7",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/uv.lock",
+      "source": "uv.lock",
       "destination": "examples/nenrin-witness-pair/uv.lock",
       "bytes": 88935,
       "sha256": "c7132b30315b3bb58a77c5161fb13e891b09d83b0a19190f5bacbcce4aee4af6",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/witness_case/__init__.py",
+      "source": "witness_case/__init__.py",
       "destination": "examples/nenrin-witness-pair/witness_case/__init__.py",
       "bytes": 75,
       "sha256": "2bd3c755bb5640e5278b6ace036f77f5fe92d775b96facc9bf6eb971c4812326",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/witness_case/io.py",
+      "source": "witness_case/io.py",
       "destination": "examples/nenrin-witness-pair/witness_case/io.py",
       "bytes": 4132,
       "sha256": "78aabe72a6e3cfc61115befbb5da79fc6e8631f3977082e35c22877c85d8091b",
       "kind": "source"
     },
     {
-      "source": "execution/oel-nenrin-witness-reader-r1/witness_case/reader.py",
+      "source": "witness_case/reader.py",
       "destination": "examples/nenrin-witness-pair/witness_case/reader.py",
       "bytes": 11832,
       "sha256": "1478d9fd1d72dc1c5d5cf14d1355d5b2c7df653f0c4ee5eddf4afb4eb43f17a1",
@@ -273,5 +273,26 @@
     "public_sender": "root",
     "independent_run_of_new_reader": "not established"
   },
-  "trust_scope": "Exact canonical record bytes, signatures under separately pinned current local witness keys, exact requested URL and true/false/null assertion retention. No new endpoint walk, card/response correctness check, historical key ownership, OpenTimestamps validation or affiliation-independent observation."
+  "trust_scope": "Exact canonical record bytes, signatures under separately pinned current local witness keys, exact requested URL and true/false/null assertion retention. No new endpoint walk, card/response correctness check, historical key ownership, OpenTimestamps validation or affiliation-independent observation.",
+  "retained_record_adaptations": {
+    "examples/nenrin-witness-pair/qualification/RESULT.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "original_sha256": "a62d69efa2ffd811703bae0df6daf8e01502eb2fa1fe3ff1f37f0bb5b8d1bd39",
+      "integrated_sha256": "081de07ac9e70668348bf495ae7de35a815b29ab23dc3f74cd9b537d90d325f1",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "examples/nenrin-witness-pair/qualification/steps.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "original_sha256": "9835db60d7b52a690d003faf9b1774b068f31afe6b80edf7db052505ccaf641b",
+      "integrated_sha256": "76eb34e9ac5ac55678edbcbb9642e248162747df6daa825a3e4e5d3fc4595eda",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "examples/nenrin-witness-pair/qualification/original-r1/steps.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "original_sha256": "40cb6f0166e9449bf7b8b2a9bc6e9bc28705808810e2bc05a48e7b085c0b4dd5",
+      "integrated_sha256": "499567e0df35f465ee6d0e54899bc876e9ebaec194580086b15b329c01ca97f0",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "qualifies": "`all32_selected_files_copied_byte_exact_before_instruction_adaptation` and `selected_manifest_sha256` describe the copy from the preparation. The three receipts listed here were adapted after that copy, and the `sha256` and `bytes` given for them in `selected_files` and `original_r1_adverse_receipts` are the adapted bytes. Each `source` is relative to the reader's own directory."
+  }
 }
