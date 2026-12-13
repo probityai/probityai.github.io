@@ -11,7 +11,7 @@
   {
     "step": "lint",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "ruff",
       "check",
@@ -24,7 +24,7 @@
   {
     "step": "format",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "ruff",
       "format",
@@ -38,7 +38,7 @@
   {
     "step": "readme",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "scripts/readme-lint.py"
     ],
     "exit": 0
@@ -46,7 +46,7 @@
   {
     "step": "tests",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "pytest",
       "--junitxml=gate-results/tests.xml"
@@ -56,7 +56,7 @@
   {
     "step": "per-file-coverage",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "scripts/check_coverage.py",
       "--src-dir",
       "sql_illustration",
@@ -69,7 +69,7 @@
   {
     "step": "coverage-json",
     "argv": [
-      "/home/gate/work/oel-sql-native-case-r1-sql-illustration-r3-20261009/.venv/bin/python",
+      "<workdir>/.venv/bin/python",
       "-m",
       "coverage",
       "json",
