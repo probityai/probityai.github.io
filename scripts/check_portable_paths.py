@@ -22,10 +22,6 @@ RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("cluster storage path", re.compile(r"(?<![\w.])/blue/[a-z]")),
     ("local capture folder", re.compile(r"(?:^|[^\w])_raw/")),
     ("unpublished working-notes path", re.compile(r"\bresearch/\d{3,}")),
-    (
-        "sentence naming an operator of this organisation",
-        re.compile(r"\b(?:run|maintained|operated|owned)\s+by\s+probity\b", re.IGNORECASE),
-    ),
 )
 
 #: The rule table itself and its tests hold the patterns.

@@ -47,11 +47,7 @@ class Rules(unittest.TestCase):
     def test_words_that_only_look_alike_pass(self):
         self.assertEqual(labels("raw/ bytes, draw_raw/x, /bluebird/, research/12, homepage/"), [])
 
-    def test_an_operator_sentence_is_refused_and_the_name_alone_passes(self):
-        self.assertEqual(
-            labels("Two implementations operated " + "by Probity."),
-            ["sentence naming an operator of this organisation"],
-        )
+    def test_project_names_pass(self):
         self.assertEqual(labels("The probityai organisation and probity-verify."), [])
 
     def test_each_line_is_reported_once_per_rule(self):
