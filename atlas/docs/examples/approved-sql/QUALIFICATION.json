@@ -165,5 +165,20 @@
     "controls_status": "prepared; separate Atlas integration gate required",
     "original_receipts": "qualification/",
     "source_semantics_changed": false
+  },
+  "retained_record_adaptations": {
+    "qualification/steps.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "original_sha256": "ac9e3eedea69ce5bcbc6a38e02aa233adea41544b1127a2c9ada0c1dc8fe0f00",
+      "atlas_sha256": "f43f2187463ee19b8730ab3f9ec36e55d831384cdfffb53c6a3046b41d5f9775",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "qualification/tests.stdout": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "original_sha256": "64704dc2bf469f97ca4b7365a606d78ca956858e5e64bb3b26003b9a8f784154",
+      "atlas_sha256": "c8df1957d5b9b1dd5718c4a562aba4bc57b66bc8e78b9f8d6ad10151cd2355d3",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "qualifies": "`integration` says the original R3 receipts remain unchanged; that holds for every receipt except the two listed here, which differ from the originals only as each change says."
   }
 }
