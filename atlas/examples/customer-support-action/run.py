@@ -463,7 +463,7 @@ def run(args: argparse.Namespace, output: Path) -> dict:
         "verify": answers, "independent_reader": go, "portable_replay": packets,
         "binding_controls": controls,
         "limits": ["Author-created public fixtures and synthetic advisory reports.",
-                   "Two implementations operated by Probity; expected outputs were available.",
+                   "Both implementations come from this suite's authors; expected outputs were available.",
                    "Selected authority and consumed-grant snapshots are supplied trust roots.",
                    "No source authentication, atomic grant consumption or live email effect."],
     }
