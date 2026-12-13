@@ -8064,6 +8064,57 @@
     },
     {
       "id": "aps-corrected20-2026-10-10",
+      "retainedRecordAdaptations": [
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/job-runtime-provenance.json",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "c1c557a9307794e776224521ae4b0769d9b8bf51567e432b7a8a73469dabf07b",
+          "atlasSha256": "875a2c94b0c9a788ae9c28d8892e595d48da1a90dc8b65e645b3744d97d98da7",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/original-native-result.json",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "731f42c819ef24f4691f5abfaae6baef17e8a71433edd076d7d8bb756647ef3d",
+          "atlasSha256": "81a52bffa96412a476ac0e420d5cfd2078f42cbba8d14e5029b0700ba7aa4e93",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/provenance.json",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "fae84df0376e94fec2ddc8e96a9b7fb219a5fc09e874bb1b13faf948e4becbcc",
+          "atlasSha256": "60fc660a9d2c6c51fd754a0d882928f62d105b823652a8a792e389a7d720195f",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/sdk-348.stderr",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "d570f1365339472ad7ed7fc173661a8ef492a21d0aff9c81dc371b5356d1b4ce",
+          "atlasSha256": "b8e72077484bae001df5798f2b3c141812f1ea5db8b4aace1a0f77d7cd283685",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/sdk-c31.stderr",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "50188c2caf8bdd4f44d09c5cb960b607aaf29041bd575294d51f80ecc1a927aa",
+          "atlasSha256": "b9041d338e7adc00432b6446de9ea290c211301862c5f72e548f7499bdf3fc45",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/sdk-source-after.json",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "5181e8a70b6bba5d744b6691de8bb1c05e34077a9c2e1fbb982de656fe7327c4",
+          "atlasSha256": "ed5ee45bbb1bead46a904ed2ef099cc5158214b6a05d3ec498911b2df0ce33be",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        },
+        {
+          "path": "../experiments/aps-corrected20-2026-10-10/sdk-source-before.json",
+          "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+          "originalSha256": "e27ea476542d802fd32df0391efcc0f18d683c09084aebaaec6935121bae1e3d",
+          "atlasSha256": "48189df967a00e1aad1ce2fa9a04fc355031ff4514ab23fc4cd25bcd1424efde",
+          "originalPreservedIn": "Not published; identified by its SHA-256 above"
+        }
+      ],
       "atlasRevision": "3cb950429c35a66ea57e4ea04360d11ca39fbb4f",
       "sourceRevision": "407ca2d5ad10c846860ad1b6faafc971ae9690e5",
       "readerRevision": "sha256:1d9b8fc840a974796b2098d367e37599cbce4d7455186bbeeeb7f3879c873bda",

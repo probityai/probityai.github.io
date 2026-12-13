@@ -147,5 +147,20 @@
       "atlas_sha256": "2daacc6ad5bf6b703a5d3e8e78b391f3265554da1c9817fd2dc1f7449664f4b2",
       "original_preserved_in": "Preparation commit42089b93ab2b3ab5ba53752733587c7bf5cca15b and its independently preserved source bundle"
     }
+  },
+  "retained_record_adaptations": {
+    "QUALIFICATION.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "preparation_sha256": "0c7a1e47ba7fc8e123ff2a56b1338e787625b9b49c2e97d550195ff2a1c46b30",
+      "atlas_sha256": "4e086e114650ad3718debbf90f2b52f64d588db51dded858c8d206dc730e76ce",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "qualification/steps.json": {
+      "change": "The absolute working directory of the machine that ran the job is written as `<workdir>`, and that machine's home directory as `<home>/`; no other byte differs. The original names one machine's private paths, so it is not published.",
+      "preparation_sha256": "d1099b8978f3697b983d710ec139ab809903c9691ac72c60332c7ddb44085e46",
+      "atlas_sha256": "4c16ff2109e2e4865d5a220ad008d1c6404ad7a3c12dbcd786fafd470c7d8ddb",
+      "original_preserved_in": "Not published; identified by its SHA-256 above"
+    },
+    "qualifies": "`all_receipt_matches` and `receipt_matches` in QUALIFICATION.json compared the preparation's receipts with the run; the Atlas copies of QUALIFICATION.json and qualification/steps.json differ from the preparation's bytes only as each change says."
   }
 }
