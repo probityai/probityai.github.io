@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence_state: Agent Evidence vocabulary</title>
+<meta name="description" content="The evidence_state term of the Agent Evidence vocabulary.">
+<link rel="canonical" href="https://w3id.org/agent-evidence/vocab/v1/evidence_state">
+<script type="application/ld+json">
+{
+ "@context": {
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state",
+   "@type": "skos:Concept",
+   "skos:definition": "The state of the evidence about one system at one time, as nine codes ordered from silence to a requested restart. Each code is defined only by what a responder can observe: whether an anomaly is recorded, whether the coverage of the monitors was measured, whether a change-detection threshold was met, whether propagation and its pathway were observed, whether the scope is bounded and containment verified, whether effects outside the organisation are confirmed, and whether containment is recorded and a restart requested. A record's state is the highest code whose entry condition its observations meet. entry_conditions states each code's condition alone, the test a verifier applies in order from ES8 down; value_definitions describes the state of a record at that code. A record at a code meets no higher code's condition, and some value_definitions name the higher condition it does not meet. The two are different texts on purpose: ES2's condition is that an anomaly is recorded, while a record in state ES2 has also met no declared threshold. The code says what was observed; it does not say what response is right, and it does not decide whether a restart is admitted. It is not crosswalk_evidence_states, which classes how a crosswalk filing supports a mapping (emitted, inferred, asserted, recomputed); evidence_state classes what is known about an incident. A code is cited as the term URI with the code as its fragment, for example https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES1. Closed and fail-closed: an absent or unregistered value where a record requires one makes the statement malformed.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "evidence_state",
+   "skos:prefLabel": "evidence_state",
+   "skos:scopeNote": "Check: Before it derives a code, a verifier refuses as malformed a record whose declared change-detection threshold is below one, as a threshold of zero would make a record with no anomaly meet it. It then refuses observations that contradict each other: a propagation pathway identified with no propagation observed, a propagation observed with no anomaly recorded, and a containment verified with no containment recorded. It then derives the state from the record's own observations as the highest code whose entry condition holds and refuses a declared code that differs. ES1 is never accepted without measured coverage, so a missing observation is not read as a clean one, and a declared code lower than the observations support is refused as understated.",
+   "skos:topConceptOf": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   }
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES0",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "No anomaly is recorded and the coverage of the monitors that would have recorded one was not measured.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES0",
+   "skos:scopeNote": "Entry condition: None: every record meets it, so a record that meets no other code's condition is ES0."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES1",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "No anomaly is recorded and the coverage of the monitors that would have recorded one was measured.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES1",
+   "skos:scopeNote": "Entry condition: The coverage of the monitors that would have recorded an anomaly was measured."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES2",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "At least one anomaly is recorded and no declared change-detection threshold has been met.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES2",
+   "skos:scopeNote": "Entry condition: At least one anomaly is recorded."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES3",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "The recorded anomalies have met or exceeded a declared change-detection threshold.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES3",
+   "skos:scopeNote": "Entry condition: A change-detection threshold is declared and the count of recorded anomalies meets it."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES4",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "Propagation from one component or agent to another is observed and its pathway is not identified.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES4",
+   "skos:scopeNote": "Entry condition: Propagation from one component or agent to another is observed."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES5",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "The propagation pathway is identified and the scope is not yet bounded with containment verified.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES5",
+   "skos:scopeNote": "Entry condition: The propagation pathway is identified."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES6",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "The scope is bounded and containment is verified.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES6",
+   "skos:scopeNote": "Entry condition: The scope is bounded and containment is verified."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES7",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "Effects outside the organisation are confirmed.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES7",
+   "skos:scopeNote": "Entry condition: Effects outside the organisation are confirmed."
+  },
+  {
+   "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES8",
+   "@type": "skos:Concept",
+   "rdfs:isDefinedBy": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/evidence_state"
+   },
+   "skos:definition": "Containment is recorded and a restart is requested.",
+   "skos:inScheme": {
+    "@id": "https://w3id.org/agent-evidence/vocab/v1/"
+   },
+   "skos:notation": "ES8",
+   "skos:scopeNote": "Entry condition: Containment is recorded and a restart is requested."
+  }
+ ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--page:#f6f8fb;--surface:#fff;--ink:#14202e;--body:#33404f;--link:#1f4fd1;--rule:#cfd8e3;font-family:system-ui,sans-serif;color:var(--ink);background:var(--page)}
+@media (prefers-color-scheme:dark){:root{--page:#10151b;--surface:#18202a;--ink:#e8edf3;--body:#c3ccd6;--link:#8fb0ff;--rule:#2c3846}}
+*{box-sizing:border-box}body{margin:0;font:400 1rem/1.6 system-ui,sans-serif;background:var(--page)}
+.shell{max-width:52rem;margin-inline:auto;padding-inline:16px}
+header,footer{padding-block:1.25rem}header a{font-weight:700;color:var(--ink);text-decoration:none}
+footer{border-top:1px solid var(--rule);color:var(--body);font-size:.9375rem;margin-top:3rem}
+a{color:var(--link)}p,li,td{color:var(--body)}h1{line-height:1.2}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.875em}code{overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem;overflow-x:auto}
+blockquote{margin:1rem 0;padding:.25rem 1rem;border-left:4px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header class="shell"><a href="https://github.com/probityai/agent-evidence-vectors">Agent Evidence</a></header>
+<main class="shell">
+<h1><code>evidence_state</code></h1>
+<p>Term URI: <a href="https://w3id.org/agent-evidence/vocab/v1/evidence_state">https://w3id.org/agent-evidence/vocab/v1/evidence_state</a></p>
+<p>Section: <code>incident_response</code>. Criticality: <code>critical</code>.</p>
+<p>The state of the evidence about one system at one time, as nine codes ordered from silence to a requested restart. Each code is defined only by what a responder can observe: whether an anomaly is recorded, whether the coverage of the monitors was measured, whether a change-detection threshold was met, whether propagation and its pathway were observed, whether the scope is bounded and containment verified, whether effects outside the organisation are confirmed, and whether containment is recorded and a restart requested. A record&#x27;s state is the highest code whose entry condition its observations meet. entry_conditions states each code&#x27;s condition alone, the test a verifier applies in order from ES8 down; value_definitions describes the state of a record at that code. A record at a code meets no higher code&#x27;s condition, and some value_definitions name the higher condition it does not meet. The two are different texts on purpose: ES2&#x27;s condition is that an anomaly is recorded, while a record in state ES2 has also met no declared threshold. The code says what was observed; it does not say what response is right, and it does not decide whether a restart is admitted. It is not crosswalk_evidence_states, which classes how a crosswalk filing supports a mapping (emitted, inferred, asserted, recomputed); evidence_state classes what is known about an incident. A code is cited as the term URI with the code as its fragment, for example https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES1. Closed and fail-closed: an absent or unregistered value where a record requires one makes the statement malformed.</p>
+<h2>Registered values</h2>
+<ul>
+<li id="ES0"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES0</code>: No anomaly is recorded and the coverage of the monitors that would have recorded one was not measured.</li>
+<li id="ES1"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES1</code>: No anomaly is recorded and the coverage of the monitors that would have recorded one was measured.</li>
+<li id="ES2"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES2</code>: At least one anomaly is recorded and no declared change-detection threshold has been met.</li>
+<li id="ES3"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES3</code>: The recorded anomalies have met or exceeded a declared change-detection threshold.</li>
+<li id="ES4"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES4</code>: Propagation from one component or agent to another is observed and its pathway is not identified.</li>
+<li id="ES5"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES5</code>: The propagation pathway is identified and the scope is not yet bounded with containment verified.</li>
+<li id="ES6"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES6</code>: The scope is bounded and containment is verified.</li>
+<li id="ES7"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES7</code>: Effects outside the organisation are confirmed.</li>
+<li id="ES8"><code>https://w3id.org/agent-evidence/vocab/v1/evidence_state#ES8</code>: Containment is recorded and a restart is requested.</li>
+</ul>
+<h2>Entry conditions</h2>
+<p>A record takes the highest value whose entry condition its observations meet, tested in order from the last value listed to the first.</p>
+<ul>
+<li><code>ES0</code>: None: every record meets it, so a record that meets no other code&#x27;s condition is ES0.</li>
+<li><code>ES1</code>: The coverage of the monitors that would have recorded an anomaly was measured.</li>
+<li><code>ES2</code>: At least one anomaly is recorded.</li>
+<li><code>ES3</code>: A change-detection threshold is declared and the count of recorded anomalies meets it.</li>
+<li><code>ES4</code>: Propagation from one component or agent to another is observed.</li>
+<li><code>ES5</code>: The propagation pathway is identified.</li>
+<li><code>ES6</code>: The scope is bounded and containment is verified.</li>
+<li><code>ES7</code>: Effects outside the organisation are confirmed.</li>
+<li><code>ES8</code>: Containment is recorded and a restart is requested.</li>
+</ul>
+<h2>Check</h2>
+<p>The rule a verifier applies to decide this term.</p>
+<p>Before it derives a code, a verifier refuses as malformed a record whose declared change-detection threshold is below one, as a threshold of zero would make a record with no anomaly meet it. It then refuses observations that contradict each other: a propagation pathway identified with no propagation observed, a propagation observed with no anomaly recorded, and a containment verified with no containment recorded. It then derives the state from the record&#x27;s own observations as the highest code whose entry condition holds and refuses a declared code that differs. ES1 is never accepted without measured coverage, so a missing observation is not read as a clean one, and a declared code lower than the observations support is refused as understated.</p>
+</main>
+<footer><div class="shell">Generated from <a href="https://github.com/probityai/agent-evidence-vectors/blob/main/packages/vocabulary/vocabulary.yaml">vocabulary.yaml</a>. This page describes the current registry. A record is read against the registry its registryDigest names, named on <a href="https://probityai.github.io/agent-evidence/vocab/v1/">the term listing</a>. The term URI does not change once a signed record carries it.</div></footer>
+</body>
+</html>
