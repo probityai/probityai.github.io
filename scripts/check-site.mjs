@@ -26,8 +26,9 @@ const tasks = [
   ['Test a verifier', 'https://probityai.org/agent-evidence-vectors/start.html'],
   ['Replay an evidence decision', 'https://probityai.org/agent-evidence-atlas/replay-an-evidence-decision.html'],
   ['Choose a component', 'https://probityai.org/agent-evidence-atlas/start.html'],
-  ['Inspect or contribute a run', 'https://probityai.org/agent-evidence-atlas/lab.html'],
+  ['See past runs or add yours', 'https://probityai.org/agent-evidence-atlas/lab.html'],
 ];
+const linksBeforeTasks = `[...document.querySelectorAll('main a')].findIndex(a => a.textContent === ${JSON.stringify(tasks[0][0])})`;
 const receipt = { schema: 'probity-root-site-browser-check/v1', valid: false,
   scope: 'Author browser checks; no unfamiliar-human result, corpus execution or outside adoption.',
   tasks: [], viewports: [], network: [] };
@@ -313,6 +314,10 @@ try {
     await key('Enter', 13);
     assert.equal(await evaluate('document.activeElement.tagName'), 'MAIN', 'Skip link must move focus to main');
     const links = [];
+    // The tools come first; each of their links takes one Tab before the first task.
+    const before = await evaluate(linksBeforeTasks);
+    assert(before >= 9, 'The page must lead to each tool before the longer tasks');
+    for (let tab = 0; tab < before; tab++) await key('Tab', 9);
     for (const [label, href] of tasks) {
       await key('Tab', 9);
       const item = await focus();
@@ -340,7 +345,8 @@ try {
     // from a fresh navigation; the keyboard path itself is asserted again on every attempt.
     for (let attempt = 1; ; attempt++) {
       await navigate(local); await key('Tab', 9); await key('Enter', 13);
-      for (let tab = 0; tab <= index; tab++) await key('Tab', 9);
+      const before = await evaluate(linksBeforeTasks);
+      for (let tab = 0; tab <= before + index; tab++) await key('Tab', 9);
       assert.equal((await focus()).text, label);
       await key('Enter', 13);
       try {

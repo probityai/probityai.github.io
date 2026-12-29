@@ -63,7 +63,7 @@ E6 commands in `src/experiments.md`. It requires the exact source blobs, Python
 tampering and a second admission. The result remains an author-produced
 same-operator PEER/artifact fixture.
 
-The [Open Evidence Lab](https://probityai.github.io/agent-evidence-atlas/lab.html)
+The [Open Evidence Lab](https://probityai.org/agent-evidence-atlas/lab.html)
 accepts pinned run submissions through the repository's evidence-run issue form
 and corrections through the evidence-correction form. Its initial E6 record
 retains the fixture's limits. Host-project CI dependence and independently

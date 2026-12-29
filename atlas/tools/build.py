@@ -43,7 +43,7 @@ SRC = ROOT / "src"
 OUT = ROOT / "docs"
 TEMPLATE = ROOT / "tools" / "template.html"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-BASE_URL = "https://probityai.github.io/agent-evidence-atlas/"
+BASE_URL = "https://probityai.org/agent-evidence-atlas/"
 SITE_NAME = "Agent Evidence Conformance Board"
 
 # Navigation order and labels. A page appears only when it is built.

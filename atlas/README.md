@@ -4,7 +4,7 @@
 
 Find a Probity tool, inspect retained runs, or compare agent assurance mechanisms.
 
-[Choose a project](https://probityai.github.io/agent-evidence-atlas/start.html) for evidence terms, conformance tests, observation, verification or admission policy. The [Open Evidence Lab](https://probityai.github.io/agent-evidence-atlas/lab.html) holds replayable runs and accepts results and corrections.
+[Choose a project](https://probityai.org/agent-evidence-atlas/start.html) for evidence terms, conformance tests, observation, verification or admission policy. The [Open Evidence Lab](https://probityai.org/agent-evidence-atlas/lab.html) holds replayable runs and accepts results and corrections.
 
 ## Quick start
 
@@ -26,13 +26,13 @@ The checker validates artifact hashes and measured fields before emitting the re
 | Page | Read it for |
 | --- | --- |
 | [Start a project](https://github.com/new?template_name=evidence-starter&template_owner=probityai) | A template with the packages pinned and the conformance Action in CI |
-| [Choose a project](https://probityai.github.io/agent-evidence-atlas/start.html) | A tool for your task and its pinned quickstart |
-| [Assurance atlas](https://probityai.github.io/agent-evidence-atlas/atlas.html) | Mechanisms, projects and evidence boundaries |
-| [Open Evidence Lab](https://probityai.github.io/agent-evidence-atlas/lab.html) | Retained runs, submissions and corrections |
-| [Claim status](https://probityai.github.io/agent-evidence-atlas/status.html) | What stands, on what evidence, and the open cells |
-| [Automation](https://probityai.github.io/agent-evidence-atlas/automation.html) | Catalog lookups and run records |
+| [Choose a project](https://probityai.org/agent-evidence-atlas/start.html) | A tool for your task and its pinned quickstart |
+| [Assurance atlas](https://probityai.org/agent-evidence-atlas/atlas.html) | Mechanisms, projects and evidence boundaries |
+| [Open Evidence Lab](https://probityai.org/agent-evidence-atlas/lab.html) | Retained runs, submissions and corrections |
+| [Claim status](https://probityai.org/agent-evidence-atlas/status.html) | What stands, on what evidence, and the open cells |
+| [Automation](https://probityai.org/agent-evidence-atlas/automation.html) | Catalog lookups and run records |
 | [Claim ledger](CLAIMS.md) | Sources and re-derive commands |
-| <a name="what-is-here"></a><a name="release-rule"></a><a name="re-derive-and-build"></a>[Repository guide](https://probityai.github.io/agent-evidence-atlas/repository.html) | Files, checks and release rules |
+| <a name="what-is-here"></a><a name="release-rule"></a><a name="re-derive-and-build"></a>[Repository guide](https://probityai.org/agent-evidence-atlas/repository.html) | Files, checks and release rules |
 
 <a name="the-public-code-the-framework-uses"></a><a name="status"></a>Project names, source pins and statuses live in [data/catalog.json](data/catalog.json). The build emits [llms.txt](llms.txt), the public catalog and a readable Markdown mirror of each page. Each artifact keeps its release state in [data/versions.toml](data/versions.toml).
 

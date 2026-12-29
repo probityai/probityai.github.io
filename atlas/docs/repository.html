@@ -6,9 +6,9 @@
   <meta name="author" content="Sankalp Gilda" />
   <meta name="description" content="Where each part of the atlas lives, how an artifact is released, and how to re-derive the claim ledger and rebuild the site." />
   <title>Working in the repository - Agent Evidence Conformance Board</title>
-  <link rel="canonical" href="https://probityai.github.io/agent-evidence-atlas/repository.html" />
-  <link rel="alternate" type="text/markdown" href="https://probityai.github.io/agent-evidence-atlas/repository.md" />
-  <link rel="describedby" href="https://probityai.github.io/agent-evidence-atlas/llms.txt" />
+  <link rel="canonical" href="https://probityai.org/agent-evidence-atlas/repository.html" />
+  <link rel="alternate" type="text/markdown" href="https://probityai.org/agent-evidence-atlas/repository.md" />
+  <link rel="describedby" href="https://probityai.org/agent-evidence-atlas/llms.txt" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
@@ -121,7 +121,7 @@
 <p>Current component navigation uses the reviewed README pins in the catalog. Historical source rows, Lab records and retained experiment bytes keep their original pins and scopes.</p>
 <p>A read that fails is printed as <code>UNREAD</code> with its reason and is never counted as unchanged. GitHub’s unauthenticated API allows 60 requests an hour, which covers one run; set <code>GITHUB_TOKEN</code> to raise the limit.</p>
 <p>The <code>observer-admission</code> CI job checks the original pinned observer demo and the retained signed bundle on every push and pull request. Reproduce it using the E6 commands in <code>src/experiments.md</code>. It requires the exact source blobs, Python 3.12.14 and cryptography 46.0.7, and refuses changed authority, signed-claim tampering and a second admission. The result remains an author-produced same-operator PEER/artifact fixture.</p>
-<p>The <a href="https://probityai.github.io/agent-evidence-atlas/lab.html">Open Evidence Lab</a> accepts pinned run submissions through the repository’s evidence-run issue form and corrections through the evidence-correction form. Its initial E6 record retains the fixture’s limits. Host-project CI dependence and independently operated witnesses are separate evidence claims; listing a record supplies no membership or endorsement. Run <code>python3 tools/check_lab.py</code> to check its local integrity and measured-field bindings.</p>
+<p>The <a href="https://probityai.org/agent-evidence-atlas/lab.html">Open Evidence Lab</a> accepts pinned run submissions through the repository’s evidence-run issue form and corrections through the evidence-correction form. Its initial E6 record retains the fixture’s limits. Host-project CI dependence and independently operated witnesses are separate evidence claims; listing a record supplies no membership or endorsement. Run <code>python3 tools/check_lab.py</code> to check its local integrity and measured-field bindings.</p>
 </main>
 <footer class="site">
   <p>Every number on this site has a source, a read time and a re-derive command in the <a href="claims.html">claim ledger</a>. Site version 0.6-draft, 2026-10-01. <a href="versions.html#documentation-revisions">Page revisions</a>.</p>
