@@ -61,7 +61,7 @@ def test_downloads_keep_release_identity_while_live_badges_use_current_registry(
 
 
 @pytest.mark.parametrize("change, message", [
-    ({"registry": "npm"}, "known registry"),
+    ({"registry": "unknown"}, "known registry"),
     ({"package": "../../foreign"}, "released package identity"),
     ({"kind": "source-tag"}, "released package identity"),
     ({"install_anchor": "install\" onclick=\"bad"}, "anchor is invalid"),

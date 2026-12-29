@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://probityai.org/sitemap-org.xml
 Sitemap: https://probityai.github.io/sitemap.xml
 Sitemap: https://probityai.github.io/agent-evidence-vectors/sitemap.xml
