@@ -28,6 +28,8 @@ FORBIDDEN = re.compile(
 )
 SAFE_TEXT = re.compile(r"[A-Za-z0-9 .,:;()'/-]+\Z")
 SAFE_PATH = re.compile(r"[A-Za-z0-9._/-]+\Z")
+_NPM_PART = r"[a-z0-9][a-z0-9._-]*"
+_NPM_PACKAGE = re.compile(rf"(?:@{_NPM_PART}/)?{_NPM_PART}")
 # A project's README may live in an approved repository other than the one that
 # names the project: a package moved into a monorepo keeps its record and its ID.
 SOURCE_README = re.compile(
@@ -199,6 +201,30 @@ def check_public_text(value: str) -> None:
         fail("Public text must be plain ASCII without embedded links")
 
 
+def valid_npm_package(name: str) -> bool:
+    """Accept one lowercase package or one scoped pair, without URL escapes.
+
+    The Atlas supports a conservative subset of npm names. A scope separator
+    is valid only inside a package field, never as a general text exception.
+    """
+    return (
+        len(name) <= 214
+        and _NPM_PACKAGE.fullmatch(name) is not None
+        and name not in {"node_modules", "favicon.ico"}
+        and not FORBIDDEN.search(name)
+    )
+
+
+def check_package_name(name: str) -> None:
+    """Admit package punctuation only in the reviewed package list."""
+    if name.startswith("@"):
+        if not valid_npm_package(name):
+            fail("Invalid scoped npm package in public catalog")
+        return
+    if not re.fullmatch(_NPM_PART, name) or FORBIDDEN.search(name):
+        fail("Invalid package name in public catalog")
+
+
 def check_public_record(record: dict[str, Any], approved: set[str]) -> None:
     """Check public fields; notes and extensions are opaque and never rendered."""
     if record["publication"] != "public":
@@ -207,7 +233,7 @@ def check_public_record(record: dict[str, Any], approved: set[str]) -> None:
     for field in TEXT_FIELDS:
         check_public_text(record[field])
     for package in record.get("packages", []):
-        check_public_text(package)
+        check_package_name(package)
     check_record_urls(record, approved)
 
 
