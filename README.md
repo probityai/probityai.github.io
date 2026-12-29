@@ -1,6 +1,6 @@
 # probityai.github.io
 
-The public site of the Probity AI organization on GitHub Pages: the landing page, the Atlas of agent assurance mechanisms and the pages the conformance tools publish.
+The public site of the probityai organization on GitHub Pages: the landing page, the Atlas of agent assurance mechanisms and the pages the conformance tools publish.
 
 For people choosing an agent-evidence tool, reading a retained run, or following a persistent link into the predicate and vocabulary pages.
 

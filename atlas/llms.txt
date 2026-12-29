@@ -1,4 +1,4 @@
-# Probity AI
+# probityai
 
 > Tools and run records for checking claims about agent actions.
 

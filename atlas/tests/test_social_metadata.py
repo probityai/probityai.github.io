@@ -56,7 +56,7 @@ def asset(tmp_path):
 def render(text, root, published=None):
     return social_metadata.render(
         text, root, {IMAGE: IMAGE} if published is None else published,
-        BASE, BASE + "guide.html", "Probity AI",
+        BASE, BASE + "guide.html", "probityai",
     )
 
 

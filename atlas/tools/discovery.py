@@ -416,7 +416,7 @@ def llms_index(public: dict[str, Any], pages: set[str]) -> str:
         source pin; page links use the site's canonical base URL.
     """
     rows = [
-        "# Probity AI",
+        "# probityai",
         "",
         "> Tools and run records for checking claims about agent actions.",
         "",
