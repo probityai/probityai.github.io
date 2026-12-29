@@ -8,11 +8,12 @@ that is new or whose digest moved. Run twice on the same tree it writes the same
 publish with no change to any page changes nothing. The date never comes from a build clock or from
 git history, which a shallow checkout truncates into one date for every page.
 
-A page is listed when its canonical link names this host. Pages whose canonical link names another
-host (the identifier pages answer under w3id.org) are left out: this host cannot vouch for them.
+The legacy site and Atlas keep their existing sitemaps. The home page and tools directory use
+probityai.org and get their own root-level sitemap and IndexNow change list. Both hosts use the
+same ledger. Pages that name outside hosts such as w3id.org stay out of both feeds.
 
     python3 scripts/sitemap.py --tree <combined tree> [--prior <ledger.json>] --today YYYY-MM-DD
-                               [--changed-out <file>]
+                               [--changed-out <file>] [--org-changed-out <file>]
 """
 
 from __future__ import annotations
@@ -27,6 +28,9 @@ import sys
 from xml.sax.saxutils import escape
 
 HOST = "https://probityai.github.io"
+ORG_HOST = "https://probityai.org"
+ORG_PAGES = {"index.html": f"{ORG_HOST}/", "tools/index.html": f"{ORG_HOST}/tools/"}
+ORG_SITEMAP = "sitemap-org.xml"
 LEDGER = "sitemap-ledger.json"
 SITEMAP = "sitemap.xml"
 SCOPED = ("agent-evidence-atlas",)
@@ -36,8 +40,13 @@ NOINDEX = re.compile(r"<meta\b[^>]*\bname=[\"']robots[\"'][^>]*noindex", re.I)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def canonical_url(text: str) -> str | None:
-    """The page's canonical URL on this host, or None when it has none here or says noindex."""
+def on_host(url: str, host: str) -> bool:
+    """Match the exact HTTPS origin, including the boundary before any path."""
+    return url == host or url.startswith(host + "/")
+
+
+def canonical_url(text: str, *, org_url: str | None = None) -> str | None:
+    """Accept the legacy origin or the exact custom-domain URL assigned to this file."""
     if NOINDEX.search(text):
         return None
     tag = CANONICAL.search(text)
@@ -45,7 +54,7 @@ def canonical_url(text: str) -> str | None:
     if href is None:
         return None
     url = html.unescape(href.group(1))
-    return url if url == HOST or url.startswith(HOST + "/") else None
+    return url if on_host(url, HOST) or url == org_url else None
 
 
 def scan(tree: pathlib.Path) -> dict[str, tuple[str, str]]:
@@ -56,7 +65,7 @@ def scan(tree: pathlib.Path) -> dict[str, tuple[str, str]]:
         if rel.startswith(".git/"):
             continue
         data = path.read_bytes()
-        url = canonical_url(data.decode("utf-8", errors="replace"))
+        url = canonical_url(data.decode("utf-8", errors="replace"), org_url=ORG_PAGES.get(rel))
         if url is not None:
             pages[rel] = (url, hashlib.sha256(data).hexdigest())
     return pages
@@ -104,12 +113,18 @@ def render(entries: list[tuple[str, str]]) -> str:
 
 
 def write(tree: pathlib.Path, pages: dict[str, tuple[str, str]], ledger: dict[str, dict[str, str]]) -> None:
-    """Write the ledger, the site sitemap and each scoped section's sitemap into the tree."""
+    """Write one ledger, separate origin-specific sitemaps and the existing section feeds."""
     entries = [(pages[rel][0], ledger[rel]["lastmod"]) for rel in sorted(pages)]
-    (tree / SITEMAP).write_text(render(entries), encoding="utf-8")
+    legacy = [row for row in entries if on_host(row[0], HOST)]
+    org = [row for row in entries if on_host(row[0], ORG_HOST)]
+    (tree / SITEMAP).write_text(render(legacy), encoding="utf-8")
+    if org:
+        (tree / ORG_SITEMAP).write_text(render(org), encoding="utf-8")
+    else:
+        (tree / ORG_SITEMAP).unlink(missing_ok=True)
     for scope in SCOPED:
         prefix = f"{HOST}/{scope}/"
-        part = [(url, lastmod) for url, lastmod in entries if url.startswith(prefix)]
+        part = [(url, lastmod) for url, lastmod in legacy if url.startswith(prefix)]
         if part:
             (tree / scope / SITEMAP).write_text(render(part), encoding="utf-8")
     body = json.dumps({"version": 1, "pages": ledger}, indent=1, sort_keys=True)
@@ -121,7 +136,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--tree", type=pathlib.Path, required=True)
     parser.add_argument("--prior", type=pathlib.Path, help="previous ledger; default is the tree's own")
     parser.add_argument("--today", required=True, help="UTC date YYYY-MM-DD for new or changed pages")
-    parser.add_argument("--changed-out", type=pathlib.Path, help="write the new or changed URLs here")
+    parser.add_argument("--changed-out", type=pathlib.Path, help="changed probityai.github.io URLs")
+    parser.add_argument("--org-changed-out", type=pathlib.Path, help="changed probityai.org URLs")
     args = parser.parse_args(argv)
     if not DATE.match(args.today):
         print(f"FAIL --today must be YYYY-MM-DD, got {args.today!r}")
@@ -133,8 +149,9 @@ def main(argv: list[str]) -> int:
     prior = read_ledger(args.prior if args.prior is not None else args.tree / LEDGER)
     ledger, changed = update(pages, prior, args.today)
     write(args.tree, pages, ledger)
-    if args.changed_out is not None:
-        args.changed_out.write_text("".join(f"{url}\n" for url in changed), encoding="utf-8")
+    for host, dest in ((HOST, args.changed_out), (ORG_HOST, args.org_changed_out)):
+        if dest is not None:
+            dest.write_text("".join(f"{url}\n" for url in changed if on_host(url, host)), encoding="utf-8")
     print(f"{len(pages)} pages listed, {len(changed)} new or changed since the prior ledger")
     return 0
 

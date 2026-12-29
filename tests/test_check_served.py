@@ -121,6 +121,23 @@ class RootFilesTest(unittest.TestCase):
             labels = [label for label, _, _ in mod.targets(tree, "")]
         self.assertEqual(labels, ["0123456789abcdef0123456789abcdef.txt", "robots.txt", "sitemap.xml"])
 
+    def test_home_and_directory_have_independent_readback_targets(self) -> None:
+        """Check the navigation page and all resources needed for directory filtering."""
+        import hashlib
+        import tempfile
+
+        names = ["index.html", "tools/index.html", "tools/tools.css", "tools/tools.js"]
+        with tempfile.TemporaryDirectory() as raw:
+            tree = pathlib.Path(raw)
+            (tree / "tools").mkdir()
+            for name in names:
+                (tree / name).write_bytes(name.encode())
+            targets = mod.targets(tree, SHA)
+        for name in names:
+            with self.subTest(name=name):
+                url = f"{mod.HOST}/{name}?sync={SHA}"
+                self.assertIn((name, url, hashlib.sha256(name.encode()).hexdigest()), targets)
+
     def test_the_signed_catalog_and_did_document_are_read_back(self):
         import tempfile
 
