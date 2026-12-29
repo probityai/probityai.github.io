@@ -2,8 +2,9 @@
 """Check that GitHub Pages serves every published file with the bytes we published.
 
 Reads a tree laid out the way the pages-live branch is (the default is a checkout of
-pages-live) and, for every file under agent-evidence-atlas/ and agent-evidence/, fetches
-https://probityai.org/<path> and compares its SHA-256 with the file's. It also
+pages-live) and, for each root document and file in the served directories, fetches
+https://probityai.org/<path> and compares its SHA-256 with the file's. The front page and
+the tools directory are also checked at the address people open. It also
 follows every persistent identifier under https://w3id.org/agent-evidence/ that the
 w3id rules map to a page in agent-evidence/, and requires the redirect to land on the
 same bytes. Outside adopters and signed records carry these URLs, so a page that moves
@@ -36,13 +37,14 @@ import urllib.request
 
 DESCRIPTION = "Check that GitHub Pages serves every published file with the bytes we published."
 HOST = "https://probityai.org"
+ROUTES = {"index.html": "/", "tools/index.html": "/tools/"}
 W3ID = "https://w3id.org/agent-evidence"
 # .well-known holds the signed AI Catalog and the did:web document its signatures name; a served
 # copy that differs from the signed bytes would fail every consumer's check, so it is read back too.
-SERVED_DIRS = ("agent-evidence-atlas", "agent-evidence", ".well-known")
+SERVED_DIRS = ("agent-evidence-atlas", "agent-evidence", ".well-known", "tools")
 # Root files search engines and answer engines fetch: crawl rules, the sitemap and its ledger, the
 # agent guide, and the IndexNow key file (a 32-hex-digit name), which must serve its own key.
-ROOT_FILES = ("robots.txt", "sitemap.xml", "sitemap-ledger.json", "llms.txt")
+ROOT_FILES = ("index.html", "robots.txt", "sitemap.xml", "sitemap-ledger.json", "llms.txt")
 ROOT_KEY_FILE = re.compile(r"^[0-9a-f]{32}\.txt$")
 TRIES = 4
 API = "https://api.github.com"
@@ -198,7 +200,13 @@ def targets(tree: pathlib.Path, sync: str) -> list[tuple[str, str, str]]:
                     out.append((f"w3id:{ident or '/'}", f"{W3ID}/{ident}", digest))
                 elif ident.startswith("vocab/v1/registry/") and ident.endswith(".yaml"):
                     out.append((f"w3id:{ident}", f"{W3ID}/{ident}", digest))
-    return out
+    # Check the actual public links in addition to the corresponding file URLs.
+    direct = [
+        (f"route:{rel}", f"{HOST}{ROUTES[rel]}{suffix}", digest)
+        for rel, _, digest in out
+        if rel in ROUTES
+    ]
+    return out + direct
 
 
 def check(target: tuple[str, str, str]) -> str | None:

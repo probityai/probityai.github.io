@@ -20,6 +20,19 @@ from xml.sax.saxutils import escape
 from discoverability import catalog
 
 ROOT = Path(__file__).resolve().parent.parent
+_NUMBER = r"(?:0|[1-9][0-9]*)"
+_RELEASE = rf"{_NUMBER}\.{_NUMBER}\.{_NUMBER}"
+_PRE_ID = rf"(?:{_NUMBER}|[0-9]*[A-Za-z-][A-Za-z0-9-]*)"
+_SEMVER = re.compile(
+    rf"{_RELEASE}(?:-{_PRE_ID}(?:\.{_PRE_ID})*)?(?:\+[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?"
+)
+# The ledger stores exact canonical public versions, never a version range.
+_PYPI_VERSION = re.compile(
+    rf"{_RELEASE}(?:(?:a|b|rc){_NUMBER})?(?:\.post{_NUMBER})?(?:\.dev{_NUMBER})?"
+)
+_VERSIONS = {"pypi": _PYPI_VERSION, "crates": _SEMVER, "npm": _SEMVER}
+_PYPI_PACKAGE = re.compile(r"[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?")
+_CRATE = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 BASE_URL = "https://probityai.org/agent-evidence-atlas/"
 PAGE_NAME = re.compile(r"[a-z][a-z0-9-]*\Z")
 SITE_LINKS = (
@@ -108,6 +121,32 @@ def project_url(record: dict[str, Any], public: dict[str, Any]) -> str:
     )
 
 
+def artifact_id(row: dict[str, str]) -> tuple[str, str, str]:
+    """Identify one reviewed distribution independently of its display label.
+
+    Parameters
+    ----------
+    row : dict of str
+        Validated ledger row from :func:`checked_component_version`.
+
+    Returns
+    -------
+    tuple of str
+        Component, registry and canonical package. The empty registry preserves
+        the historical identity of a source-only artifact. Version changes do
+        not create a second distribution. Scopes remain part of npm identities.
+    """
+    registry = row.get("registry", "")
+    if not registry:
+        return row["component"], "", row["artifact"]
+    package = row["package"]
+    if registry == "pypi":
+        package = re.sub(r"[-_.]+", "-", package)
+    if registry == "crates":
+        package = package.replace("_", "-")
+    return row["component"], registry, package
+
+
 def component_versions(public: dict[str, Any], root: Path = ROOT) -> list[dict[str, str]]:
     """Read component releases and source tags from the existing version ledger.
 
@@ -121,17 +160,18 @@ def component_versions(public: dict[str, Any], root: Path = ROOT) -> list[dict[s
     components = {row["id"]: row for row in public["components"]}
     repositories = {row["id"]: row for row in public["repositories"]}
     sources = json.loads((root / "data/catalog-sources.json").read_text(encoding="utf-8"))
-    result: dict[tuple[str, str], dict[str, str]] = {}
+    result: dict[tuple[str, str, str], dict[str, str]] = {}
     for authored in data.get("component_release", []):
         row = resolve_component_version(authored, artifacts)
         version = checked_component_version(row, components, repositories)
         check_distribution_binding(version, public)
         check_action_source(version, repositories, sources)
-        key = (row["component"], row["artifact"])
+        key = artifact_id(version)
         if key in result:
             catalog.fail("Component version artifact is repeated")
         result[key] = version
-    return [result[key] for key in sorted(result)]
+    # Preserve historical display order, including the source and packaged rows.
+    return sorted(result.values(), key=lambda r: (r["component"], r["artifact"], artifact_id(r)))
 
 
 def resolve_component_version(row: dict[str, str], artifacts: dict[str, Any]) -> dict[str, str]:
@@ -189,17 +229,43 @@ def check_component_version_fields(row: dict[str, str]) -> None:
         date.fromisoformat(row["read"])
     except ValueError:
         catalog.fail("Component version read date is invalid")
-    for field in ("artifact", "version", "note"):
+    # Registry versions have a narrower grammar that also permits SemVer build metadata.
+    for field in ("artifact", "note"):
         catalog.check_public_text(row[field])
+    if "registry" not in row:
+        catalog.check_public_text(row["version"])
     check_distribution_fields(row)
+
+
+def checked_package(row: dict[str, str]) -> str:
+    """Validate the registry and the unescaped package before deriving any URL.
+
+    Raises
+    ------
+    catalog.CatalogError
+        If the registry is unknown or the package could address another route.
+    """
+    registry = row.get("registry", "")
+    name = row.get("package", "")
+    if registry not in _VERSIONS:
+        catalog.fail("Distribution needs a known registry, package and install anchor")
+    if registry == "npm":
+        valid = catalog.valid_npm_package(name)
+    else:
+        pattern = _PYPI_PACKAGE if registry == "pypi" else _CRATE
+        valid = pattern.fullmatch(name) is not None
+    if not valid:
+        catalog.fail("Distribution needs a released package identity")
+    return name
 
 
 def check_distribution_fields(row: dict[str, str]) -> None:
     """Check optional distribution metadata without permitting arbitrary URLs."""
     if {"registry", "package", "version_prefix", "profile"} & set(row):
-        if not {"registry", "package", "install_anchor"} <= set(row) or row["registry"] not in {"pypi", "crates"}:
+        if not {"registry", "package", "install_anchor"} <= set(row):
             catalog.fail("Distribution needs a known registry, package and install anchor")
-        if re.fullmatch(r"[a-z0-9][a-z0-9._-]*", row["package"]) is None or row["kind"] not in {"release", "registry-release"}:
+        checked_package(row)
+        if row["kind"] not in {"release", "registry-release"}:
             catalog.fail("Distribution needs a released package identity")
         package_version(row)
     if "install_anchor" in row and re.fullmatch(r"[a-z0-9][a-z0-9-]*", row["install_anchor"]) is None:
@@ -218,10 +284,16 @@ def package_version(row: dict[str, str]) -> str:
     """Remove only an explicitly recorded release namespace, without a new number."""
     prefix = row.get("version_prefix", "")
     version = row["version"]
-    if "version_prefix" in row and (not prefix or not version.startswith(prefix)):
+    pattern = _VERSIONS.get(row.get("registry", ""))
+    if pattern is None:
+        catalog.fail("Distribution needs a known registry, package and install anchor")
+    if "version_prefix" in row and (
+        not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", prefix)
+        or not version.startswith(prefix)
+    ):
         catalog.fail("Package version prefix does not match the recorded release")
     version = version[len(prefix):]
-    if re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[A-Za-z0-9.+-]*)", version) is None:
+    if pattern is None or pattern.fullmatch(version) is None:
         catalog.fail("Distribution needs an exact package version")
     return version
 
@@ -250,16 +322,50 @@ def check_action_source(
         catalog.fail("Action guide needs a retained source review")
 
 
+def npm_links(name: str, version: str) -> dict[str, str]:
+    """Build npm links with a pinned tarball and a separate moving overview.
+
+    Parameters
+    ----------
+    name : str
+        Validated package, possibly scoped. The tarball filename uses its leaf.
+    version : str
+        Exact release encoded as one URL segment by :func:`registry_links`.
+
+    Returns
+    -------
+    dict of str
+        Web and archive paths retain the scope separator. The downloads API
+        treats the whole package as a single parameter. Badges follow the
+        current package and monthly count, without modifying the retained pin.
+    """
+    leaf = name.rsplit("/", 1)[-1]
+    current = f"https://www.npmjs.com/package/{name}"
+    encoded = quote(name, safe="@")
+    return {
+        "registry": f"{current}/v/{version}",
+        "download": f"https://registry.npmjs.org/{name}/-/{leaf}-{version}.tgz",
+        "statistics": f"https://api.npmjs.org/downloads/point/last-month/{encoded}",
+        "current": current,
+        "version_badge": f"https://img.shields.io/npm/v/{name}?label=npm",
+        "download_badge": f"https://img.shields.io/npm/dm/{name}?label=npm%20monthly",
+    }
+
+
 def registry_links(row: dict[str, str]) -> dict[str, str]:
     """Derive registry routes from the existing release value and package identity."""
-    name = row["package"]
+    name = checked_package(row)
     version = quote(package_version(row), safe="")
+    if row["registry"] == "npm":
+        return npm_links(name, version)
     if row["registry"] == "pypi":
         current = f"https://pypi.org/project/{name}/"
         return {"registry": f"{current}{version}/", "download": f"{current}{version}/#files",
                 "statistics": f"https://pepy.tech/projects/{name}", "current": current,
                 "version_badge": f"https://img.shields.io/pypi/v/{name}?label=PyPI",
                 "download_badge": f"https://img.shields.io/pepy/dt/{name}?label=PyPI%20%2B%20mirrors"}
+    if row["registry"] != "crates":
+        catalog.fail("Distribution needs a known registry, package and install anchor")
     current = f"https://crates.io/crates/{name}"
     return {"registry": f"{current}/{version}",
             "download": f"https://crates.io/api/v1/crates/{name}/{version}/download",

@@ -14,6 +14,14 @@ const out = resolve(process.env.SITE_CHECK_OUTPUT ?? 'site-check-artifacts');
 await mkdir(out, { recursive: true });
 const profile = await mkdtemp(join(tmpdir(), 'probity-site-'));
 const html = await readFile(join(root, 'index.html'));
+const assets = new Map([
+  ['/tools/', ['text/html', await readFile(join(root, 'tools/index.html'))]],
+  ['/tools/tools.css', ['text/css', await readFile(join(root, 'tools/tools.css'))]],
+  ['/tools/tools.js', ['text/javascript', await readFile(join(root, 'tools/tools.js'))]],
+]);
+for (const [, path] of html.toString().matchAll(/(?:src|srcset)="(figures\/[\w/-]+\.svg)"/g)) {
+  assets.set('/' + path, ['image/svg+xml', await readFile(join(root, path))]);
+}
 const tasks = [
   ['Test a verifier', 'https://probityai.org/agent-evidence-vectors/start.html'],
   ['Replay an evidence decision', 'https://probityai.org/agent-evidence-atlas/replay-an-evidence-decision.html'],
@@ -28,6 +36,10 @@ const server = createServer((request, response) => {
   if (request.url === '/' || request.url === '/index.html') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.end(html);
+  } else if (assets.has(request.url)) {
+    const [type, data] = assets.get(request.url);
+    response.writeHead(200, { 'Content-Type': type + '; charset=utf-8' });
+    response.end(data);
   } else { response.writeHead(404); response.end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -142,7 +154,8 @@ async function navigate(url) {
 
 async function key(name, code) {
   for (const type of ['keyDown', 'keyUp']) {
-    await cdp('Input.dispatchKeyEvent', { type, key: name, code: name, windowsVirtualKeyCode: code });
+    const text = type === 'keyDown' && name === 'Enter' ? '\r' : '';
+    await cdp('Input.dispatchKeyEvent', { type, key: name, code: name, windowsVirtualKeyCode: code, text });
   }
 }
 
@@ -168,6 +181,83 @@ function focusContrast(item) {
     .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
   const first = luminance(background), second = luminance(outline);
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+async function checkStaticDirectory(width, count) {
+  // Simulate a failed enhancement request. The directory still has to work as HTML.
+  await cdp('Network.setBlockedURLs', { urls: [local + 'tools/tools.js'] });
+  try {
+    await navigate(local + 'tools/');
+    const fallback = await evaluate(`({
+      controlsHidden: [...document.querySelectorAll('.find,.filters,.opts,.sub')].every(e => e.hidden),
+      cards: [...document.querySelectorAll('#cards article')].filter(a => a.offsetHeight > 0).length,
+      routes: [...document.querySelectorAll('[data-environment]')].every(a => a.offsetWidth > 0 && a.href),
+      replay: document.querySelector('#command').textContent.includes('agent-evidence-verify'),
+      fits: document.documentElement.scrollWidth <= innerWidth
+    })`);
+    assert.deepEqual(fallback, { controlsHidden: true, cards: count, routes: true, replay: true, fits: true });
+    const image = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    await writeFile(join(out, `tools-static-${width}.png`), Buffer.from(image.data, 'base64'));
+  } finally {
+    await cdp('Network.setBlockedURLs', { urls: [] });
+  }
+}
+
+async function checkDirectory(width) {
+  await navigate(local + 'tools/');
+  const count = await evaluate("document.querySelectorAll('#cards article').length");
+  assert(count > 0 && await evaluate("!document.querySelector('.find').hidden"));
+  assert(await evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Tools overflow at ' + width);
+  const image = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+  await writeFile(join(out, `tools-${width}.png`), Buffer.from(image.data, 'base64'));
+  await key('Tab', 9);
+  assert.equal((await focus()).text, 'Skip to content');
+  await key('Enter', 13);
+  assert.equal(await evaluate('document.activeElement.tagName'), 'MAIN');
+  for (const href of ['#catalog', '#replay']) {
+    await key('Tab', 9);
+    assert.equal((await focus()).href, href);
+  }
+  await key('Tab', 9);
+  assert.equal((await focus()).text, 'Cut short');
+  await key('Tab', 9);
+  assert.equal((await focus()).text, 'Complete');
+  await key('Enter', 13);
+  assert.equal(await evaluate("document.querySelector('#verdict').textContent"), 'Supported');
+  assert(await evaluate("document.querySelector('.record .end').hidden"));
+  await evaluate("document.querySelector('.opts button:last-child').click()");
+  assert.equal(await evaluate("document.querySelector('#verdict').textContent"), 'Not established');
+  await evaluate("document.querySelector('.opts button').click()");
+  assert.equal(await evaluate("document.querySelector('#verdict').textContent"), 'Contradicted');
+  assert(await evaluate("!document.querySelector('.record .end').hidden"));
+
+  // A Go package and a Rust source route on one card must never imply a Rust release.
+  await evaluate(`(() => {
+    document.querySelector('#query').value = 'jcsvectors';
+    document.querySelector('#lang').value = 'Rust';
+    document.querySelector('#ready').click();
+  })()`);
+  const visible = "document.querySelectorAll('#cards article:not([hidden])').length";
+  assert.equal(await evaluate(visible), 0);
+  assert(await evaluate("!document.querySelector('#empty').hidden"));
+  await evaluate("document.querySelector('#ready').click()");
+  assert.equal(await evaluate(visible), 1);
+  await evaluate("document.querySelector('#clear').click()");
+  assert.equal(await evaluate(visible), count);
+  await evaluate(`(() => {
+    const field = document.querySelector('#query');
+    field.value = 'JavaScript DSSE';
+    field.dispatchEvent(new Event('input'));
+  })()`);
+  assert(await evaluate("!document.querySelector('#dsse').hidden"));
+  await evaluate("document.querySelector('#clear').click()");
+  await evaluate("document.querySelector('#groups button:last-child').click()");
+  assert(await evaluate(visible) > 0 && await evaluate(visible) < count);
+  assert(await evaluate("!document.querySelector('#mcp').hidden && document.querySelector('#cli').hidden"));
+  await evaluate("document.querySelector('#clear').click()");
+  await checkStaticDirectory(width, count);
+  receipt.directory ??= [];
+  receipt.directory.push({ width, count, keyboard: true, staticFallback: true });
 }
 
 try {
@@ -200,7 +290,11 @@ try {
   receipt.browser = await cdp('Browser.getVersion');
   for (const width of [1280, 390]) {
     await cdp('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+    const motion = width < 500 ? 'reduce' : 'no-preference';
+    await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: motion }] });
     await navigate(local);
+    assert(await evaluate('[...document.images].every(image => image.complete && image.naturalWidth > 0)'),
+      'Missing home page figure at ' + width);
     const layout = await evaluate(`({width:innerWidth,content:document.documentElement.scrollWidth,
       lang:document.documentElement.lang,title:document.title,
       scripts:document.scripts.length,stylesheets:document.querySelectorAll('link[rel="stylesheet"]').length})`);
@@ -237,7 +331,12 @@ try {
     }
     const screenshot = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
     await writeFile(join(out, `root-${width}.png`), Buffer.from(screenshot.data, 'base64'));
-    receipt.viewports.push({ ...layout, skip, keyboard: links });
+    receipt.viewports.push({ ...layout, motion, skip, keyboard: links });
+    await key('Tab', 9);
+    const directory = await focus();
+    assert.equal(directory.text, 'Browse all tools');
+    assert.equal(directory.href, 'https://probityai.org/tools/');
+    await checkDirectory(width);
   }
   assert(receipt.network.every(url => url.startsWith(local)), 'Root entry loaded an external dependency');
   for (let index = 0; index < tasks.length; index++) {

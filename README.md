@@ -6,33 +6,33 @@ For people choosing an agent-evidence tool, reading a retained run, or following
 
 ## View it
 
-Browse the published site at [probityai.org](https://probityai.org/). To serve this tree locally and run the checks the site CI runs:
+Browse the published site at [probityai.org](https://probityai.org/) or [browse the tools](https://probityai.org/tools/). To serve this tree locally and run the checks the site CI runs:
 
 ```sh
 git clone https://github.com/probityai/probityai.github.io
 cd probityai.github.io
-python3 -m http.server 8000
 python3 -m unittest discover -s tests -v
 python3 scripts/readme-lint.py README.md
+python3 -m http.server 8000
 ```
 
 ```text
-Serving HTTP on :: port 8000 (http://[::]:8000/) ...
-Ran 6 tests in 0.0s
 OK
+Serving HTTP on :: port 8000 (http://[::]:8000/) ...
 ```
 
 Open `http://localhost:8000/` to see the landing page.
 
 ## Status
 
-Live. `main` is published as the site; every pull request runs the route, keyboard and mobile-layout check.
+The [publish workflow](.github/workflows/sync-atlas.yml) assembles the site from `main` and the generated Atlas and identifier pages. GitHub Pages serves the `pages-live` branch.
 
 ## Docs
 
 | Path | What it holds |
 | --- | --- |
 | [`index.html`](index.html) | The landing page |
+| [`tools/`](tools/index.html) | Task directory and replayable example. Edit the HTML entries here. Search reads these same entries. |
 | [`atlas/`](atlas/README.md) | Source of the Atlas, its cases and its checks |
 | [`agent-evidence/`](agent-evidence/index.html) | Predicate, vocabulary and interoperability pages behind persistent identifiers |
 | [`agent-evidence-observer/`](agent-evidence-observer/README.md) | Observer notes and architecture |

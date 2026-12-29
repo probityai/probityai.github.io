@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a sample evidence check. Choose an open Probity tool for verifying claims, recording actions, testing software or connecting systems.">
+<title>Probity · Open developer tools</title>
+<link rel="canonical" href="https://probityai.org/tools/">
+<link rel="stylesheet" href="tools.css">
+<script defer src="tools.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a href="https://probityai.org/" class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#214fe5"/><path d="M10 8h10l5 5v13H10zM14 16h7m-7 5h5" stroke="white" fill="none" stroke-width="2.2"/></svg> Probity</a><nav><a href="#catalog">Tools</a><a href="#proof">In practice</a><a href="https://probityai.org/agent-evidence-atlas/start.html">Atlas</a><a class="gh" href="https://github.com/probityai">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="intro"><div class="wrap columns"><div class="lead">
+<div class="eyebrow"><span>01</span> Open developer tools</div>
+<h1>What did the<br> report <em>leave out?</em></h1>
+<p>See how a missing sentence or the wrong date changes a decision. Then find an open tool to check the records from your own agent.</p>
+<div class="cta"><a href="#catalog" class="primary">Find a tool <b>↓</b></a><a class="ghost" href="#replay">Run the example <b>↓</b></a></div>
+</div>
+<div class="demo">
+<div class="top"><div class="eyebrow">Source coverage</div><small>Synthetic example</small></div>
+<div hidden class="opts" role="group" aria-label="Choose the case"><button aria-pressed="true">Cut short</button><button aria-pressed="false">Complete</button><button aria-pressed="false">Wrong date</button></div>
+<div class="paper"><div class="stamp"><b>Source excerpt</b><span>26 Jun 2019</span></div><p>Several channels were <mark>removed after the publisher contacted the platform.</mark></p></div>
+<div class="paper record"><div class="stamp"><b>Report excerpt</b><span id="bytes">72 bytes total</span></div><p><span id="sample">Several channels were rem</span><span class="end" aria-hidden="true">▏</span></p></div>
+<div class="outcome" aria-live="polite" aria-atomic="true"><div class="stamp"><b id="verdict">Contradicted</b><span id="date">Policy · 26 Jun</span></div><p id="why">The saved report ends in the middle of a required sentence.</p></div>
+<div class="caption"><a href="https://github.com/probityai/probity/tree/agent-evidence-verify-v0.14.0/packages/agent-evidence-verify/examples/source-coverage">View synthetic files</a><span>Illustrated result · v0.14.0</span></div>
+</div></div></section>
+<section class="wrap" id="catalog" aria-labelledby="catalog-title">
+<div class="eyebrow"><span>02</span> Directory</div>
+<div class="row"><h2 id="catalog-title">Choose a tool</h2><label hidden class="find"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" id="query" placeholder="Search by name or task" aria-label="Search by name or task"></label></div>
+<div hidden class="row filters"><div id="groups" role="group" aria-label="Filter by task">
+  <button aria-pressed="true">All</button>
+  <button aria-pressed="false">Verify</button>
+  <button aria-pressed="false">Record</button>
+  <button aria-pressed="false">Test</button>
+  <button aria-pressed="false">Build</button>
+  <button aria-pressed="false">Connect</button>
+</div><div class="filterBox"><select id="lang" aria-label="Filter by language or environment"><option value="">All environments</option></select><label><input type="checkbox" id="ready"> Packages only</label></div></div>
+<div hidden class="row sub"><span role="status" id="count"></span><button id="clear">Clear filters</button></div>
+<div id="cards">
+<!-- Each article is visible without scripts. Filters apply to individual routes within it. -->
+  <article id="cli" data-task="Verify">
+    <span class="eyebrow">Verify</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/probityai">Check a claim in the terminal</a></h3>
+    <code>probityai</code>
+    <p>Compare a saved report with its source and a policy. Get a decision you can replay.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/probityai/">PyPI</a>
+    </div>
+  </article>
+  <article id="verify" data-task="Verify" data-alias="probity-verify">
+    <span class="eyebrow">Verify</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/agent-evidence-verify">Check claims in Python</a></h3>
+    <code>agent-evidence-verify</code>
+    <p>Read a case and policy in code. Use the decision field to tell support, contradiction and insufficient evidence apart.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-verify/">PyPI</a>
+    </div>
+  </article>
+  <article id="records" data-task="Record">
+    <span class="eyebrow">Record</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/probity-records">Keep a signed journal</a></h3>
+    <code>probity-records</code>
+    <p>Record what was approved, the arguments of a tool call and its result. Hand the journal to an offline reviewer.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/probity-records/">PyPI</a>
+    </div>
+  </article>
+  <article id="observer" data-task="Record">
+    <span class="eyebrow">Record</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/agent-evidence-observer">Inspect a retained action</a></h3>
+    <code>agent-evidence-observer</code>
+    <p>Inspect retained packets and selected framework reports from an agent run. This reader is a prototype.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-observer/">PyPI</a>
+    </div>
+  </article>
+  <article id="action-replay" data-task="Verify">
+    <span class="eyebrow">Verify</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/agent-evidence-replay">Find a gap in an action record</a></h3>
+    <code>agent-evidence-replay</code>
+    <p>Recompute the chain in a lab action record to find missing or changed steps. Use the lab format documented here.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-replay/">PyPI</a>
+    </div>
+  </article>
+  <article id="effects" data-task="Record">
+    <span class="eyebrow">Record</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/probity-effects">Handle a lost reply</a></h3>
+    <code>probity-effects</code>
+    <p>Ask the service whether a tool call took effect before trying it again. Preserve the uncertain result until there is evidence.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/probity-effects/">PyPI</a>
+    </div>
+  </article>
+  <article id="vectors" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors">Test a verifier</a></h3>
+    <code>agent-evidence-vectors</code>
+    <p>Run saved records with known answers. Compare your verifier’s answers with the expected decisions.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-vectors/">PyPI</a>
+      <a data-environment="Go" data-kind="package" href="https://github.com/probityai/agent-evidence-vectors/tree/v0.41.0">Go module</a>
+      <a data-environment="GitHub Actions" data-kind="workflow" href="https://github.com/probityai/agent-evidence-vectors/blob/main/action.yml">GitHub Action</a>
+    </div>
+  </article>
+  <article id="vocabulary" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/packages/vocabulary">Name evidence consistently</a></h3>
+    <code>agent-evidence-vocabulary</code>
+    <p>Look up shared terms for actions, records and outcomes. Check which terms are proposed and which are in use.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-vocabulary/">PyPI</a>
+    </div>
+  </article>
+  <article id="admission" data-task="Verify">
+    <span class="eyebrow">Verify</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/packages/admission">Match an artifact to its digest</a></h3>
+    <code>agent-evidence-admission</code>
+    <p>Check whether a compliance document describes the exact file in hand. Supports TEA, CycloneDX and in-toto inputs.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-admission/">PyPI</a>
+    </div>
+  </article>
+  <article id="poc" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/vectors-poc-evidence">Test Proof of Control</a></h3>
+    <code>poc-evidence-vectors</code>
+    <p>Compare Proof of Control evidence against draft cases and an independent verifier for the LF Decentralized Trust project.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/poc-evidence-vectors/">PyPI</a>
+    </div>
+  </article>
+  <article id="jcs" data-task="Build">
+    <span class="eyebrow">Build</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/jcs-admit">Normalize JSON before signing</a></h3>
+    <code>jcs-admit</code>
+    <p>Turn accepted JSON into canonical bytes under RFC 8785. The Python binding also handles DSSE.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/jcs-admit/">PyPI · jcs-admit</a>
+      <a data-environment="Rust" data-kind="package" href="https://crates.io/crates/jcs-admit">crates.io · jcs-admit</a>
+      <a data-environment="Node.js" data-kind="package" href="https://www.npmjs.com/package/jcs-admit">npm · jcs-admit</a>
+    </div>
+  </article>
+  <article id="dsse" data-task="Build">
+    <span class="eyebrow">Build</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/dsse">Verify a signed envelope</a></h3>
+    <code>dsse</code>
+    <p>Check the signatures on a DSSE envelope and recover the payload. Node handles verification. Python exposes DSSE through jcs-admit.</p>
+    <div class="routes">
+      <a data-environment="Rust" data-kind="package" href="https://crates.io/crates/dsse">crates.io</a>
+      <a data-environment="Node.js" data-kind="package" href="https://www.npmjs.com/package/@probityai/dsse">npm · @probityai/dsse</a>
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/jcs-admit/">PyPI · jcs-admit</a>
+    </div>
+  </article>
+  <article id="jcsvectors" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/jcsvectors">Test a JSON canonicalizer</a></h3>
+    <code>jcsvectors</code>
+    <p>Give your implementation test inputs and compare the bytes it produces with the published answers.</p>
+    <div class="routes">
+      <a data-environment="Go" data-kind="package" href="https://github.com/probityai/agent-evidence-vectors/tree/jcsvectors/v0.1.0/jcsvectors">Go module</a>
+      <a data-environment="Rust" data-kind="source" href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/jcsvectors">Rust · source</a>
+      <a data-environment="Node.js" data-kind="source" href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/jcsvectors/npm">Node.js · source</a>
+    </div>
+  </article>
+  <article id="ssf" data-task="Connect">
+    <span class="eyebrow">Connect</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/crates/ssf-evidence">Check a shared identity signal</a></h3>
+    <code>ssf-evidence</code>
+    <p>Check the signed evidence behind an OpenID Shared Signals event before acting on a risk signal.</p>
+    <div class="routes">
+      <a data-environment="Rust" data-kind="package" href="https://crates.io/crates/ssf-evidence">crates.io</a>
+    </div>
+  </article>
+  <article id="mcp" data-task="Connect">
+    <span class="eyebrow">Connect</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/agent-evidence-mcp">Check evidence inside an MCP client</a></h3>
+    <code>agent-evidence-mcp</code>
+    <p>Give a compatible assistant read-only tools for inspecting local evidence. The server works offline.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-mcp/">PyPI</a>
+    </div>
+  </article>
+  <article id="a2a" data-task="Connect">
+    <span class="eyebrow">Connect</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/agent-evidence-a2a">Verify an A2A agent card</a></h3>
+    <code>agent-evidence-a2a</code>
+    <p>Check a card signature against the exact bytes sent by the server, or test a verifier with supplied cases.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/agent-evidence-a2a/">PyPI</a>
+    </div>
+  </article>
+  <article id="cases" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/probity-ratchet-cases">Evaluate an agent on simulated tasks</a></h3>
+    <code>probity-ratchet-cases</code>
+    <p>Use a simulated company to measure whether the agent avoided traps and finished legitimate work. Score the final state.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/probity-ratchet-cases/">PyPI</a>
+    </div>
+  </article>
+  <article id="ratchet" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/packages/probity-ratchet">Turn failures into guard tests</a></h3>
+    <code>probity-ratchet</code>
+    <p>Reproduce an observed agent failure, test a guard change against cases and sign the accepted change.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="package" href="https://pypi.org/project/probity-ratchet/">PyPI</a>
+    </div>
+  </article>
+  <article id="node-records" data-task="Verify" data-alias="typescript javascript">
+    <span class="eyebrow">Verify</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/node/probity-records-verify">Review a journal in TypeScript</a></h3>
+    <code>@probityai/records-verify</code>
+    <p>Explore the TypeScript reader for Python Records journals. This entry offers a source checkout only.</p>
+    <div class="routes">
+      <a data-environment="Node.js" data-kind="source" href="https://github.com/probityai/probity/tree/main/node/probity-records-verify">Node.js · source</a>
+    </div>
+  </article>
+  <article id="catch" data-task="Build">
+    <span class="eyebrow">Build</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/catch-record">Read a catch record</a></h3>
+    <code>catch-record</code>
+    <p>Inspect the shared reader for a signed catch-record envelope and its strict payload rules.</p>
+    <div class="routes">
+      <a data-environment="Rust" data-kind="source" href="https://github.com/probityai/agent-evidence-vectors/tree/main/crates/catch-record">Rust · source</a>
+    </div>
+  </article>
+  <article id="keycloak" data-task="Connect">
+    <span class="eyebrow">Connect</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/integrations/keycloak-evidence-hook">Record a Keycloak grant</a></h3>
+    <code>keycloak-evidence-hook</code>
+    <p>Build a Keycloak listener that writes a signed receipt for supported token grants and exchanges.</p>
+    <div class="routes">
+      <a data-environment="Java" data-kind="source" href="https://github.com/probityai/probity/tree/main/integrations/keycloak-evidence-hook">Java · source</a>
+    </div>
+  </article>
+  <article id="starter" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/evidence-starter">Start with a working project</a></h3>
+    <code>evidence-starter</code>
+    <p>Start with pinned packages and a workflow that checks a retained signed action.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="example" href="https://github.com/probityai/evidence-starter">Python · template</a>
+      <a data-environment="GitHub Actions" data-kind="example" href="https://github.com/probityai/evidence-starter">GitHub Actions · template</a>
+    </div>
+  </article>
+  <article id="matrix" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-evidence-matrix">Compare evidence formats</a></h3>
+    <code>agent-evidence-matrix</code>
+    <p>Inspect a table of projects and the readers that can process their records. Each result includes a replay command.</p>
+    <div class="routes">
+      <a data-environment="Reference" data-kind="example" href="https://github.com/probityai/agent-evidence-matrix">Reference</a>
+    </div>
+  </article>
+  <article id="dpi" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/agent-boundary-dpi">Explore payments and identity tests</a></h3>
+    <code>agent-boundary-dpi</code>
+    <p>Compare what a user approved, what an agent tried, what the service recorded and what the user heard. Covers UPI and identity examples.</p>
+    <div class="routes">
+      <a data-environment="Python" data-kind="example" href="https://github.com/probityai/agent-boundary-dpi">Python · example</a>
+    </div>
+  </article>
+  <article id="checkout" data-task="Test">
+    <span class="eyebrow">Test</span>
+    <h3><a href="https://github.com/probityai/probity/tree/main/examples/checkout-runner">Trace a checkout or refund</a></h3>
+    <code>agent-checkout-runner</code>
+    <p>Walk through a simulator that separates admission, attempted calls, service effects and later observations.</p>
+    <div class="routes">
+      <a data-environment="Reference" data-kind="example" href="https://github.com/probityai/probity/tree/main/examples/checkout-runner">Example</a>
+    </div>
+  </article>
+</div>
+<p hidden id="empty">No matches. Check the integrations below or clear the filters.</p>
+<details class="more"><summary>More integrations and source readers</summary>
+<p><a href="https://github.com/probityai/probity/tree/main/actions/observer">Inspect a retained packet in CI</a> · <a href="https://github.com/probityai/probity/tree/main/actions/records-identity">Check identity vectors in CI</a> · <a href="https://github.com/probityai/agent-evidence-vectors/tree/main/witnessattestor">Build a Go attestor</a> · <a href="https://github.com/probityai/agent-evidence-vectors/tree/main/readers/w3c-report-rs">Read per-check reports in Rust</a> · <a href="https://github.com/probityai/agent-evidence-vectors/tree/main/integrations/oasf/probityai">Explore the OASF integration</a> · <a href="https://github.com/probityai/probity/blob/main/gemini-extension.json">Inspect the Gemini extension</a></p>
+</details>
+<p class="note">Package links go to the registry or module documentation. Check runtime requirements there. Source links are for development builds. If you use <code>probity-verify</code>, see the <a href="https://github.com/probityai/probity/tree/main/packages/probity-verify">migration guide</a></p>
+</section>
+<section id="replay" class="wrap" aria-labelledby="replay-title">
+  <div class="eyebrow"><span>03</span> Reproduce the decision</div>
+  <h2 id="replay-title">Try it on your machine</h2>
+  <p>The illustration uses saved results. To verify the files yourself, use Python 3.12 or later and <a href="https://docs.astral.sh/uv/">uv</a> in a POSIX shell. The first run downloads the verifier. The sample files are in the package.</p>
+  <div class="command">
+    <pre><code id="command">samples="$(uvx --from agent-evidence-verify==0.14.0 python -c 'import importlib.resources as r; print(r.files("agent_evidence_verify") / "samples")')"
+uvx --from agent-evidence-verify==0.14.0 agent-evidence-verify "$samples/case.json" --policy "$samples/policy-june.json"</code></pre>
+    <button hidden id="copy">Copy commands</button>
+  </div>
+  <p role="status" id="copy-status"></p>
+  <p>Keep the first line. In the second line, use the matching case and policy below.</p>
+  <div class="examples">
+    <div><strong>Cut short</strong><code>case.json<br>policy-june.json</code><b>contradicted</b></div>
+    <div><strong>Complete</strong><code>case-complete.json<br>policy-complete.json</code><b>supported</b></div>
+    <div><strong>Wrong date</strong><code>case.json<br>policy-april.json</code><b>not_established</b></div>
+  </div>
+  <p>Each valid decision exits with code 0. To require support in CI, check the <code>decision</code> field. <a href="https://github.com/probityai/probity/tree/agent-evidence-verify-v0.14.0/packages/agent-evidence-verify">Read the verifier guide</a></p>
+</section>
+<section id="proof"><div class="wrap"><div class="eyebrow"><span>04</span> Public evidence</div><h2>In practice</h2>
+<div class="split"><article><div class="eyebrow">In a test suite</div><h3>OpenTelemetry Collector Contrib</h3><p>The canonical JSON tests use the Go <code>jcsvectors</code> module to check serialized bytes. The linked code shows test use.</p><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/ef2d7fe4c83481e6159c66ac9bce9a7f0dcbeb6a/internal/canonicaljson/serialize_test.go">Read the test</a></article>
+<article><div class="eyebrow">In a registry</div><h3>OASF extension 997</h3><p>The Open Agentic Schema Framework lists an identifier for the Probity extension. The entry reserves a number for records that point to signed evidence.</p><a href="https://github.com/agntcy/oasf/blob/9e03463d02120a386e9c599caa7b682cb144b095/schema/extensions.md">See the entry</a></article></div>
+<p class="note">Checked 28 December 2026. These examples describe the linked code and registry entry. They imply no endorsement.</p></div></section>
+</main>
+<footer><div class="wrap"><strong>Explore Probity</strong><a href="https://probityai.org/agent-evidence-atlas/lab.html">Evidence Lab</a><a href="https://probityai.org/agent-evidence-vectors/start.html">Test suites</a><a href="https://github.com/probityai/evidence-starter">Starter project</a><a href="https://github.com/probityai/homebrew-tap">Homebrew</a><a href="https://github.com/probityai/probity/tree/main/harnesses/agent-evidence-plugins">Editor plugins</a></div></footer>
+</body></html>

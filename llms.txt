@@ -9,6 +9,7 @@
 
 ## Discovery
 
+- [Open developer tools](https://probityai.org/tools/) groups software by task and environment with links to source, packages and reproducible sample outcomes.
 - [AI Catalog](https://probityai.org/.well-known/ai-catalog.json): Signed catalog of the MCP server, the A2A verifier, the GitHub Action, the corpus, the starter template and the conformance matrix.
 
 ## Persistent identifiers
