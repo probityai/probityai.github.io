@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from contextlib import redirect_stdout
+from html import unescape
 from pathlib import Path
 from unittest.mock import patch
 
@@ -84,6 +85,14 @@ class TestSiteDiscovery:
         def test_directory_is_linked_from_the_front_page_and_the_agent_guide(self) -> None:
             self.assertIn(f'href="{TOOLS}"', (ROOT / "index.html").read_text())
             self.assertIn(f"]({TOOLS})", (ROOT / "llms.txt").read_text())
+
+        def test_effects_install_requires_the_shared_journal_guard(self) -> None:
+            """An existing 0.2.2 installation must not satisfy the copyable command."""
+            page = unescape((ROOT / "index.html").read_text(encoding="utf-8"))
+            cards = [part for part in page.split("</li>") if "packages/probity-effects/" in part]
+            self.assertEqual(len(cards), 1)
+            self.assertIn('>pip install "probity-effects>=0.3.0"</code>', cards[0])
+            self.assertIn("same local journal file", cards[0])
 
         def test_routes_and_file_urls_verify_the_same_bytes(self) -> None:
             targets = check_served.targets(self.tree, "abc")
