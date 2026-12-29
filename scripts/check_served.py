@@ -3,7 +3,7 @@
 
 Reads a tree laid out the way the pages-live branch is (the default is a checkout of
 pages-live) and, for every file under agent-evidence-atlas/ and agent-evidence/, fetches
-https://probityai.github.io/<path> and compares its SHA-256 with the file's. It also
+https://probityai.org/<path> and compares its SHA-256 with the file's. It also
 follows every persistent identifier under https://w3id.org/agent-evidence/ that the
 w3id rules map to a page in agent-evidence/, and requires the redirect to land on the
 same bytes. Outside adopters and signed records carry these URLs, so a page that moves
@@ -35,7 +35,7 @@ import urllib.error
 import urllib.request
 
 DESCRIPTION = "Check that GitHub Pages serves every published file with the bytes we published."
-HOST = "https://probityai.github.io"
+HOST = "https://probityai.org"
 W3ID = "https://w3id.org/agent-evidence"
 # .well-known holds the signed AI Catalog and the did:web document its signatures name; a served
 # copy that differs from the signed bytes would fail every consumer's check, so it is read back too.

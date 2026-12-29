@@ -1,11 +1,11 @@
 name: Publish the Atlas and the identifier pages
 
 # The Agent Evidence Atlas is built in this repository under atlas/ and served at
-# https://probityai.github.io/agent-evidence-atlas/ from atlas/docs. Its experiment archives are
+# https://probityai.org/agent-evidence-atlas/ from atlas/docs. Its experiment archives are
 # assets of the release that atlas/ARCHIVES.json names, restored and digest-checked before publish.
 # The pages behind the persistent identifiers under https://w3id.org/agent-evidence/ are built in
 # probityai/agent-evidence-vectors under pages/ and served here at
-# https://probityai.github.io/agent-evidence/. This workflow lays atlas/docs and that pages/ over
+# https://probityai.org/agent-evidence/. This workflow lays atlas/docs and that pages/ over
 # this repository's main, drops the atlas/ source from the published tree, and publishes the result
 # to the pages-live branch, which GitHub Pages serves. main is never written by the workflow: its
 # ruleset declines pushes from the workflow token, and the organisation does not let Actions open
@@ -132,7 +132,7 @@ jobs:
           set -euo pipefail
           want="$(sha256sum atlas-src/docs/lab/register.json | cut -d' ' -f1)"
           for _ in $(seq 1 45); do
-            got="$(curl -fsSL "https://probityai.github.io/agent-evidence-atlas/lab/register.json?sync=${published}" | sha256sum | cut -d' ' -f1 || true)"
+            got="$(curl -fsSL "https://probityai.org/agent-evidence-atlas/lab/register.json?sync=${published}" | sha256sum | cut -d' ' -f1 || true)"
             if [ "${got}" = "${want}" ]; then
               echo "served lab/register.json matches ${published} (${want})"
               exit 0
@@ -147,7 +147,7 @@ jobs:
           set -euo pipefail
           want="$(sha256sum source/pages/predicate/v1/PAGES.sha256 | cut -d' ' -f1)"
           for _ in $(seq 1 45); do
-            got="$(curl -fsSL "https://probityai.github.io/agent-evidence/predicate/v1/PAGES.sha256?sync=${published}" | sha256sum | cut -d' ' -f1 || true)"
+            got="$(curl -fsSL "https://probityai.org/agent-evidence/predicate/v1/PAGES.sha256?sync=${published}" | sha256sum | cut -d' ' -f1 || true)"
             if [ "${got}" = "${want}" ]; then
               echo "served agent-evidence/predicate/v1/PAGES.sha256 matches ${published} (${want})"
               exit 0
@@ -167,6 +167,6 @@ jobs:
           INDEXNOW_KEY: 847739edee69b30609e04164f4cd9877
         run: |
           set -euo pipefail
-          echo "https://probityai.github.io/sitemap.xml" >> "${RUNNER_TEMP}/changed-urls.txt"
+          echo "https://probityai.org/sitemap.xml" >> "${RUNNER_TEMP}/changed-urls.txt"
           python3 pages/scripts/indexnow.py --key "${INDEXNOW_KEY}" --urls-file "${RUNNER_TEMP}/changed-urls.txt" \
             --receipt "${RUNNER_TEMP}/indexnow-receipt.json" | tee -a "${GITHUB_STEP_SUMMARY}"

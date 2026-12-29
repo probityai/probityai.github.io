@@ -21,7 +21,7 @@ private_notes: "PRIVATE SENTINEL"
 
 ## Renamed task {#stable-task}
 
-[Task](start.html?mode=read#stable-task) [Lab](https://probityai.github.io/agent-evidence-atlas/lab.html#retained)
+[Task](start.html?mode=read#stable-task) [Lab](https://probityai.org/agent-evidence-atlas/lab.html#retained)
 [Outside](https://example.org/start.html) [Bytes](lab/original.json)
 
 ```sh

@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape
 from discoverability import catalog
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = "https://probityai.github.io/agent-evidence-atlas/"
+BASE_URL = "https://probityai.org/agent-evidence-atlas/"
 PAGE_NAME = re.compile(r"[a-z][a-z0-9-]*\Z")
 SITE_LINKS = (
     ("start", "Choose a project", "Tools grouped by the task you need."),

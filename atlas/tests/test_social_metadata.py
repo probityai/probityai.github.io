@@ -12,7 +12,7 @@ import social_metadata
 import build
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://probityai.github.io/agent-evidence-atlas/"
+BASE = "https://probityai.org/agent-evidence-atlas/"
 IMAGE = "assets/admission-social.png"
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFZ0AAAAASUVORK5CYII="

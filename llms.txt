@@ -4,12 +4,12 @@
 
 ## Guides for agents
 
-- [Atlas guide](https://probityai.github.io/agent-evidence-atlas/llms.txt): Tools grouped by task, retained runs, claim ledger and pinned releases.
-- [Vectors guide](https://probityai.github.io/agent-evidence-vectors/llms.txt): Saved records with known outcomes for testing an agent-evidence verifier.
+- [Atlas guide](https://probityai.org/agent-evidence-atlas/llms.txt): Tools grouped by task, retained runs, claim ledger and pinned releases.
+- [Vectors guide](https://probityai.org/agent-evidence-vectors/llms.txt): Saved records with known outcomes for testing an agent-evidence verifier.
 
 ## Discovery
 
-- [AI Catalog](https://probityai.github.io/.well-known/ai-catalog.json): Signed catalog of the MCP server, the A2A verifier, the GitHub Action, the corpus, the starter template and the conformance matrix.
+- [AI Catalog](https://probityai.org/.well-known/ai-catalog.json): Signed catalog of the MCP server, the A2A verifier, the GitHub Action, the corpus, the starter template and the conformance matrix.
 
 ## Persistent identifiers
 

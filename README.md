@@ -6,7 +6,7 @@ For people choosing an agent-evidence tool, reading a retained run, or following
 
 ## View it
 
-Browse the published site at [probityai.github.io](https://probityai.github.io/). To serve this tree locally and run the checks the site CI runs:
+Browse the published site at [probityai.org](https://probityai.org/). To serve this tree locally and run the checks the site CI runs:
 
 ```sh
 git clone https://github.com/probityai/probityai.github.io

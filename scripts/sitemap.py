@@ -26,7 +26,7 @@ import re
 import sys
 from xml.sax.saxutils import escape
 
-HOST = "https://probityai.github.io"
+HOST = "https://probityai.org"
 LEDGER = "sitemap-ledger.json"
 SITEMAP = "sitemap.xml"
 SCOPED = ("agent-evidence-atlas",)
