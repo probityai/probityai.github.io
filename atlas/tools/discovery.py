@@ -33,7 +33,7 @@ _PYPI_VERSION = re.compile(
 _VERSIONS = {"pypi": _PYPI_VERSION, "crates": _SEMVER, "npm": _SEMVER}
 _PYPI_PACKAGE = re.compile(r"[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?")
 _CRATE = re.compile(r"[a-z][a-z0-9_-]{0,63}")
-BASE_URL = "https://probityai.github.io/agent-evidence-atlas/"
+BASE_URL = "https://probityai.org/agent-evidence-atlas/"
 PAGE_NAME = re.compile(r"[a-z][a-z0-9-]*\Z")
 SITE_LINKS = (
     ("start", "Choose a project", "Tools grouped by the task you need."),
@@ -522,7 +522,7 @@ def llms_index(public: dict[str, Any], pages: set[str]) -> str:
         source pin; page links use the site's canonical base URL.
     """
     rows = [
-        "# Probity AI",
+        "# probityai",
         "",
         "> Tools and run records for checking claims about agent actions.",
         "",

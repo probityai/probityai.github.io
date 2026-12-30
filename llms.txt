@@ -1,18 +1,16 @@
-# Probity AI
+# probityai
 
-> Open tools, public conformance cases and replayable evidence for checking what agent evidence proves.
+> Open source tools to test AI agents, approve what they do, and check what they did.
 
 ## Guides for agents
 
-- [Atlas guide](https://probityai.github.io/agent-evidence-atlas/llms.txt): Tools grouped by task, retained runs, claim ledger and pinned releases.
-- [Vectors guide](https://probityai.github.io/agent-evidence-vectors/llms.txt): Saved records with known outcomes for testing an agent-evidence verifier.
+- [Atlas guide](https://probityai.org/agent-evidence-atlas/llms.txt): Tools grouped by task, retained runs, claim ledger and pinned releases.
+- [Vectors guide](https://probityai.org/agent-evidence-vectors/llms.txt): Saved records with known outcomes for testing an agent-evidence verifier.
 
 ## Discovery
 
-- [Probity](https://probityai.org/) links to the public tools, evidence demonstrations and conformance tests.
 - [Open developer tools](https://probityai.org/tools/) groups software by task and environment with links to source, packages and reproducible sample outcomes.
-- [Open-source sitemap](https://probityai.org/sitemap-org.xml) lists the home page and tools directory with their last modification dates.
-- [AI Catalog](https://probityai.github.io/.well-known/ai-catalog.json): Signed catalog of the MCP server, the A2A verifier, the GitHub Action, the corpus, the starter template and the conformance matrix.
+- [AI Catalog](https://probityai.org/.well-known/ai-catalog.json): Signed catalog of the MCP server, the A2A verifier, the GitHub Action, the corpus, the starter template and the conformance matrix.
 
 ## Persistent identifiers
 
@@ -22,4 +20,4 @@
 
 - [Organization](https://github.com/probityai): Repositories, releases and issues.
 - [agent-evidence-vectors](https://github.com/probityai/agent-evidence-vectors): The conformance corpora, the harness and the GitHub Action.
-- [probity](https://github.com/probityai/probity): The verifier, the observer and the MCP server.
+- [probity](https://github.com/probityai/probity): The packages for testing, approving and checking what agents do.

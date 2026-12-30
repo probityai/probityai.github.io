@@ -35,7 +35,7 @@ class SecurityTxt(unittest.TestCase):
             self.assertTrue(c.startswith(("https://", "mailto:")), c)
 
     def test_canonical_is_the_served_path(self):
-        self.assertEqual(self.f.get("canonical"), ["https://probityai.github.io/.well-known/security.txt"])
+        self.assertEqual(self.f.get("canonical"), ["https://probityai.org/.well-known/security.txt"])
 
     def test_not_about_to_expire(self):
         expires = dt.datetime.fromisoformat(self.f["expires"][0].replace("Z", "+00:00"))

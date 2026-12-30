@@ -12,7 +12,7 @@ import social_metadata
 import build
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://probityai.github.io/agent-evidence-atlas/"
+BASE = "https://probityai.org/agent-evidence-atlas/"
 IMAGE = "assets/admission-social.png"
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFZ0AAAAASUVORK5CYII="
@@ -56,7 +56,7 @@ def asset(tmp_path):
 def render(text, root, published=None):
     return social_metadata.render(
         text, root, {IMAGE: IMAGE} if published is None else published,
-        BASE, BASE + "guide.html", "Probity AI",
+        BASE, BASE + "guide.html", "probityai",
     )
 
 

@@ -8,7 +8,7 @@ reported as PENDING, never as accepted. Any other status fails the run. A receip
 batch, and written as JSON when --receipt is given.
 
     python3 scripts/indexnow.py --key <key> --urls-file <file> [--sitemap <url> ...] [--receipt <file>]
-    python3 scripts/indexnow.py --key <key> --sitemap https://probityai.github.io/sitemap.xml
+    python3 scripts/indexnow.py --key <key> --sitemap https://probityai.org/sitemap.xml
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.request
 
-HOST = "probityai.github.io"
+HOST = "probityai.org"
 ENDPOINT = "https://api.indexnow.org/IndexNow"
 BATCH = 10000
 KEY_SHAPE = re.compile(r"^[A-Za-z0-9-]{8,128}$")
