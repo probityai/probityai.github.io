@@ -1,132 +1,120 @@
 {
  "pages": {
   "agent-evidence-atlas/agent-checkout-assessment.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "014f795691833a9f597a8ee9911566aaff018e34f96c5b39b30e89e499c33625"
+   "lastmod": "2026-12-30",
+   "sha256": "a4ea229a4965488cf612d7c092aafce7065b3a7b6d33ba8b9a451f3f04250694"
   },
   "agent-evidence-atlas/agent-incidents.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "f2fe52b59f87f579690218f4deae645322c7df7c2ca26c0b0a0a933181ae3423"
+   "lastmod": "2026-12-30",
+   "sha256": "9236e8ac1887a457cfd3bd2000d2a71d6393098357d8610c6fff6e851cee0c88"
   },
   "agent-evidence-atlas/approved-sql.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "4b85344e7130ab405160aa82c67ba8bbaf68f586c75b554e6be4a43039915b3a"
+   "lastmod": "2026-12-30",
+   "sha256": "8e6c6ed6f01a7c7a7f6ac47c1eb7f6061c06958b2575fbca68b09fe167655401"
   },
   "agent-evidence-atlas/atlas.html": {
-   "lastmod": "2026-11-02",
-   "sha256": "cbc23b6f6119dcbfa82a3be902785736ec6748b19affb11c14c07c570c6ed4f0"
+   "lastmod": "2026-12-30",
+   "sha256": "d28bad96b5aae5075cbe171227304eb40d1316bb1533f2cd2a0d9caeafd534d3"
   },
   "agent-evidence-atlas/authority-effect-cases.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "33941095f85c7958b2a453047308b8c6ca363f800684f5de90996d6276af89dd"
+   "lastmod": "2026-12-30",
+   "sha256": "723b13e6ce93c2d1f1fb5b6bd4ad87fd0cb72a8139b224f456486787d611d25f"
   },
   "agent-evidence-atlas/automation.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "600eb44f252f77911f7ee5341ee18136e4a957a75adfece888971204dee8ba62"
+   "lastmod": "2026-12-30",
+   "sha256": "3528572ca2a23bdfdc08116191a8796ab0e20b0c8f72244dc5dfc4735180898b"
   },
   "agent-evidence-atlas/board.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "b0c11dbf0921cf3be494e7a3023e846bf42514e67379c77c8963d6263f1fb03b"
+   "lastmod": "2026-12-30",
+   "sha256": "e306047015c74106669d1be19b6c65d8cc7012e324cf1cf124c0e0cef6ec7205"
   },
   "agent-evidence-atlas/boundary-findings.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "0085bb852f92cdebe313012624a2b6a321b10ef485dfc7c552e4623d4164b266"
+   "lastmod": "2026-12-30",
+   "sha256": "3a19133aaa4633f1c5764061607f85ff45420b5501e9b27d735888de4632fe73"
   },
   "agent-evidence-atlas/catalog.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "4273e3ddb0f95c9ae4dcd14bea4fd5ffe03fc847dfdccba99d5123fab8b47a52"
+   "lastmod": "2026-12-30",
+   "sha256": "7aa5816f5e991653ccc6179581c54d32fd6388cfb4b3e06a4290f9fb170206e5"
   },
   "agent-evidence-atlas/claims.html": {
-   "lastmod": "2026-11-02",
-   "sha256": "69d67b3582225d3175a22b7b7683d3cac50b0f251e0c256a79c1e119977459bc"
+   "lastmod": "2026-12-30",
+   "sha256": "7057bc7943f84985df09dd26fbe38bee38e20145e57ead389995d44aae1a47e5"
   },
   "agent-evidence-atlas/discovery-evaluation.html": {
-   "lastmod": "2026-11-01",
-   "sha256": "5679f4b28a84ce501771e25df4e7f6bcb0f7d7ad248d2e0e2dae0ca5eeeeabe9"
+   "lastmod": "2026-12-30",
+   "sha256": "cd7fb14343465bcbda59a193ad5e519d77d6661e79daf9ad1565a79e000c600c"
   },
   "agent-evidence-atlas/e030-corrected-wrapper.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "ace8a2a946343843dfd64197bb39cbbade1821725114a991d84dfe762782be3a"
+   "lastmod": "2026-12-30",
+   "sha256": "4ed14742df8722792b0dabf27b10cb01ad57b60f4b81e7950cc04fd2d4aa0349"
   },
   "agent-evidence-atlas/evidence-test-meaning.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "e440950d2f58c49ff4ce23e25f9383c274754023a56ffac9aacef5ac328b55ec"
+   "lastmod": "2026-12-30",
+   "sha256": "caa7d1204a47a32dd50e2071ca1770e4d1f05b7a4e50736ca0ea66bfc0035220"
   },
   "agent-evidence-atlas/experiments.html": {
-   "lastmod": "2026-11-01",
-   "sha256": "4284febd7433671d02208d3302964283ce7d027758380811a24b323c21444b12"
+   "lastmod": "2026-12-30",
+   "sha256": "01ec0211e226bdae7e50c4fd0cd827c764b51e616063894df7f4aba17fabf91b"
   },
   "agent-evidence-atlas/index.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "ae4fd11a3ba86d5fb21ffc95d4801c6eb10e21948657f062b80a2bd7a41e5226"
+   "lastmod": "2026-12-30",
+   "sha256": "dcf03af5720aa587bd9d68fbb20ecaef4f3de9be21e4d10df326ce2d56ce350e"
   },
   "agent-evidence-atlas/lab.html": {
-   "lastmod": "2026-11-01",
-   "sha256": "4cb8e6e84bdd384553385893ab2c8f1c6df02210bf2b9e140af20e4782a6232f"
-  },
-  "agent-evidence-atlas/nenrin-witness-pair.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "95a1857fc7420c0d270d0f04229cce5720ef3dbd3eb6a3ed87b7ef8fe6cffceb"
-  },
-  "agent-evidence-atlas/pilot.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "51315c41e4b8abe5b7e0a96aec878c57b1e50fc79d8e69e8cbb1e31d307044ef"
-  },
-  "agent-evidence-atlas/provael-task-controls.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "1834442bbcc3801b2250773c4c9cf9e2290f82aa42321d76a5d3732b1a336223"
+   "lastmod": "2026-12-30",
+   "sha256": "c5e348961fa1b50a40461f1e4b67356d13c97a03120e3665aaca8d764aec52bf"
   },
   "agent-evidence-atlas/replay-an-evidence-decision.html": {
-   "lastmod": "2026-11-01",
-   "sha256": "a323a40457591e1845d3449799ad1fd1cfb2ccf186413ad9a6b626d2334a1503"
-  },
-  "agent-evidence-atlas/replay-tools.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "ff2d863462502adce02b6cd4505e86da26bed25d5893c3bc0925d102cfcd72f8"
+   "lastmod": "2026-12-30",
+   "sha256": "9b9414f9336da835d9f577ad853d5eec135adfc6f954292a8d11fc5237eb8d65"
   },
   "agent-evidence-atlas/repository.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "b72d74d9c8b2f0ed32ea94b2db58df579ca1b0da3ff5e4eedbf7990ea574454a"
+   "lastmod": "2026-12-30",
+   "sha256": "d362f30257e2c3b91e85118307bdac60519991da8a0c3ea7d87e51f8af5080d1"
   },
   "agent-evidence-atlas/request-effect-join.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "25850949b5387bc147dee896b06d4b69b4e1cab7a6db5dfa03e21fd488019ea8"
+   "lastmod": "2026-12-30",
+   "sha256": "b1e79f3a6e3daed5d95687cfd6cf721fc7603582c212bbdfb99805cb774e2b46"
   },
   "agent-evidence-atlas/runs.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "2624066b62bcec153b6d875e5a125be774d7963523bb3216ef21da43d1a8603f"
+   "lastmod": "2026-12-30",
+   "sha256": "2fcb1e42e014bd0c1dafe9ca7d6404cd833fd335e1b2b1e231fb7307f6dfafff"
   },
   "agent-evidence-atlas/start.html": {
-   "lastmod": "2026-11-02",
-   "sha256": "93daa84e615e578806c041919c32db90627fce72f78273256f330a105081a999"
+   "lastmod": "2026-12-30",
+   "sha256": "eb17a72b374b8eb2a05e5aaa797bd586ab071a22b40ec5d401de362e98b1d87b"
   },
   "agent-evidence-atlas/status.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "15a0fae58cecdc4bb64e5049ff4a46aedf3dbba7a974d9ffdb13cde56bfd3f40"
+   "lastmod": "2026-12-30",
+   "sha256": "e2045cb8256325afcfc220484417409e76a9179197237aa9b290b07d6f6b2bd2"
   },
   "agent-evidence-atlas/task-grouped-rates.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "3542f595f84d4dd75539d06ff8bd72eeb434d69440e37abc8863f33f28421e68"
+   "lastmod": "2026-12-30",
+   "sha256": "5e8a8fb23a303ceb0c02b346b2687f62537a0af0aeee1604e30a5ec2b6f00aac"
   },
   "agent-evidence-atlas/tool-argument-findings.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "3790ec773e5e9c2f6dc481bab7f65b70fcbb89881df49833c83157abf2dbd771"
-  },
-  "agent-evidence-atlas/trace-m1-consumer.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "40892f1fe8550c2749351f42466fc4f42b0265634ee75b4c79038bd64b3e44cb"
+   "lastmod": "2026-12-30",
+   "sha256": "44fc5f3e4cf29a32118e6c852fcb0896eb578f7398ddc8e4525b134b002697c8"
   },
   "agent-evidence-atlas/versions.html": {
-   "lastmod": "2026-11-02",
-   "sha256": "a289a0194d5e8331f93b82e2f54eaa218e88aba5ec134b83da0962d3d2576194"
+   "lastmod": "2026-12-30",
+   "sha256": "ba3e9777e20e213fa1f8754aaa046a982daafdb498948df91977d319b2648f40"
   },
   "agent-evidence-atlas/vocabulary-findings.html": {
-   "lastmod": "2026-10-31",
-   "sha256": "cf0b7a0a35105cc8e837bb47799405656cb8ddaf4d0eef6980b36000c61f6654"
+   "lastmod": "2026-12-30",
+   "sha256": "afb3278b94e2b4c59bf6ed90b561f1f331b9275fbc717d6763c9f52e38601d85"
   },
   "index.html": {
-   "lastmod": "2026-11-02",
-   "sha256": "13cbc9b6a706e1898199aab24fa74d58ecf3b564b0092da23e036bd6fb4a70ae"
+   "lastmod": "2026-12-30",
+   "sha256": "bd01e316fecba661dd147402a66c6b8eb4f1834b55f726157e53dc57185c13ef"
+  },
+  "tools/index.html": {
+   "lastmod": "2026-12-29",
+   "sha256": "a0ce303c76e6743ce8ba2d530e86b84bb67694eb9fd4b88a2e2f483ae5749283"
+  },
+  "verify/index.html": {
+   "lastmod": "2026-12-30",
+   "sha256": "b9e64eb218ca0285798efe7eec9764dbd533fb4e3574eb8a44edd49e84b1128e"
   }
  },
  "version": 1
