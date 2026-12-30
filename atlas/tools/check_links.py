@@ -31,7 +31,7 @@ from pathlib import Path
 from urllib.parse import unquote, urldefrag, urlparse
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-BASE_URL = "https://probityai.github.io/agent-evidence-atlas/"
+BASE_URL = "https://probityai.org/agent-evidence-atlas/"
 UA = "Mozilla/5.0 (compatible; site-link-check)"
 
 

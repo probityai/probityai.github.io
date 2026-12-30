@@ -7,11 +7,11 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef4ff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
   <meta name="color-scheme" content="light dark">
-  <title>Probity - check what your agent evidence proves</title>
-  <meta name="description" content="Open tools to test an agent-evidence verifier, replay a saved decision, and inspect the evidence behind a claim. Start with one check.">
+  <title>probityai: open source tools to test and check AI agents</title>
+  <meta name="description" content="Open source tools to test AI agents, approve what they do, and check what they did. Each one is a small package that runs on your own machine.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Check what your agent evidence proves.">
-  <meta property="og:description" content="Open tools, public conformance cases and replayable evidence. Find the check you need.">
+  <meta property="og:title" content="Test AI agents, approve what they do, and check what they did.">
+  <meta property="og:description" content="Open source tools. Each one is a small package that runs on your own machine.">
   <meta property="og:url" content="https://probityai.org/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://probityai.org/">
@@ -81,6 +81,12 @@
     .route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 2rem; padding-block: 1.5rem; }
     .route + .route { border-top: 1px solid var(--rule); }
     .route h3 a { display: inline-block; padding-block: .125rem; }
+    .tool-list { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+    .needs { color: var(--body); margin-top: 1rem; }
+    .tool { padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+    .tool p { color: var(--body); max-width: 48ch; margin-top: .5rem; }
+    .tool code { display: block; margin-top: .75rem; overflow-wrap: anywhere; }
+    .routes .hero-figure { margin-top: 2rem; }
     .route p { color: var(--body); max-width: 48ch; }
     .source-note { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; color: var(--body); }
     .source-note p { max-width: 52ch; }
@@ -101,6 +107,7 @@
       .primary { margin-top: 1.5rem; }
       .routes { padding-block: 2.5rem 3rem; }
       .route { grid-template-columns: 1fr; gap: .75rem; padding-block: 1.5rem; }
+      .tool-list { grid-template-columns: 1fr; }
       .source-note { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.5rem 2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -117,18 +124,34 @@
   <header class="shell masthead">
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#214fe5"/><path d="M10 8h9l4 4v12H10zM14 16h5m-5 4h3" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
-      <span>Probity</span>
+      <span>probityai</span>
     </div>
-    <p class="t-small">Open tools for agent evidence</p>
+    <p class="t-small">Open source tools for AI agents</p>
   </header>
   <main id="main" class="shell" tabindex="-1">
     <section class="hero" aria-labelledby="page-title">
       <div class="intro">
-        <h1 id="page-title" class="t-hero">Check what your agent evidence proves.</h1>
-        <p class="t-lead">Test a verifier, replay a decision, or inspect a retained run. Start with one useful check and the bytes behind its result.</p>
-        <a class="primary t-body" href="https://probityai.org/agent-evidence-vectors/start.html">Test a verifier<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="install-note t-small">Pinned Python and Go commands, conformance cases, and expected outcomes.</p>
+        <h1 id="page-title" class="t-hero">Test AI agents, approve what they do, and check what they did.</h1>
+        <p class="t-lead">Open source tools. Each one is a small package that runs on your own machine.</p>
+        <a class="primary t-body" href="#tools">Choose a tool<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
+    </section>
+    <section id="tools" class="routes" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="t-heading">What do you want to do?</h2>
+      <p class="t-body needs">You need Python 3.12 or later. Commands with <code>uvx</code> also need <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+      <ul class="tool-list">
+        <li class="tool"><h3 class="t-title">Test an agent before it touches real accounts</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/probity-ratchet-cases/README.md">probity-ratchet-cases</a>. 52 tasks in a simulated company, graded on what the agent changed.</p><p class="t-small"><strong>What it can't do:</strong> It tests in that company, not in your own systems.</p><code class="t-code">pip install probity-ratchet-cases</code></li>
+        <li class="tool"><h3 class="t-title">Approve one exact action, and be able to withdraw the permission</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/probity-records/README.md">probity-records</a>. Signed approvals, permissions that can only narrow when handed on, and withdrawals, all checkable offline.</p><p class="t-small"><strong>What it can't do:</strong> It records and checks. It doesn't stop a call by itself.</p><code class="t-code">pip install probity-records</code></li>
+        <li class="tool"><h3 class="t-title">Avoid a second email or payment when a reply is lost</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/probity-effects/README.md">probity-effects</a>. Asks the receiving service before anything is sent again.</p><p class="t-small"><strong>What it can't do:</strong> You write the lookup, and the service must be able to answer it. Workers on one Linux or macOS machine must share the same local journal file. Across machines, the service must reject a repeated reference.</p><code class="t-code">pip install "probity-effects&gt;=0.3.0"</code></li>
+        <li class="tool"><h3 class="t-title">Check what an agent says it did</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/agent-evidence-verify/README.md">agent-evidence-verify</a>. Compares the claim with files you hold. Answers supported, contradicted or not established.</p><p class="t-small"><strong>What it can't do:</strong> It can't tell you about something nobody recorded, and checking your own files takes setup.</p><code class="t-code">pip install agent-evidence-verify</code></li>
+        <li class="tool"><h3 class="t-title">Keep a failure from coming back</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/probity-ratchet/README.md">probity-ratchet</a>. Turns the failure into a rule, and keeps the rule only if ordinary work still passes.</p><p class="t-small"><strong>What it can't do:</strong> It changes the rules around a model, not the model.</p><code class="t-code">pip install probity-ratchet</code></li>
+        <li class="tool"><h3 class="t-title">Give Claude Code, Cursor or another assistant a checker</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/agent-evidence-mcp/README.md">agent-evidence-mcp</a>. Comes with a sample to try.</p><p class="t-small"><strong>What it can't do:</strong> Checking your own files still takes expert setup.</p><code class="t-code">claude mcp add agent-evidence -- uvx agent-evidence-mcp</code></li>
+        <li class="tool"><h3 class="t-title">Check the signature on an A2A agent card</h3><p class="t-body"><a href="https://github.com/probityai/probity/blob/main/packages/agent-evidence-a2a/README.md">agent-evidence-a2a</a>. Judges the card as the server sent it, against keys you trust.</p><p class="t-small"><strong>What it can't do:</strong> A valid signature doesn't make the agent trustworthy.</p><code class="t-code">pip install agent-evidence-a2a</code></li>
+        <li class="tool"><h3 class="t-title">Test your own record checker</h3><p class="t-body"><a href="https://github.com/probityai/agent-evidence-vectors">agent-evidence-vectors</a>. 288 records with known answers.</p><p class="t-small"><strong>What it can't do:</strong> It doesn't judge an agent. It's for people who write checkers.</p><code class="t-code">uvx agent-evidence-vectors --verifier ./your-checker</code></li>
+      </ul>
+    </section>
+    <section class="routes" aria-labelledby="figure-title">
+      <h2 id="figure-title" class="t-heading">Example: checking a sealed archive</h2>
       <figure class="hero-figure">
         <picture>
           <source media="(min-width: 43rem)" srcset="figures/f1-four-verdicts/3/wide-auto.svg" width="1280" height="724">
@@ -137,19 +160,20 @@
       </figure>
     </section>
     <section class="routes" aria-labelledby="next-task">
-      <h2 id="next-task" class="t-heading">Follow the evidence.<br>Choose your next task.</h2>
+      <h2 id="next-task" class="t-heading">Go deeper</h2>
       <ul class="route-list">
+        <li class="route"><h3 class="t-title"><a href="https://probityai.org/agent-evidence-vectors/start.html">Test a verifier</a></h3><p class="t-body">Run your own checker against saved records with known outcomes, from Python or Go.</p></li>
         <li class="route"><h3 class="t-title"><a href="https://probityai.org/agent-evidence-atlas/replay-an-evidence-decision.html">Replay an evidence decision</a></h3><p class="t-body">Reproduce a retained file-action example. Inspect its inputs and the refusals for changed authority, altered bytes and replay.</p></li>
         <li class="route"><h3 class="t-title"><a href="https://probityai.org/agent-evidence-atlas/start.html">Choose a component</a></h3><p class="t-body">Find the tool for observation, claim checks, admission policy, vocabulary, JSON or signatures. The catalog keeps status and source pins together.</p></li>
-        <li class="route"><h3 class="t-title"><a href="https://probityai.org/agent-evidence-atlas/lab.html">Inspect or contribute a run</a></h3><p class="t-body">Read the Open Evidence Lab's retained results, follow their provenance, or submit a result another reader can check.</p></li>
+        <li class="route"><h3 class="t-title"><a href="https://probityai.org/agent-evidence-atlas/lab.html">See past runs or add yours</a></h3><p class="t-body">Read the Open Evidence Lab's retained results, follow their provenance, or submit a result another reader can check.</p></li>
         <li class="route"><h3 class="t-title"><a href="https://probityai.org/tools/">Browse all tools</a></h3><p class="t-body">Choose by task and language. See how a missing sentence changes a verdict and find the package to try it yourself.</p></li>
       </ul>
     </section>
     <aside class="source-note t-small" aria-label="Sources and versions">
-      <p>Find evidence profiles and pinned releases in the <a href="https://probityai.org/agent-evidence-atlas/start.html">Atlas catalog</a>. Historical runs keep the versions used for that run.</p>
-      <p>The figure above draws the four arms of the <a href="https://github.com/probityai/agent-evidence-vectors/blob/18d07998b9f583660983a1f189dd7d6dc323c449/demo/four-arms.sh">artifact-binding demo</a>; each verdict and exit code is the one the script prints. It is a picture of a run, not a live verification widget.</p>
+      <p>Project status and install routes live in the <a href="https://probityai.org/agent-evidence-atlas/start.html">Atlas catalog</a>. Historical runs keep the versions used for that run.</p>
+      <p>The figure draws the four arms of the <a href="https://github.com/probityai/agent-evidence-vectors/blob/18d07998b9f583660983a1f189dd7d6dc323c449/demo/four-arms.sh">artifact-binding demo</a>; each verdict and exit code is the one the script prints. It is a picture of a run, not a live verification widget.</p>
     </aside>
   </main>
-  <footer><div class="shell footer-inner t-small"><span>Probity - open agent evidence tools</span><a href="https://github.com/probityai">Source repositories</a></div></footer>
+  <footer><div class="shell footer-inner t-small"><span>probityai: open source tools for AI agents</span><a href="https://github.com/probityai">Source repositories</a></div></footer>
 </body>
 </html>
